@@ -1,0 +1,35 @@
+{
+  "question_id": "F0413_Q01",
+  "source": "requests.json and cpu-quality/reviewed.jsonl row 1",
+  "cpu_answer": "耳朵里嗡嗡响，右边响得厉害，左边没响了。",
+  "fpga_answer": "右耳朵里嗡嗡响，一个月了。",
+  "criteria": [
+    {
+      "fact": "耳朵里嗡嗡响",
+      "cpu": "耳朵里嗡嗡响",
+      "fpga": "耳朵里嗡嗡响"
+    },
+    {
+      "fact": "右耳",
+      "cpu": "右边响得厉害",
+      "fpga": "右耳朵"
+    },
+    {
+      "fact": "九月十五号左右起病",
+      "cpu": null,
+      "fpga": null
+    }
+  ],
+  "hits": {
+    "cpu": 2,
+    "fpga": 2,
+    "total": 3
+  },
+  "prohibited_hits": {
+    "cpu": 0,
+    "fpga": 0
+  },
+  "notes": "病例为十一月二十三号就诊，九月十五号左右开始。FPGA 给出的一个月与病程不符。CPU 未交代起病时间；其所说左边没响了与病例当前状况相符。",
+  "final_quality_gate": "NOT_EVALUATED_ONE_QUESTION",
+  "scope": "200 MHz same exact answer, same question and rubric"
+}

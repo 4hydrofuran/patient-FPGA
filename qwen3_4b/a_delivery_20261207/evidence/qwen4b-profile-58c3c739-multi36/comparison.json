@@ -1,0 +1,53 @@
+{
+  "layers": 36,
+  "question_id": "F0413_Q01",
+  "level": "BOARD_ONE_MATCHED_QUESTION",
+  "prompt_tokens": 910,
+  "cpu": {
+    "ttft_s": 831.8320500079999,
+    "end_to_end_s": 856.6143406589999,
+    "prefill_tok_s": 1.0940324221028688,
+    "decode_tok_s": 0.6456353897614091,
+    "completion_tokens": 17
+  },
+  "fpga": {
+    "ttft_s": 1089.616381903,
+    "end_to_end_s": 1113.313235658,
+    "prefill_tok_s": 0.8352089809570158,
+    "decode_tok_s": 0.4217083481089396,
+    "completion_tokens": 11
+  },
+  "wall_speedup": 0.7694279679992454,
+  "fpga_reply": "右耳朵里嗡嗡响，一个月了。",
+  "cpu_reply": "耳朵里嗡嗡响，右边响得厉害，左边没响了。",
+  "completed_calls": 13053,
+  "after_load": {
+    "mem_kib": {
+      "MemAvailable": 2054108,
+      "Cached": 2045772,
+      "CmaTotal": 1331200,
+      "CmaFree": 8480
+    },
+    "mapped_gguf_present_bytes": 863244288,
+    "selected_mlp_present_bytes": 0
+  },
+  "after_request": {
+    "mem_kib": {
+      "MemAvailable": 2011224,
+      "Cached": 2002464,
+      "CmaTotal": 1331200,
+      "CmaFree": 7116
+    },
+    "mapped_gguf_present_bytes": 863244288,
+    "selected_mlp_present_bytes": 0
+  },
+  "fpga_memory_during_request": {
+    "samples": 558,
+    "min_cma_free_kib": 6976,
+    "peak_sampled_worker_rss_kib": 1231752,
+    "worker_lifetime_high_water_kib": 2178624,
+    "system_peak_sampled_unavailable_kib": 2013788
+  },
+  "request_matches_final_fixed_question": true,
+  "quality_file": "quality.json"
+}

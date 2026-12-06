@@ -1,0 +1,156 @@
+--- a/host_contract.hpp
++++ b/host_contract.hpp
+@@ -5,7 +5,7 @@
+ 
+ // A-owned host logic only. No HLS, device emulation, or fabricated completion.
+ namespace a07 {
+-inline constexpr const char* contract_sha = "83bd402b39350710d8689d50f79296e9625e9c75ccb0ecee145f08067c4ee3b6";
++inline constexpr const char* contract_sha = "71e477fd91202ccc723b56cfce804460e60a9ce1a73cf1c7bbc3640e7d717921";
+ inline constexpr uint32_t magic = 0x57344138;
+ inline constexpr uint64_t meta_bytes = 40;
+ struct Layout {
+--- a/release_gate.hpp
++++ b/release_gate.hpp
+@@ -16,9 +16,11 @@
+ inline int release_gate(const nlohmann::json&cfg,const nlohmann::json&source) noexcept {
+     try {
+         if(cfg.at("api_version")!=1||cfg.at("contract_sha256")!=contract_sha||
+-           cfg.at("fallback")!="disabled"||cfg.at("backend_id")!="A_XRT_B_KERNEL_V1")return SP_CONTRACT_MISMATCH;
++           cfg.at("fallback")!="disabled"||cfg.at("backend_id")!="QWEN3_4B_LINEAR_V1")return SP_CONTRACT_MISMATCH;
+         for(auto key:{"accepted","frozen","production_or_A07_link_allowed"})
+             if(!source.contains(key)||!source[key].is_boolean()||!source[key].get<bool>())return SP_UNSUPPORTED;
++        if(selected_build(source)!=0xB4040001u ||
++           source.at("xo_sha256")!="ca261cec82e730fe1822e0c09bea321d304af3d796c394a0cfaf7cd031f8136f")return SP_CONTRACT_MISMATCH;
+         if(source.at("provider")!="B")return SP_CONTRACT_MISMATCH;
+         if(!cfg.contains("allow_device_access")||!cfg["allow_device_access"].is_boolean()||!cfg["allow_device_access"].get<bool>())return SP_UNSUPPORTED;
+         return SP_OK;
+--- a/backend.cpp
++++ b/backend.cpp
+@@ -1,11 +1,13 @@
+ // Candidate XRT implementation. Not selected by the application and never opened on PC.
+ #include "host_contract.hpp"
++#include "job_receipt.hpp"
+ #include "release_gate.hpp"
+ #include "json.hpp"
+ #include <xrt/xrt_device.h>
+ #include <xrt/xrt_kernel.h>
+ #include <xrt/xrt_bo.h>
+ #include <openssl/evp.h>
++#include <algorithm>
+ #include <array>
+ #include <chrono>
+ #include <cstring>
+@@ -76,7 +78,12 @@
+     std::array<int,6>groups{};
+     std::array<std::array<uint64_t,2>,6>windows{};
+     std::string bit_hash,device_name;
+-    json last;
++    struct LastRun {
++        bool attempted=false, submitted=false;
++        int status=SP_BAD_ARGUMENT;
++        uint64_t job=0, weights=0, scales=0, meta_count=0;
++        double kernel_ms=0, service_ms=0;
++    } last;
+     bool closed=false; // Protected by mutex; registry guards the raw C handle lifetime.
+ };
+ static std::mutex registry_mutex;
+@@ -137,7 +144,8 @@
+     c->kernel=xrt::kernel(c->device,uuid,"w4a8_linear_v1",xrt::kernel::cu_access_mode::exclusive);
+     auto groups=profile.at("argument_groups");require(groups.is_array()&&groups.size()==6);
+     for(int i=0;i<6;++i){c->groups[i]=c->kernel.group_id(i);require(c->groups[i]>=0&&groups[i]==c->groups[i]);}
+-    const uint64_t sizes[]={8*4864,8*4,8*4864*4,64};
++    constexpr uint64_t elements = uint64_t(SP_LINEAR_MAX_T) * SP_LINEAR_MAX_NK;
++    const uint64_t sizes[]={elements,SP_LINEAR_MAX_T*sizeof(float),elements*sizeof(float),64};
+     for(auto n:sizes)c->used+=charge(n,c->align);
+     require(c->used<=c->budget,SP_BUFFER_TOO_SMALL);
+     c->x=xrt::bo(c->device,charge(sizes[0],c->align),c->groups[2]);
+@@ -169,12 +177,15 @@
+ extern "C" int32_t sp_linear_run_v1(sp_linear_context*c,uint64_t h,uint32_t t,const int8_t*x,uint64_t xb,const float*sx,uint64_t sb,float*y,uint64_t yb,uint64_t job,uint32_t timeout)try{
+     auto lock=locked(c);if(auto rc=c->life.idle())return rc;
+     // An invalid new request must not leave the previous success report consumable.
+-    c->last={{"last_status_code",SP_BAD_ARGUMENT},{"output_consumable",false},{"attempted_job_id",job}};
++    auto& last=c->last;
++    last={};
++    last.attempted=true;
++    last.job=job;
+     auto it=c->weights.find(h);if(it==c->weights.end()||!job||job<=c->life.job()||!timeout)return SP_BAD_ARGUMENT;
+-    auto&v=*it->second;a07::Layout a;if(auto rc=a07::layout(v.shape.n,v.shape.k,t,a)){c->last["last_status_code"]=rc;return rc;}
+-    if(auto rc=a07::inputs(a,x,xb,sx,sb,y,yb)){c->last["last_status_code"]=rc;return rc;}
++    auto&v=*it->second;a07::Layout a;if(auto rc=a07::layout(v.shape.n,v.shape.k,t,a)){last.status=rc;return rc;}
++    if(auto rc=a07::inputs(a,x,xb,sx,sb,y,yb)){last.status=rc;return rc;}
+     auto start=Clock::now();
+-    auto finish_error=[&](int rc){c->life.poison();c->last={{"last_status_code",rc},{"output_consumable",false}};return rc;};
++    auto finish_error=[&](int rc){c->life.poison();last.status=rc;last.submitted=true;return rc;};
+     try{
+         std::memcpy(c->x.map<void*>(),x,a.x);std::memcpy(c->sx.map<void*>(),sx,a.sx);
+         std::memset(c->meta.map<void*>(),0,64); // seed=0 per invocation; not a cumulative hardware counter.
+@@ -187,10 +198,14 @@
+         if(auto rc=c->life.begin(job,timeout))return rc;
+         // Mark RUNNING before start: even a start exception cannot prove no DMA submission occurred.
+         c->run.start();const auto deadline=start+std::chrono::milliseconds(timeout);
+-        for(;;){auto state=c->run.state();if(state==ERT_CMD_STATE_COMPLETED)break;
++        for (;;) {
++            const auto state=c->run.state();
++            if (state==ERT_CMD_STATE_COMPLETED) break;
+             if(state==ERT_CMD_STATE_ERROR||state==ERT_CMD_STATE_ABORT||state==ERT_CMD_STATE_NORESPONSE)return finish_error(SP_DEVICE_ERROR);
+-            if(Clock::now()>=deadline)return finish_error(SP_TIMEOUT);
+-            std::this_thread::sleep_for(std::chrono::milliseconds(1));
++            const auto now=Clock::now();
++            if (now>=deadline) return finish_error(SP_TIMEOUT);
++            const auto next=now+std::chrono::microseconds(50);
++            std::this_thread::sleep_until(std::min(deadline,next));
+         }
+         auto completed=Clock::now();if(completed>=deadline)return finish_error(SP_TIMEOUT);
+         c->meta.sync(XCL_BO_SYNC_BO_FROM_DEVICE,64,0);
+@@ -199,20 +214,22 @@
+         if(auto rc=a07::output(a,result,a.y))return finish_error(rc);
+         auto ended=Clock::now();if(ended>=deadline)return finish_error(SP_TIMEOUT);
+         auto ms=[](auto a,auto b){return std::chrono::duration<double,std::milli>(b-a).count();};
+-        // Prepare report before committing any caller output: exceptions never leak stale/partial Y.
+-        c->last={{"last_status_code",SP_OK},{"output_consumable",true},{"input_sync_ms",ms(start,synced)},
+-                 {"kernel_ms",ms(synced,completed)},{"kernel_ms_scope","host_set_args_submit_and_poll_not_device_cycles"},
+-                 {"output_sync_ms",ms(completed,ended)},{"service_ms",ms(start,ended)},
+-                 {"algorithm_weight_bytes",a.w},{"logical_weight_and_scale_bytes",a.w+a.sw},
+-                 {"private_meta_host_seeded_count",a07::read_le(c->meta.map<const uint8_t*>()+24,8)},
+-                 {"private_counter_scope","per_call_seed_zero_not_global_counter"}};
++        last.submitted=true;
++        last.status=SP_OK;
++        last.weights=a.w;
++        last.scales=a.sw;
++        last.meta_count=a07::read_le(c->meta.map<const uint8_t*>()+24,8);
++        last.kernel_ms=ms(synced,completed);
++        last.service_ms=ms(start,ended);
++        if (qwen4b_trace::enabled())
++            qwen4b_trace::record(job,h,t,a.n,a.k,c->meta.map<const uint8_t*>(),result,a.y);
+         c->life.completed_and_validated();++c->runs;std::memcpy(y,result,a.y);return SP_OK;
+     }catch(...){return finish_error(error());}
+ }catch(...){return error();}
+ extern "C" int32_t sp_linear_report_v1(sp_linear_context*c,char*dst,uint64_t capacity,uint64_t*required)try{
+     if(!required||(!dst&&capacity))return SP_BAD_ARGUMENT;
+     auto lock=locked(c);
+-    json j={{"api_version",1},{"contract_sha256",a07::contract_sha},{"backend_id","A_XRT_B_KERNEL_V1"},
++    json j={{"api_version",1},{"contract_sha256",a07::contract_sha},{"backend_id","QWEN3_4B_LINEAR_V1"},
+         {"device_id",c->device_name},{"xclbin_sha256",c->bit_hash},{"kernel_build_id",c->build},{"job_id",c->life.job()},
+         {"execution_kind","FPGA_REAL"},{"status",c->life.phase()==a07::Phase::POISONED?"POISONED":"READY"},
+         {"hardware_done_count",nullptr},{"weight_resident",!c->weights.empty()},{"quant_ms",nullptr},
+@@ -220,7 +237,19 @@
+         {"algorithm_weight_bytes",nullptr},{"measured_bus_bytes",nullptr},{"cycles",nullptr},
+         {"host_verified_completions",c->runs},{"weight_load_count",c->loads},{"owned_bo_charged_bytes",c->used},
+         {"no_silent_fallback",true},{"retains_resources_on_poison",true}};
+-    if(!c->last.is_null())j.update(c->last);
++    const auto& last=c->last;
++    if(last.attempted){
++        j["last_status_code"]=last.status;
++        j["output_consumable"]=last.status==SP_OK;
++        if(!last.submitted)j["attempted_job_id"]=last.job;
++        if(last.status==SP_OK){
++            j.update(json{{"kernel_ms",last.kernel_ms},
++                {"kernel_ms_scope","host_set_args_submit_and_poll_not_device_cycles"},
++                {"service_ms",last.service_ms},
++                {"algorithm_weight_bytes",last.weights},{"logical_weight_and_scale_bytes",last.weights+last.scales},
++                {"private_meta_host_seeded_count",last.meta_count},{"private_counter_scope","per_call_seed_zero_not_global_counter"}});
++        }
++    }
+ #ifdef SP_LINEAR_CONTROL_TEST
+     // A control double is not a CPU mathematical backend or an FPGA execution.
+     // This deliberately non-production report MUST NOT enter public metrics.

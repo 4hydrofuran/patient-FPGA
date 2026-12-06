@@ -1,0 +1,182 @@
+{
+  "status": "TIMING_AND_ROUTING_VERIFIED",
+  "target_mhz": 200,
+  "routed": {
+    "scope": "ROUTED_PROJECT_CLOCK_TIMING_RESOURCES",
+    "target_mhz": 200,
+    "cu_pin": {
+      "CLKFREQUENCY": "199998000",
+      "DIR": "I",
+      "NAME": "ap_clk",
+      "SIGIS": "clk",
+      "SIGNAME": "clk_wiz_0_clk_out5"
+    },
+    "routed_clock": "clk_out5_MPSoC_ext_platform_clk_wiz_0_0",
+    "period_ns": 5.0,
+    "reported_frequency_mhz": 200.0,
+    "design_timing": {
+      "WNS_ns": 0.038,
+      "TNS_ns": 0.0,
+      "setup_failed": 0,
+      "setup_total": 165818,
+      "WHS_ns": 0.01,
+      "THS_ns": 0.0,
+      "hold_failed": 0,
+      "hold_total": 165818,
+      "WPWS_ns": 1.0,
+      "TPWS_ns": 0.0,
+      "pulse_failed": 0,
+      "pulse_total": 50133
+    },
+    "clock_timing": {
+      "WNS_ns": 0.038,
+      "TNS_ns": 0.0,
+      "setup_failed": 0,
+      "setup_total": 151880,
+      "WHS_ns": 0.01,
+      "THS_ns": 0.0,
+      "hold_failed": 0,
+      "hold_total": 151880,
+      "WPWS_ns": 1.0,
+      "TPWS_ns": 0.0,
+      "pulse_failed": 0,
+      "pulse_total": 45726
+    },
+    "check_timing": {
+      "no_clock": 0,
+      "constant_clock": 0,
+      "pulse_width_clock": 0,
+      "unconstrained_internal_endpoints": 0,
+      "no_input_delay": 0,
+      "no_output_delay": 0,
+      "multiple_clock": 0,
+      "generated_clocks": 0,
+      "loops": 0,
+      "partial_input_delay": 0,
+      "partial_output_delay": 0,
+      "latch_loops": 0
+    },
+    "routable_nets": 60300,
+    "fully_routed_nets": 60300,
+    "routing_errors": 0,
+    "utilization": {
+      "MPSoC_ext_platform_wrapper": {
+        "Total LUTs": 27463,
+        "Logic LUTs": 21537,
+        "LUTRAMs": 3652,
+        "SRLs": 2274,
+        "FFs": 40331,
+        "RAMB36": 46,
+        "RAMB18": 5,
+        "URAM": 0,
+        "DSP Blocks": 98
+      },
+      "w4a8_linear_v1_1": {
+        "Total LUTs": 14627,
+        "Logic LUTs": 12360,
+        "LUTRAMs": 108,
+        "SRLs": 2159,
+        "FFs": 20664,
+        "RAMB36": 46,
+        "RAMB18": 5,
+        "URAM": 0,
+        "DSP Blocks": 98
+      }
+    },
+    "timing_and_routing_met": true,
+    "board_measured_frequency_mhz": null,
+    "sha256": {
+      "MPSoC_ext_platform.hwh": "990d656f7ce9fc39d8e6d85a66cad76a4704b279cd380a2174585911e042e3b8",
+      "timing.rpt": "6ecef5fc5d7133a6f2ad4c17962ab26db0ca52d408ddce0419be2d2a3c77bc4e",
+      "route_status.rpt": "5bd1713cddb3763faeee1ab18aeb4b3d9ebb1cee0effd7b58c19fecd1ea8d000",
+      "utilization.rpt": "828f7d9b9f78e3f6138e76c359b02824de505085dc1e0b19f32b92fbf0ee53cc"
+    }
+  },
+  "source_xo_sha256": "ca261cec82e730fe1822e0c09bea321d304af3d796c394a0cfaf7cd031f8136f",
+  "configuration_sha256": "d4b58475b907e4fce8f8ee678c464862e4af4866631b48b70954868165cc4987",
+  "source_job": "01796572370581904927-A-qwen4b-step364-200-wsl-d647c139",
+  "xclbin_uuid": "c0e1a9cf-92a6-b93b-3706-98847329689c",
+  "xclbin_sha256": "8875e01b3eba5986dba3a36209997b06ef87581a3ee989a232af35376ad0d3ce",
+  "container_metadata": {
+    "scope": "LINKED_CONTAINER_METADATA",
+    "cu_address": 2952790016,
+    "cu_span": 65536,
+    "interrupt_id": 1,
+    "argument_names": [
+      "w_packed",
+      "sw",
+      "xq",
+      "sx",
+      "y",
+      "meta",
+      "t",
+      "n",
+      "k",
+      "w_bytes",
+      "sw_bytes",
+      "x_bytes",
+      "sx_bytes",
+      "y_bytes",
+      "meta_bytes",
+      "job_id",
+      "abi_version"
+    ],
+    "xrt_group_ids": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "physical_bank_ids": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "address_windows": [
+      {
+        "base": 0,
+        "span": 2147483648
+      },
+      {
+        "base": 0,
+        "span": 2147483648
+      },
+      {
+        "base": 0,
+        "span": 2147483648
+      },
+      {
+        "base": 0,
+        "span": 2147483648
+      },
+      {
+        "base": 0,
+        "span": 2147483648
+      },
+      {
+        "base": 0,
+        "span": 2147483648
+      }
+    ],
+    "group_connection_rows": 12,
+    "section_sha256": {
+      "artifacts/MPSoC_ext_platform.hwh": "990d656f7ce9fc39d8e6d85a66cad76a4704b279cd380a2174585911e042e3b8",
+      "reports/implementation/CONNECTIVITY.json": "6286d1e65218ae47e0a84437fcf8fdea8a73b111d7b58b6b6ab18c4f32dfca94",
+      "reports/implementation/EMBEDDED_METADATA.xml": "0b953d0bd9c94e8b007fe1e3ffcd267f85ecba776a104ef7abc8d5aef2aeb4f9",
+      "reports/implementation/GROUP_CONNECTIVITY.json": "e560a59aa59c213d1f71534415ca74441e2f21a3446bede4e6f37e98da81f5fb",
+      "reports/implementation/GROUP_TOPOLOGY.json": "6a20967ca28a352a8bae4eafca19e5d26a4dfc6f07c5b6ff78e16f5b3f46ca3d",
+      "reports/implementation/IP_LAYOUT.json": "5e0b93cf2a84205a5b03785359d5bab976574696f9824c1de921a1e80e9dc50c",
+      "reports/implementation/MEM_TOPOLOGY.json": "78d687fdcce8a88cc6817f2adc0a5d25ac4584e2bc867f0f63ec49e2ac8a46cf"
+    },
+    "board_allocation": null
+  },
+  "bit_sha256": "2ec92bf800c77662d774c90db1ecf812877005972580406afea6ca4bde69ab80",
+  "dcp_sha256": "5ccc4aec8a800ab41361157395c79955376debe42f276145353c68e9cf40171c",
+  "system_diagram": "omitted; standalone Vivado",
+  "board": null
+}
