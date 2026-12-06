@@ -36,6 +36,10 @@
 python export_w4a8_4b.py --self-test
 ```
 
-## 4. 二进制权重下载地址（Hugging Face）
-- 当前已就绪暂存路径：`Mokuyou06/jetson-patient-d02-v2-concise-tl-20261206` 下的 `artifacts/kv260_w4a8_sidecar_4b_v1/`
-- 组织共享库同步后将补充共享路径（与 `manifest_sha256` 逐字节一致）。
+## 4. 二进制权重下载地址（Hugging Face 组织共享库）
+- **组织共享独立仓库（推荐合作者直接拉取）**：  
+  `https://huggingface.co/JetsonPatient/kv260-qwen3-4b-w4a8-sidecar-20261206`（私有仓库，平铺存放全部 216 个 `.w.bin`/`.sw.bin` + `manifest.json` + `export_summary.json`）
+  ```bash
+  huggingface-cli download JetsonPatient/kv260-qwen3-4b-w4a8-sidecar-20261206 --local-dir ./sidecar_4b_v1
+  ```
+- **同源校验**：仓库内 `manifest.json` SHA-256 与本目录完全一致（`ec199f8a5c74451a41a6618bb5e5654abd36996f0a2920fb5203218b58848e06`）。
