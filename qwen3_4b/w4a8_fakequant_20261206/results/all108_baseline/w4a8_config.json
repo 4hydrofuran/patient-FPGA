@@ -1,0 +1,42 @@
+{
+  "contract": "SP_W4A8_128x32_V1",
+  "source_repo": "Mokuyou06/jetson-patient-d02-v2-concise-tl-20261206",
+  "source_revision": "44528fd50f20d7dad8133ee4bffaf418057b6457",
+  "source_subfolder": "artifacts/merged_bf16",
+  "weight_bits": 4,
+  "weight_symmetric": true,
+  "weight_range": [
+    -7,
+    7
+  ],
+  "weight_group_size_k": 128,
+  "activation_bits": 8,
+  "activation_symmetric": true,
+  "activation_range": [
+    -127,
+    127
+  ],
+  "activation_mode": "dynamic_per_token",
+  "rounding": "nearest_ties_to_even",
+  "zero_group_scale": 1.0,
+  "quantized_scope": "mlp_only_kv260_fpga",
+  "embed_tokens_and_lm_head_fp": true,
+  "rmsnorm_fp": true,
+  "smooth_alpha": 0.0,
+  "skip_layers": [],
+  "skip_down_layers": [],
+  "calib_source": "input/train.jsonl",
+  "calib_samples": 256,
+  "calib_seed": 42,
+  "decoding": {
+    "do_sample": false,
+    "max_new_tokens": 128,
+    "max_context_tokens": 2048,
+    "self_history_multiturn": true
+  },
+  "runtime": {
+    "gpu": "NVIDIA L4",
+    "dtype": "torch.bfloat16",
+    "torch_version": "2.6.0+cu124"
+  }
+}

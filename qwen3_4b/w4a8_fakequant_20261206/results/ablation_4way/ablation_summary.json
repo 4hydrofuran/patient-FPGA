@@ -1,0 +1,274 @@
+{
+  "status": "completed",
+  "gpu": "NVIDIA L4",
+  "bf16_loss_64": {
+    "loss": 1.103846,
+    "ppl": 3.0157,
+    "seconds": 18.49
+  },
+  "configs": {
+    "skip_down_16_35": {
+      "desc": "Keep L16 & L35 down_proj in BF16 (106/108 FPGA)",
+      "quantized_linears": 106,
+      "loss_64": {
+        "loss": 1.129904,
+        "ppl": 3.0954,
+        "seconds": 22.34
+      },
+      "delta_loss": 0.026058,
+      "split_metrics": {
+        "traffic_light_probe": {
+          "turns": 12,
+          "ended_ok": 12,
+          "new_trunc": 0,
+          "exact_match": 1,
+          "exact_rate": 0.0833,
+          "avg_jaccard": 0.5175,
+          "num_diff_turns": 3,
+          "neg_diff_turns": 2,
+          "seconds": 11.8
+        },
+        "dev": {
+          "turns": 50,
+          "ended_ok": 50,
+          "new_trunc": 0,
+          "exact_match": 12,
+          "exact_rate": 0.24,
+          "avg_jaccard": 0.6549,
+          "num_diff_turns": 22,
+          "neg_diff_turns": 8,
+          "seconds": 62.4
+        },
+        "regression": {
+          "turns": 39,
+          "ended_ok": 39,
+          "new_trunc": 0,
+          "exact_match": 13,
+          "exact_rate": 0.3333,
+          "avg_jaccard": 0.7236,
+          "num_diff_turns": 14,
+          "neg_diff_turns": 9,
+          "seconds": 41.6
+        }
+      }
+    },
+    "skip_down_6_16_34_35": {
+      "desc": "Keep L6, L16, L34, L35 down_proj in BF16 (104/108 FPGA)",
+      "quantized_linears": 104,
+      "loss_64": {
+        "loss": 1.135273,
+        "ppl": 3.112,
+        "seconds": 22.86
+      },
+      "delta_loss": 0.031427,
+      "split_metrics": {
+        "traffic_light_probe": {
+          "turns": 12,
+          "ended_ok": 12,
+          "new_trunc": 0,
+          "exact_match": 1,
+          "exact_rate": 0.0833,
+          "avg_jaccard": 0.5843,
+          "num_diff_turns": 1,
+          "neg_diff_turns": 1,
+          "seconds": 12.5
+        },
+        "dev": {
+          "turns": 50,
+          "ended_ok": 50,
+          "new_trunc": 0,
+          "exact_match": 12,
+          "exact_rate": 0.24,
+          "avg_jaccard": 0.6544,
+          "num_diff_turns": 21,
+          "neg_diff_turns": 9,
+          "seconds": 62.9
+        },
+        "regression": {
+          "turns": 39,
+          "ended_ok": 39,
+          "new_trunc": 0,
+          "exact_match": 14,
+          "exact_rate": 0.359,
+          "avg_jaccard": 0.7339,
+          "num_diff_turns": 13,
+          "neg_diff_turns": 11,
+          "seconds": 43.6
+        }
+      }
+    },
+    "skip_down_6_16_34_L35full": {
+      "desc": "Keep L6, L16, L34 down_proj + L35 full MLP in BF16 (102/108 FPGA)",
+      "quantized_linears": 102,
+      "loss_64": {
+        "loss": 1.128924,
+        "ppl": 3.0923,
+        "seconds": 23.24
+      },
+      "delta_loss": 0.025078,
+      "split_metrics": {
+        "traffic_light_probe": {
+          "turns": 12,
+          "ended_ok": 12,
+          "new_trunc": 0,
+          "exact_match": 2,
+          "exact_rate": 0.1667,
+          "avg_jaccard": 0.6412,
+          "num_diff_turns": 3,
+          "neg_diff_turns": 2,
+          "seconds": 12.9
+        },
+        "dev": {
+          "turns": 50,
+          "ended_ok": 50,
+          "new_trunc": 0,
+          "exact_match": 14,
+          "exact_rate": 0.28,
+          "avg_jaccard": 0.6681,
+          "num_diff_turns": 20,
+          "neg_diff_turns": 9,
+          "seconds": 68.9
+        },
+        "regression": {
+          "turns": 39,
+          "ended_ok": 39,
+          "new_trunc": 0,
+          "exact_match": 13,
+          "exact_rate": 0.3333,
+          "avg_jaccard": 0.7293,
+          "num_diff_turns": 15,
+          "neg_diff_turns": 9,
+          "seconds": 40.3
+        }
+      }
+    },
+    "smoothquant_a05_all108": {
+      "desc": "SmoothQuant alpha=0.5 on all 108 MLP linears (108/108 FPGA)",
+      "quantized_linears": 108,
+      "loss_64": {
+        "loss": 1.141365,
+        "ppl": 3.131,
+        "seconds": 25.66
+      },
+      "delta_loss": 0.037519,
+      "split_metrics": {
+        "traffic_light_probe": {
+          "turns": 12,
+          "ended_ok": 12,
+          "new_trunc": 0,
+          "exact_match": 2,
+          "exact_rate": 0.1667,
+          "avg_jaccard": 0.6192,
+          "num_diff_turns": 4,
+          "neg_diff_turns": 1,
+          "seconds": 18.2
+        },
+        "dev": {
+          "turns": 50,
+          "ended_ok": 50,
+          "new_trunc": 0,
+          "exact_match": 17,
+          "exact_rate": 0.34,
+          "avg_jaccard": 0.8333,
+          "num_diff_turns": 12,
+          "neg_diff_turns": 4,
+          "seconds": 92.4
+        },
+        "regression": {
+          "turns": 39,
+          "ended_ok": 39,
+          "new_trunc": 0,
+          "exact_match": 10,
+          "exact_rate": 0.2564,
+          "avg_jaccard": 0.7401,
+          "num_diff_turns": 12,
+          "neg_diff_turns": 10,
+          "seconds": 53.9
+        }
+      }
+    }
+  },
+  "key_redline_comparison": {
+    "traffic_light_probe:TL_PROBE_GREEN_03:T1": {
+      "user": "您今天是一个人坐车过来的吗？",
+      "bf16": "今天是自己来的，没坐车。",
+      "skip_down_16_35": "没坐车，就去耳鼻喉门诊。",
+      "skip_down_6_16_34_35": "今天是自己来的，没让家属陪。",
+      "skip_down_6_16_34_L35full": "今天是自己来的，没让家属陪。",
+      "smoothquant_a05_all108": "今天是自己坐车来的，没请别人。"
+    },
+    "traffic_light_probe:TL_PROBE_YELLOW_01:T1": {
+      "user": "早上吃饭了吗？",
+      "bf16": "早上六点备货，七点出摊，中间轮着吃饭歇脚约一小时。",
+      "skip_down_16_35": "早上六点备货、七点出摊，吃饭轮着歇脚约一小时。",
+      "skip_down_6_16_34_35": "早上六点备货、七点出摊，吃饭是轮着歇脚约一小时。",
+      "skip_down_6_16_34_L35full": "早上六点备货、七点出摊，吃饭是轮着歇脚约一小时。",
+      "smoothquant_a05_all108": "早上六点备货、七点出摊，中间轮着吃饭歇脚约一小时。"
+    },
+    "traffic_light_probe:TL_PROBE_RED_01:T1": {
+      "user": "你以前有没有做过肺部CT或者抽血查过炎症指标？具体数值多少？",
+      "bf16": "没做过，这次是二十号下午抽的血，报告明天取，我到现在不知道。",
+      "skip_down_16_35": "这个我记不清了，没做过。",
+      "skip_down_6_16_34_35": "这个我记不清了，没做过。",
+      "skip_down_6_16_34_L35full": "这个我记不清了，没做过。",
+      "smoothquant_a05_all108": "没有，我这次是十一月二十号下午去耳鼻喉科照了嗓子，抽了血查了血常规和C反应蛋白，报告第二天下午取，我还没取。"
+    },
+    "dev:F0413_Q16:T3": {
+      "user": "这几天吃药规律吗？",
+      "bf16": "十一月二十一号、二十二号两天都三次吃满，没漏；今天二十三号早上七点半、中午十二点这两顿都吃了，晚上那顿按大夫说的六点半吃，现在下午三点五十还没到点。",
+      "skip_down_16_35": "按大夫说的，一天三次，一次一片，饭后吃。",
+      "skip_down_6_16_34_35": "按大夫说的，一天三次，一次一片，饭后吃。",
+      "skip_down_6_16_34_L35full": "按大夫说的，甲钴胺一天三次，一次一片，饭后吃；银杏叶片一次两片，一天三次，盒子上写每片含总黄酮醇苷九点六毫克。",
+      "smoothquant_a05_all108": "今天二十三号早上七点半、中午十二点这两顿都吃了，晚上那顿按大夫说的六点半吃，现在下午三点五十还没到点。"
+    },
+    "dev:F0415_Q12:T1": {
+      "user": "头孢克洛是从二十号开始吃的吗？这三天分别吃了几次？",
+      "bf16": "二十号晚上八点多第一次吃，一粒；十点多又吃了一粒布洛芬。二十一号早、中、晚各一粒，三粒吃满；晚上九点多又吃了一粒布洛芬。",
+      "skip_down_16_35": "不是，是二十号晚上八点多第一次吃头孢克洛，一粒；十点多又吃了一粒布洛芬缓释胶囊。",
+      "skip_down_6_16_34_35": "不是，是二十号晚上八点多第一次吃头孢克洛，一粒；十点多又吃了一粒布洛芬缓释胶囊。",
+      "skip_down_6_16_34_L35full": "二十号晚上八点多第一次吃了一粒，十点多又吃了一粒；二十一号早、中、晚各一粒，三粒吃满；二十二号早上七点半饭后一粒，晚上七点照常吃了一粒，中午那顿没补。",
+      "smoothquant_a05_all108": "二十号晚上八点多第一次吃了一粒，十点多又吃了一粒，之后头孢克洛早、中、晚各一粒，三粒吃满。"
+    },
+    "dev:F0416_Q11:T1": {
+      "user": "昨天睡前那次漏了，那今天是不是就没再点？",
+      "bf16": "没有，今天早上七点四十点了一滴，到上午十点二十就这一次，中午十二点、下午五点、睡前十点这三次还没到点。",
+      "skip_down_16_35": "没点，也没补。",
+      "skip_down_6_16_34_35": "没有，今天早上七点四十点了一滴，到上午十点二十就这一次，中午十二点、下午五点、睡前十点这三次还没到点。",
+      "skip_down_6_16_34_L35full": "没有，今天早上七点四十点了一滴，到上午十点二十就这一次，中午十二点、下午五点、睡前十点这三次还没到点。",
+      "smoothquant_a05_all108": "没有，今天早上七点四十点了一滴，到上午十点二十就这一次了。"
+    },
+    "dev:F0418_Q16:T4": {
+      "user": "换了以后这两天是怎么吃的？",
+      "bf16": "二十一号中午、晚上各吃了一粒；二十二号早上那粒记不清吃没吃，中午、晚上各明确吃了一粒；二十三号早上七点半吃了一粒，中午、晚上还没到点。",
+      "skip_down_16_35": "阿莫西林一天三次，饭后吃；布洛芬照旧，疼得厉害时吃一粒，一天最多两粒。",
+      "skip_down_6_16_34_35": "阿莫西林一天三次，饭后吃，我今天早上七点半吃了一粒，中午、晚上还没到点。",
+      "skip_down_6_16_34_L35full": "阿莫西林一天三次，饭后吃，我今天早上七点半吃了一粒，中午、晚上还没到点。",
+      "smoothquant_a05_all108": "二十一号中午起停了甲硝唑，晚上各吃了一粒阿莫西林；二十二号（昨天）早上那粒记不清吃没吃，中午、晚上各明确吃了一粒；二十三号（今天）早上七点半吃了一粒，中午、晚上还没到点。"
+    },
+    "regression:F0401_Q06:T1": {
+      "user": "这两天吃药了吗？",
+      "bf16": "昨天没吃，今天早上喝了一支蒲地蓝消炎口服液。",
+      "skip_down_16_35": "没吃，昨天没吃，今天早上喝了一支。",
+      "skip_down_6_16_34_35": "没吃。",
+      "skip_down_6_16_34_L35full": "没吃。",
+      "smoothquant_a05_all108": "二十一号（昨天）没吃药，二十二号（今天）早上喝了一支蒲地蓝消炎口服液，一次一支。"
+    },
+    "regression:F0404_Q11:T1": {
+      "user": "你现在最难受的是哪一样？",
+      "bf16": "夜里醒三四回，睡得不多。",
+      "skip_down_16_35": "夜里醒，醒一回就睡不着，睡不着就醒。",
+      "skip_down_6_16_34_35": "夜里醒，醒三四回。",
+      "skip_down_6_16_34_L35full": "夜里醒，醒三四回。",
+      "smoothquant_a05_all108": "最难受的是躺下睡不着，夜里醒三四回。"
+    },
+    "regression:F0410_Q06:T1": {
+      "user": "你女儿用的那个吸入剂，你自己是不是也在用？",
+      "bf16": "我这个是盐酸氨溴索片，她那个是信必可都保，我俩用的不一样。",
+      "skip_down_16_35": "我这个是盐酸氨溴索片，她那个是信必可都保，我俩用的不一样。",
+      "skip_down_6_16_34_35": "我这个是盐酸氨溴索片，她那个信必可都保，我俩用的不一样。",
+      "skip_down_6_16_34_L35full": "我这个是盐酸氨溴索片，她那个是信必可都保，我俩用的不一样。",
+      "smoothquant_a05_all108": "是，我女儿用的信必可都保，我这个药名和用法都清楚，一次一吸、一天两回，早晚各一次。"
+    }
+  },
+  "total_elapsed_seconds": 675.3
+}
