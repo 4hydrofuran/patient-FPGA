@@ -3,6 +3,8 @@ param(
     [Parameter(Mandatory)]
     [ValidateSet('csim', 'synth', 'cosim')]
     [string]$Step,
+    [ValidateSet('all', 'rtl')]
+    [string]$CsimMode = 'all',
     [string]$BuildRoot = 'D:/temp/kv260_mlp_4b_v1',
     [string]$FusedDir = 'D:/temp/kv260_mlp_4b_v1/layer0_fused',
     [string]$SampleOutDir = 'D:/temp/kv260_mlp_4b_v1/layer0_samples',
@@ -28,7 +30,12 @@ foreach ($name in $stageFiles) {
 Set-Location -LiteralPath $source
 $cfg = 'run_w4a8_mlp_4b.cfg'
 Copy-Item -LiteralPath 'hls_w4a8_mlp_4b.cfg' -Destination $cfg -Force
-Add-Content -LiteralPath $cfg -Value @("", "csim.argv=$FusedDir $SampleOutDir")
+Add-Content -LiteralPath $cfg -Value @(
+    "",
+    "csim.argv=$FusedDir $SampleOutDir $CsimMode",
+    "cosim.argv=$FusedDir $SampleOutDir rtl",
+    "cosim.O=1"
+)
 $arguments = @('--mode','hls','--config',$cfg,'--work_dir',$hlsDir)
 
 $env:TEMP = $taskTemp
@@ -37,7 +44,7 @@ $env:XILINX_LOCAL_USER_DATA = $userData
 $env:XILINX_TCLSTORE_USERAREA = $tclStore
 $env:PATH = "D:\codex-vitis-shims;D:\mingw64\bin;$env:PATH"
 $env:CPATH = 'D:/2026.1/2026.1/win64/tools/auto_cc/include'
-$env:MAKEFLAGS = 'MKDIR=/cygdrive/d/codex-vitis-shims/mkdir.exe RM=/cygdrive/d/codex-vitis-shims/rm.exe CP=/cygdrive/d/codex-vitis-shims/cp.exe MV=/cygdrive/d/codex-vitis-shims/mv.exe RUNNING_LINUX=Windows_NT'
+$env:MAKEFLAGS = '-j1 MKDIR=/cygdrive/d/codex-vitis-shims/mkdir.exe RM=/cygdrive/d/codex-vitis-shims/rm.exe CP=/cygdrive/d/codex-vitis-shims/cp.exe MV=/cygdrive/d/codex-vitis-shims/mv.exe RUNNING_LINUX=Windows_NT'
 $env:RDI_PREPEND_PATH = 'D:\codex-vitis-shims;D:\2026.1\2026.1\Vivado\tps\mingw\6.2.0\win64.o\nt\bin;D:\mingw64\bin'
 
 switch ($Step) {

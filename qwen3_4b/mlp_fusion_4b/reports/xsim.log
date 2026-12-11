@@ -1,0 +1,691 @@
+#-----------------------------------------------------------
+# xsim v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Thu Dec 10 21:05:00 2026
+# Process ID         : 19072
+# Current directory  : D:/temp/kv260_mlp_4b_v1/hls_build/hls/sim/verilog
+# Command line       : xsim.exe -mode tcl -source {xsim.dir/w4a8_mlp/xsim_script.tcl}
+# Log file           : D:/temp/kv260_mlp_4b_v1/hls_build/hls/sim/verilog/xsim.log
+# Journal file       : D:/temp/kv260_mlp_4b_v1/hls_build/hls/sim/verilog\xsim.jou
+# Running On         : chenmuyang
+# Platform           : Windows 11
+# Operating System   : 26300
+# Processor Detail   : Intel(R) Core(TM) Ultra 5 125H
+# CPU Frequency      : 2995 MHz
+# CPU Physical cores : 14
+# CPU Logical cores  : 18
+# Host memory        : 33945 MB
+# Swap memory        : 2147 MB
+# Total Virtual      : 36093 MB
+# Available Virtual  : 16305 MB
+#-----------------------------------------------------------
+source xsim.dir/w4a8_mlp/xsim_script.tcl
+# xsim {w4a8_mlp} -testplusarg UVM_VERBOSITY=UVM_NONE -testplusarg UVM_TESTNAME=w4a8_mlp_test_lib -testplusarg UVM_TIMEOUT=20000000000000 -autoloadwcfg -tclbatch {w4a8_mlp.tcl}
+Time resolution is 1 ps
+source w4a8_mlp.tcl
+## run all
+UVM_INFO D:/2026.1/2026.1/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18601) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO D:/2026.1/2026.1/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18648) @ 0: reporter [NO_DPI_TSTNAME] UVM_NO_DPI defined--getting UVM_TESTNAME directly, without DPI
+UVM_INFO D:/2026.1/2026.1/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(18752) @ 0: reporter [UVMTOP] UVM testbench topology:
+--------------------------------------------------------------------------------------
+Name                         Type                              Size  Value            
+--------------------------------------------------------------------------------------
+uvm_test_top                 w4a8_mlp_test_lib                 -     @377             
+  top_env                    w4a8_mlp_env                      -     @388             
+    axi_lite_control         uvm_env                           -     @541             
+      item_rtr_port          uvm_analysis_port                 -     @560             
+      item_wtr_port          uvm_analysis_port                 -     @550             
+      master                 uvm_agent                         -     @1013            
+        ardrv                uvm_driver #(REQ,RSP)             -     @1688            
+          item_read_imp      uvm_analysis_port                 -     @1717            
+          rsp_port           uvm_analysis_port                 -     @1707            
+          seq_item_port      uvm_seq_item_pull_port            -     @1697            
+          m_num_sent         integral                          32    'h0              
+        arsqr                axi_sequencer                     -     @1727            
+          rsp_export         uvm_analysis_export               -     @1736            
+          seq_item_export    uvm_seq_item_pull_imp             -     @1854            
+          arbitration_queue  array                             0     -                
+          lock_queue         array                             0     -                
+          num_last_reqs      integral                          32    'd1              
+          num_last_rsps      integral                          32    'd1              
+        awdrv                uvm_driver #(REQ,RSP)             -     @1160            
+          item_read_imp      uvm_analysis_port                 -     @1189            
+          rsp_port           uvm_analysis_port                 -     @1179            
+          seq_item_port      uvm_seq_item_pull_port            -     @1169            
+          m_num_sent         integral                          32    'h0              
+        awsqr                axi_sequencer                     -     @1199            
+          rsp_export         uvm_analysis_export               -     @1208            
+          seq_item_export    uvm_seq_item_pull_imp             -     @1326            
+          arbitration_queue  array                             0     -                
+          lock_queue         array                             0     -                
+          num_last_reqs      integral                          32    'd1              
+          num_last_rsps      integral                          32    'd1              
+        bdrv                 uvm_driver #(REQ,RSP)             -     @1512            
+          item_read_imp      uvm_analysis_port                 -     @1541            
+          rsp_port           uvm_analysis_port                 -     @1531            
+          seq_item_port      uvm_seq_item_pull_port            -     @1521            
+          m_num_sent         integral                          32    'h0              
+        bsqr                 axi_sequencer                     -     @1551            
+          rsp_export         uvm_analysis_export               -     @1560            
+          seq_item_export    uvm_seq_item_pull_imp             -     @1678            
+          arbitration_queue  array                             0     -                
+          lock_queue         array                             0     -                
+          num_last_reqs      integral                          32    'd1              
+          num_last_rsps      integral                          32    'd1              
+        rdrv                 uvm_driver #(REQ,RSP)             -     @1864            
+          item_read_imp      uvm_analysis_port                 -     @1893            
+          rsp_port           uvm_analysis_port                 -     @1883            
+          seq_item_port      uvm_seq_item_pull_port            -     @1873            
+          m_num_sent         integral                          32    'h0              
+        rsqr                 axi_sequencer                     -     @1903            
+          rsp_export         uvm_analysis_export               -     @1912            
+          seq_item_export    uvm_seq_item_pull_imp             -     @2030            
+          arbitration_queue  array                             0     -                
+          lock_queue         array                             0     -                
+          num_last_reqs      integral                          32    'd1              
+          num_last_rsps      integral                          32    'd1              
+        wdrv                 uvm_driver #(REQ,RSP)             -     @1336            
+          item_read_imp      uvm_analysis_port                 -     @1365            
+          rsp_port           uvm_analysis_port                 -     @1355            
+          seq_item_port      uvm_seq_item_pull_port            -     @1345            
+          m_num_sent         integral                          32    'h0              
+        wsqr                 axi_sequencer                     -     @1375            
+          rsp_export         uvm_analysis_export               -     @1384            
+          seq_item_export    uvm_seq_item_pull_imp             -     @1502            
+          arbitration_queue  array                             0     -                
+          lock_queue         array                             0     -                
+          num_last_reqs      integral                          32    'd1              
+          num_last_rsps      integral                          32    'd1              
+      monitor                uvm_monitor                       -     @835             
+        item_ar2r_port       uvm_analysis_port                 -     @904             
+        item_ar_port         uvm_analysis_port                 -     @874             
+        item_aw2b_port       uvm_analysis_port                 -     @894             
+        item_aw_port         uvm_analysis_port                 -     @844             
+        item_b_port          uvm_analysis_port                 -     @864             
+        item_r_port          uvm_analysis_port                 -     @884             
+        item_w_port          uvm_analysis_port                 -     @854             
+        checks_enable        integral                          1     'h1              
+        coverage_enable      integral                          1     'h1              
+      state                  axi_state                         -     @914             
+        ar2r_imp             uvm_analysis_imp_ar2r             -     @983             
+        ar_imp               uvm_analysis_imp_ar               -     @953             
+        aw2b_imp             uvm_analysis_imp_aw2b             -     @973             
+        aw_imp               uvm_analysis_imp_aw               -     @923             
+        b_imp                uvm_analysis_imp_b                -     @943             
+        item_rtr_port        uvm_analysis_port                 -     @1003            
+        item_wtr_port        uvm_analysis_port                 -     @993             
+        r_imp                uvm_analysis_imp_r                -     @963             
+        w_imp                uvm_analysis_imp_w                -     @933             
+        avg_rate             integral                          32    'h0              
+        exp_rate             integral                          32    'h0              
+        win_size             integral                          32    'h0              
+        bqnum_for_slaseq     integral                          32    'h0              
+        rq_from_model_num    integral                          32    'h0              
+      vsqr                   axi_virtual_sequencer             -     @1022            
+        rsp_export           uvm_analysis_export               -     @1031            
+        seq_item_export      uvm_seq_item_pull_imp             -     @1149            
+        arbitration_queue    array                             0     -                
+        lock_queue           array                             0     -                
+        num_last_reqs        integral                          32    'd1              
+        num_last_rsps        integral                          32    'd1              
+      cfg                    axi_cfg                           -     @407             
+        has_checker          integral                          1     'h1              
+        has_coverage         integral                          1     'h1              
+        id_num               integral                          32    'h1              
+        reset_level          reset_level_enum                  32    RESET_LEVEL_LOW  
+        drv_type             drv_type_enum                     32    MASTER           
+        write_latency_mode   latency_mode_enum                 32    CHANNEL_FIRST    
+        read_latency_mode    latency_mode_enum                 32    CHANNEL_FIRST    
+        clatency             axi_latency                       -     @539             
+          wr_latency         integral                          32    'h0              
+          rd_latency         integral                          32    'h0              
+    axi_master_gmem_sw       uvm_env                           -     @446             
+      item_rtr_port          uvm_analysis_port                 -     @465             
+      item_wtr_port          uvm_analysis_port                 -     @455             
+      monitor                uvm_monitor                       -     @2113            
+        item_ar2r_port       uvm_analysis_port                 -     @2182            
+        item_ar_port         uvm_analysis_port                 -     @2152            
+        item_aw2b_port       uvm_analysis_port                 -     @2172            
+        item_aw_port         uvm_analysis_port                 -     @2122            
+        item_b_port          uvm_analysis_port                 -     @2142            
+        item_r_port          uvm_analysis_port                 -     @2162            
+        item_w_port          uvm_analysis_port                 -     @2132            
+        checks_enable        integral                          1     'h1              
+        coverage_enable      integral                          1     'h1              
+      slave                  uvm_agent                         -     @2291            
+        ardrv                uvm_driver #(REQ,RSP)             -     @2968            
+          item_read_imp      uvm_analysis_port                 -     @2997            
+          rsp_port           uvm_analysis_port                 -     @2987            
+          seq_item_port      uvm_seq_item_pull_port            -     @2977            
+          m_num_sent         integral                          32    'h0              
+        arsqr                axi_sequencer                     -     @3007            
+          rsp_export         uvm_analysis_export               -     @3016            
+          seq_item_export    uvm_seq_item_pull_imp             -     @3134            
+          arbitration_queue  array                             0     -                
+          lock_queue         array                             0     -                
+          num_last_reqs      integral                          32    'd1              
+          num_last_rsps      integral                          32    'd1              
+        awdrv                uvm_driver #(REQ,RSP)             -     @2440            
+          item_read_imp      uvm_analysis_port                 -     @2469            
+          rsp_port           uvm_analysis_port                 -     @2459            
+          seq_item_port      uvm_seq_item_pull_port            -     @2449            
+          m_num_sent         integral                          32    'h0              
+        awsqr                axi_sequencer                     -     @2479            
+          rsp_export         uvm_analysis_export               -     @2488            
+          seq_item_export    uvm_seq_item_pull_imp             -     @2606            
+          arbitration_queue  array                             0     -                
+          lock_queue         array                             0     -                
+          num_last_reqs      integral                          32    'd1              
+          num_last_rsps      integral                          32    'd1              
+        bdrv                 uvm_driver #(REQ,RSP)             -     @2792            
+          item_read_imp      uvm_analysis_port                 -     @2821            
+          rsp_port           uvm_analysis_port                 -     @2811            
+          seq_item_port      uvm_seq_item_pull_port            -     @2801            
+          m_num_sent         integral                          32    'h0              
+        bsqr                 axi_sequencer                     -     @2831            
+          rsp_export         uvm_analysis_export               -     @2840            
+          seq_item_export    uvm_seq_item_pull_imp             -     @2958            
+          arbitration_queue  array                             0     -                
+          lock_queue         array                             0     -                
+          num_last_reqs      integral                          32    'd1              
+          num_last_rsps      integral                          32    'd1              
+        rdrv                 uvm_driver #(REQ,RSP)             -     @3144            
+          item_read_imp      uvm_analysis_port                 -     @3173            
+          rsp_port           uvm_analysis_port                 -     @3163            
+          seq_item_port      uvm_seq_item_pull_port            -     @3153            
+          m_num_sent         integral                          32    'h0              
+        rsqr                 axi_sequencer                     -     @3183            
+          rsp_export         uvm_analysis_export               -     @3192            
+          seq_item_export    uvm_seq_item_pull_imp             -     @3310            
+          arbitration_queue  array                             0     -                
+          lock_queue         array                             0     -                
+          num_last_reqs      integral                          32    'd1              
+          num_last_rsps      integral                          32    'd1              
+        wdrv                 uvm_driver #(REQ,RSP)             -     @2616            
+          item_read_imp      uvm_analysis_port                 -     @2645            
+          rsp_port           uvm_analysis_port                 -     @2635            
+          seq_item_port      uvm_seq_item_pull_port            -     @2625            
+          m_num_sent         integral                          32    'h0              
+        wsqr                 axi_sequencer                     -     @2655            
+          rsp_export         uvm_analysis_export               -     @2664            
+          seq_item_export    uvm_seq_item_pull_imp             -     @2782            
+          arbitration_queue  array                             0     -                
+          lock_queue         array                             0     -                
+          num_last_reqs      integral                          32    'd1              
+          num_last_rsps      integral                          32    'd1              
+      state                  axi_state                         -     @2192            
+        ar2r_imp             uvm_analysis_imp_ar2r             -     @2261            
+        ar_imp               uvm_analysis_imp_ar               -     @2231            
+        aw2b_imp             uvm_analysis_imp_aw2b             -     @2251            
+        aw_imp               uvm_analysis_imp_aw               -     @2201            
+        b_imp                uvm_analysis_imp_b                -     @2221            
+        item_rtr_port        uvm_analysis_port                 -     @2281            
+        item_wtr_port        uvm_analysis_port                 -     @2271            
+        r_imp                uvm_analysis_imp_r                -     @2241            
+        w_imp                uvm_analysis_imp_w                -     @2211            
+        avg_rate             integral                          32    'h0              
+        exp_rate             integral                          32    'h0              
+        win_size             integral                          32    'h0              
+        bqnum_for_slaseq     integral                          32    'h0              
+        rq_from_model_num    integral                          32    'h0              
+      vsqr                   axi_virtual_sequencer             -     @2300            
+        rsp_export           uvm_analysis_export               -     @2309            
+        seq_item_export      uvm_seq_item_pull_imp             -     @2427            
+        arbitration_queue    array                             0     -                
+        lock_queue           array                             0     -                
+        num_last_reqs        integral                          32    'd1              
+        num_last_rsps        integral                          32    'd1              
+      cfg                    axi_cfg                           -     @404             
+        has_checker          integral                          1     'h1              
+        has_coverage         integral                          1     'h1              
+        id_num               integral                          32    'h1              
+        reset_level          reset_level_enum                  32    RESET_LEVEL_LOW  
+        drv_type             drv_type_enum                     32    SLAVE            
+        write_latency_mode   latency_mode_enum                 32    TRANSACTION_FIRST
+        read_latency_mode    latency_mode_enum                 32    TRANSACTION_FIRST
+        clatency             axi_latency_gmem_sw               -     @444             
+          wr_latency         integral                          32    'h0              
+          rd_latency         integral                          32    'h0              
+    axi_master_gmem_w        uvm_env                           -     @414             
+      item_rtr_port          uvm_analysis_port                 -     @433             
+      item_wtr_port          uvm_analysis_port                 -     @423             
+      monitor                uvm_monitor                       -     @3391            
+        item_ar2r_port       uvm_analysis_port                 -     @3460            
+        item_ar_port         uvm_analysis_port                 -     @3430            
+        item_aw2b_port       uvm_analysis_port                 -     @3450            
+        item_aw_port         uvm_analysis_port                 -     @3400            
+        item_b_port          uvm_analysis_port                 -     @3420            
+        item_r_port          uvm_analysis_port                 -     @3440            
+        item_w_port          uvm_analysis_port                 -     @3410            
+        checks_enable        integral                          1     'h1              
+        coverage_enable      integral                          1     'h1              
+      slave                  uvm_agent                         -     @3569            
+        ardrv                uvm_driver #(REQ,RSP)             -     @4246            
+          item_read_imp      uvm_analysis_port                 -     @4275            
+          rsp_port           uvm_analysis_port                 -     @4265            
+          seq_item_port      uvm_seq_item_pull_port            -     @4255            
+          m_num_sent         integral                          32    'h0              
+        arsqr                axi_sequencer                     -     @4285            
+          rsp_export         uvm_analysis_export               -     @4294            
+          seq_item_export    uvm_seq_item_pull_imp             -     @4412            
+          arbitration_queue  array                             0     -                
+          lock_queue         array                             0     -                
+          num_last_reqs      integral                          32    'd1              
+          num_last_rsps      integral                          32    'd1              
+        awdrv                uvm_driver #(REQ,RSP)             -     @3718            
+          item_read_imp      uvm_analysis_port                 -     @3747            
+          rsp_port           uvm_analysis_port                 -     @3737            
+          seq_item_port      uvm_seq_item_pull_port            -     @3727            
+          m_num_sent         integral                          32    'h0              
+        awsqr                axi_sequencer                     -     @3757            
+          rsp_export         uvm_analysis_export               -     @3766            
+          seq_item_export    uvm_seq_item_pull_imp             -     @3884            
+          arbitration_queue  array                             0     -                
+          lock_queue         array                             0     -                
+          num_last_reqs      integral                          32    'd1              
+          num_last_rsps      integral                          32    'd1              
+        bdrv                 uvm_driver #(REQ,RSP)             -     @4070            
+          item_read_imp      uvm_analysis_port                 -     @4099            
+          rsp_port           uvm_analysis_port                 -     @4089            
+          seq_item_port      uvm_seq_item_pull_port            -     @4079            
+          m_num_sent         integral                          32    'h0              
+        bsqr                 axi_sequencer                     -     @4109            
+          rsp_export         uvm_analysis_export               -     @4118            
+          seq_item_export    uvm_seq_item_pull_imp             -     @4236            
+          arbitration_queue  array                             0     -                
+          lock_queue         array                             0     -                
+          num_last_reqs      integral                          32    'd1              
+          num_last_rsps      integral                          32    'd1              
+        rdrv                 uvm_driver #(REQ,RSP)             -     @4422            
+          item_read_imp      uvm_analysis_port                 -     @4451            
+          rsp_port           uvm_analysis_port                 -     @4441            
+          seq_item_port      uvm_seq_item_pull_port            -     @4431            
+          m_num_sent         integral                          32    'h0              
+        rsqr                 axi_sequencer                     -     @4461            
+          rsp_export         uvm_analysis_export               -     @4470            
+          seq_item_export    uvm_seq_item_pull_imp             -     @4588            
+          arbitration_queue  array                             0     -                
+          lock_queue         array                             0     -                
+          num_last_reqs      integral                          32    'd1              
+          num_last_rsps      integral                          32    'd1              
+        wdrv                 uvm_driver #(REQ,RSP)             -     @3894            
+          item_read_imp      uvm_analysis_port                 -     @3923            
+          rsp_port           uvm_analysis_port                 -     @3913            
+          seq_item_port      uvm_seq_item_pull_port            -     @3903            
+          m_num_sent         integral                          32    'h0              
+        wsqr                 axi_sequencer                     -     @3933            
+          rsp_export         uvm_analysis_export               -     @3942            
+          seq_item_export    uvm_seq_item_pull_imp             -     @4060            
+          arbitration_queue  array                             0     -                
+          lock_queue         array                             0     -                
+          num_last_reqs      integral                          32    'd1              
+          num_last_rsps      integral                          32    'd1              
+      state                  axi_state                         -     @3470            
+        ar2r_imp             uvm_analysis_imp_ar2r             -     @3539            
+        ar_imp               uvm_analysis_imp_ar               -     @3509            
+        aw2b_imp             uvm_analysis_imp_aw2b             -     @3529            
+        aw_imp               uvm_analysis_imp_aw               -     @3479            
+        b_imp                uvm_analysis_imp_b                -     @3499            
+        item_rtr_port        uvm_analysis_port                 -     @3559            
+        item_wtr_port        uvm_analysis_port                 -     @3549            
+        r_imp                uvm_analysis_imp_r                -     @3519            
+        w_imp                uvm_analysis_imp_w                -     @3489            
+        avg_rate             integral                          32    'h0              
+        exp_rate             integral                          32    'h0              
+        win_size             integral                          32    'h0              
+        bqnum_for_slaseq     integral                          32    'h0              
+        rq_from_model_num    integral                          32    'h0              
+      vsqr                   axi_virtual_sequencer             -     @3578            
+        rsp_export           uvm_analysis_export               -     @3587            
+        seq_item_export      uvm_seq_item_pull_imp             -     @3705            
+        arbitration_queue    array                             0     -                
+        lock_queue           array                             0     -                
+        num_last_reqs        integral                          32    'd1              
+        num_last_rsps        integral                          32    'd1              
+      cfg                    axi_cfg                           -     @403             
+        has_checker          integral                          1     'h1              
+        has_coverage         integral                          1     'h1              
+        id_num               integral                          32    'h1              
+        reset_level          reset_level_enum                  32    RESET_LEVEL_LOW  
+        drv_type             drv_type_enum                     32    SLAVE            
+        write_latency_mode   latency_mode_enum                 32    TRANSACTION_FIRST
+        read_latency_mode    latency_mode_enum                 32    TRANSACTION_FIRST
+        clatency             axi_latency_gmem_w                -     @409             
+          wr_latency         integral                          32    'h0              
+          rd_latency         integral                          32    'h0              
+    axi_master_gmem_x        uvm_env                           -     @478             
+      item_rtr_port          uvm_analysis_port                 -     @497             
+      item_wtr_port          uvm_analysis_port                 -     @487             
+      monitor                uvm_monitor                       -     @4669            
+        item_ar2r_port       uvm_analysis_port                 -     @4738            
+        item_ar_port         uvm_analysis_port                 -     @4708            
+        item_aw2b_port       uvm_analysis_port                 -     @4728            
+        item_aw_port         uvm_analysis_port                 -     @4678            
+        item_b_port          uvm_analysis_port                 -     @4698            
+        item_r_port          uvm_analysis_port                 -     @4718            
+        item_w_port          uvm_analysis_port                 -     @4688            
+        checks_enable        integral                          1     'h1              
+        coverage_enable      integral                          1     'h1              
+      slave                  uvm_agent                         -     @4847            
+        ardrv                uvm_driver #(REQ,RSP)             -     @5524            
+          item_read_imp      uvm_analysis_port                 -     @5553            
+          rsp_port           uvm_analysis_port                 -     @5543            
+          seq_item_port      uvm_seq_item_pull_port            -     @5533            
+          m_num_sent         integral                          32    'h0              
+        arsqr                axi_sequencer                     -     @5563            
+          rsp_export         uvm_analysis_export               -     @5572            
+          seq_item_export    uvm_seq_item_pull_imp             -     @5690            
+          arbitration_queue  array                             0     -                
+          lock_queue         array                             0     -                
+          num_last_reqs      integral                          32    'd1              
+          num_last_rsps      integral                          32    'd1              
+        awdrv                uvm_driver #(REQ,RSP)             -     @4996            
+          item_read_imp      uvm_analysis_port                 -     @5025            
+          rsp_port           uvm_analysis_port                 -     @5015            
+          seq_item_port      uvm_seq_item_pull_port            -     @5005            
+          m_num_sent         integral                          32    'h0              
+        awsqr                axi_sequencer                     -     @5035            
+          rsp_export         uvm_analysis_export               -     @5044            
+          seq_item_export    uvm_seq_item_pull_imp             -     @5162            
+          arbitration_queue  array                             0     -                
+          lock_queue         array                             0     -                
+          num_last_reqs      integral                          32    'd1              
+          num_last_rsps      integral                          32    'd1              
+        bdrv                 uvm_driver #(REQ,RSP)             -     @5348            
+          item_read_imp      uvm_analysis_port                 -     @5377            
+          rsp_port           uvm_analysis_port                 -     @5367            
+          seq_item_port      uvm_seq_item_pull_port            -     @5357            
+          m_num_sent         integral                          32    'h0              
+        bsqr                 axi_sequencer                     -     @5387            
+          rsp_export         uvm_analysis_export               -     @5396            
+          seq_item_export    uvm_seq_item_pull_imp             -     @5514            
+          arbitration_queue  array                             0     -                
+          lock_queue         array                             0     -                
+          num_last_reqs      integral                          32    'd1              
+          num_last_rsps      integral                          32    'd1              
+        rdrv                 uvm_driver #(REQ,RSP)             -     @5700            
+          item_read_imp      uvm_analysis_port                 -     @5729            
+          rsp_port           uvm_analysis_port                 -     @5719            
+          seq_item_port      uvm_seq_item_pull_port            -     @5709            
+          m_num_sent         integral                          32    'h0              
+        rsqr                 axi_sequencer                     -     @5739            
+          rsp_export         uvm_analysis_export               -     @5748            
+          seq_item_export    uvm_seq_item_pull_imp             -     @5866            
+          arbitration_queue  array                             0     -                
+          lock_queue         array                             0     -                
+          num_last_reqs      integral                          32    'd1              
+          num_last_rsps      integral                          32    'd1              
+        wdrv                 uvm_driver #(REQ,RSP)             -     @5172            
+          item_read_imp      uvm_analysis_port                 -     @5201            
+          rsp_port           uvm_analysis_port                 -     @5191            
+          seq_item_port      uvm_seq_item_pull_port            -     @5181            
+          m_num_sent         integral                          32    'h0              
+        wsqr                 axi_sequencer                     -     @5211            
+          rsp_export         uvm_analysis_export               -     @5220            
+          seq_item_export    uvm_seq_item_pull_imp             -     @5338            
+          arbitration_queue  array                             0     -                
+          lock_queue         array                             0     -                
+          num_last_reqs      integral                          32    'd1              
+          num_last_rsps      integral                          32    'd1              
+      state                  axi_state                         -     @4748            
+        ar2r_imp             uvm_analysis_imp_ar2r             -     @4817            
+        ar_imp               uvm_analysis_imp_ar               -     @4787            
+        aw2b_imp             uvm_analysis_imp_aw2b             -     @4807            
+        aw_imp               uvm_analysis_imp_aw               -     @4757            
+        b_imp                uvm_analysis_imp_b                -     @4777            
+        item_rtr_port        uvm_analysis_port                 -     @4837            
+        item_wtr_port        uvm_analysis_port                 -     @4827            
+        r_imp                uvm_analysis_imp_r                -     @4797            
+        w_imp                uvm_analysis_imp_w                -     @4767            
+        avg_rate             integral                          32    'h0              
+        exp_rate             integral                          32    'h0              
+        win_size             integral                          32    'h0              
+        bqnum_for_slaseq     integral                          32    'h0              
+        rq_from_model_num    integral                          32    'h0              
+      vsqr                   axi_virtual_sequencer             -     @4856            
+        rsp_export           uvm_analysis_export               -     @4865            
+        seq_item_export      uvm_seq_item_pull_imp             -     @4983            
+        arbitration_queue    array                             0     -                
+        lock_queue           array                             0     -                
+        num_last_reqs        integral                          32    'd1              
+        num_last_rsps        integral                          32    'd1              
+      cfg                    axi_cfg                           -     @405             
+        has_checker          integral                          1     'h1              
+        has_coverage         integral                          1     'h1              
+        id_num               integral                          32    'h1              
+        reset_level          reset_level_enum                  32    RESET_LEVEL_LOW  
+        drv_type             drv_type_enum                     32    SLAVE            
+        write_latency_mode   latency_mode_enum                 32    TRANSACTION_FIRST
+        read_latency_mode    latency_mode_enum                 32    TRANSACTION_FIRST
+        clatency             axi_latency_gmem_x                -     @476             
+          wr_latency         integral                          32    'h0              
+          rd_latency         integral                          32    'h0              
+    axi_master_gmem_y        uvm_env                           -     @510             
+      item_rtr_port          uvm_analysis_port                 -     @529             
+      item_wtr_port          uvm_analysis_port                 -     @519             
+      monitor                uvm_monitor                       -     @5947            
+        item_ar2r_port       uvm_analysis_port                 -     @6016            
+        item_ar_port         uvm_analysis_port                 -     @5986            
+        item_aw2b_port       uvm_analysis_port                 -     @6006            
+        item_aw_port         uvm_analysis_port                 -     @5956            
+        item_b_port          uvm_analysis_port                 -     @5976            
+        item_r_port          uvm_analysis_port                 -     @5996            
+        item_w_port          uvm_analysis_port                 -     @5966            
+        checks_enable        integral                          1     'h1              
+        coverage_enable      integral                          1     'h1              
+      slave                  uvm_agent                         -     @6125            
+        ardrv                uvm_driver #(REQ,RSP)             -     @6802            
+          item_read_imp      uvm_analysis_port                 -     @6831            
+          rsp_port           uvm_analysis_port                 -     @6821            
+          seq_item_port      uvm_seq_item_pull_port            -     @6811            
+          m_num_sent         integral                          32    'h0              
+        arsqr                axi_sequencer                     -     @6841            
+          rsp_export         uvm_analysis_export               -     @6850            
+          seq_item_export    uvm_seq_item_pull_imp             -     @6968            
+          arbitration_queue  array                             0     -                
+          lock_queue         array                             0     -                
+          num_last_reqs      integral                          32    'd1              
+          num_last_rsps      integral                          32    'd1              
+        awdrv                uvm_driver #(REQ,RSP)             -     @6274            
+          item_read_imp      uvm_analysis_port                 -     @6303            
+          rsp_port           uvm_analysis_port                 -     @6293            
+          seq_item_port      uvm_seq_item_pull_port            -     @6283            
+          m_num_sent         integral                          32    'h0              
+        awsqr                axi_sequencer                     -     @6313            
+          rsp_export         uvm_analysis_export               -     @6322            
+          seq_item_export    uvm_seq_item_pull_imp             -     @6440            
+          arbitration_queue  array                             0     -                
+          lock_queue         array                             0     -                
+          num_last_reqs      integral                          32    'd1              
+          num_last_rsps      integral                          32    'd1              
+        bdrv                 uvm_driver #(REQ,RSP)             -     @6626            
+          item_read_imp      uvm_analysis_port                 -     @6655            
+          rsp_port           uvm_analysis_port                 -     @6645            
+          seq_item_port      uvm_seq_item_pull_port            -     @6635            
+          m_num_sent         integral                          32    'h0              
+        bsqr                 axi_sequencer                     -     @6665            
+          rsp_export         uvm_analysis_export               -     @6674            
+          seq_item_export    uvm_seq_item_pull_imp             -     @6792            
+          arbitration_queue  array                             0     -                
+          lock_queue         array                             0     -                
+          num_last_reqs      integral                          32    'd1              
+          num_last_rsps      integral                          32    'd1              
+        rdrv                 uvm_driver #(REQ,RSP)             -     @6978            
+          item_read_imp      uvm_analysis_port                 -     @7007            
+          rsp_port           uvm_analysis_port                 -     @6997            
+          seq_item_port      uvm_seq_item_pull_port            -     @6987            
+          m_num_sent         integral                          32    'h0              
+        rsqr                 axi_sequencer                     -     @7017            
+          rsp_export         uvm_analysis_export               -     @7026            
+          seq_item_export    uvm_seq_item_pull_imp             -     @7144            
+          arbitration_queue  array                             0     -                
+          lock_queue         array                             0     -                
+          num_last_reqs      integral                          32    'd1              
+          num_last_rsps      integral                          32    'd1              
+        wdrv                 uvm_driver #(REQ,RSP)             -     @6450            
+          item_read_imp      uvm_analysis_port                 -     @6479            
+          rsp_port           uvm_analysis_port                 -     @6469            
+          seq_item_port      uvm_seq_item_pull_port            -     @6459            
+          m_num_sent         integral                          32    'h0              
+        wsqr                 axi_sequencer                     -     @6489            
+          rsp_export         uvm_analysis_export               -     @6498            
+          seq_item_export    uvm_seq_item_pull_imp             -     @6616            
+          arbitration_queue  array                             0     -                
+          lock_queue         array                             0     -                
+          num_last_reqs      integral                          32    'd1              
+          num_last_rsps      integral                          32    'd1              
+      state                  axi_state                         -     @6026            
+        ar2r_imp             uvm_analysis_imp_ar2r             -     @6095            
+        ar_imp               uvm_analysis_imp_ar               -     @6065            
+        aw2b_imp             uvm_analysis_imp_aw2b             -     @6085            
+        aw_imp               uvm_analysis_imp_aw               -     @6035            
+        b_imp                uvm_analysis_imp_b                -     @6055            
+        item_rtr_port        uvm_analysis_port                 -     @6115            
+        item_wtr_port        uvm_analysis_port                 -     @6105            
+        r_imp                uvm_analysis_imp_r                -     @6075            
+        w_imp                uvm_analysis_imp_w                -     @6045            
+        avg_rate             integral                          32    'h0              
+        exp_rate             integral                          32    'h0              
+        win_size             integral                          32    'h0              
+        bqnum_for_slaseq     integral                          32    'h0              
+        rq_from_model_num    integral                          32    'h0              
+      vsqr                   axi_virtual_sequencer             -     @6134            
+        rsp_export           uvm_analysis_export               -     @6143            
+        seq_item_export      uvm_seq_item_pull_imp             -     @6261            
+        arbitration_queue    array                             0     -                
+        lock_queue           array                             0     -                
+        num_last_reqs        integral                          32    'd1              
+        num_last_rsps        integral                          32    'd1              
+      cfg                    axi_cfg                           -     @406             
+        has_checker          integral                          1     'h1              
+        has_coverage         integral                          1     'h1              
+        id_num               integral                          32    'h1              
+        reset_level          reset_level_enum                  32    RESET_LEVEL_LOW  
+        drv_type             drv_type_enum                     32    SLAVE            
+        write_latency_mode   latency_mode_enum                 32    TRANSACTION_FIRST
+        read_latency_mode    latency_mode_enum                 32    TRANSACTION_FIRST
+        clatency             axi_latency_gmem_y                -     @508             
+          wr_latency         integral                          32    'h0              
+          rd_latency         integral                          32    'h0              
+    refm                     w4a8_mlp_reference_model          -     @570             
+      trans_num_idx          integral                          32    'h0              
+    subsys_mon               w4a8_mlp_subsystem_monitor        -     @583             
+      control_rtr_imp        uvm_analysis_imp_axi_rtr_control  -     @682             
+      control_wtr_imp        uvm_analysis_imp_axi_wtr_control  -     @672             
+      gmem_sw_rtr_imp        uvm_analysis_imp_axi_rtr_gmem_sw  -     @622             
+      gmem_sw_wtr_imp        uvm_analysis_imp_axi_wtr_gmem_sw  -     @612             
+      gmem_w_rtr_imp         uvm_analysis_imp_axi_rtr_gmem_w   -     @602             
+      gmem_w_wtr_imp         uvm_analysis_imp_axi_wtr_gmem_w   -     @592             
+      gmem_x_rtr_imp         uvm_analysis_imp_axi_rtr_gmem_x   -     @642             
+      gmem_x_wtr_imp         uvm_analysis_imp_axi_wtr_gmem_x   -     @632             
+      gmem_y_rtr_imp         uvm_analysis_imp_axi_rtr_gmem_y   -     @662             
+      gmem_y_wtr_imp         uvm_analysis_imp_axi_wtr_gmem_y   -     @652             
+      scbd                   w4a8_mlp_scoreboard               -     @7228            
+        refm                 w4a8_mlp_reference_model          -     @570             
+          trans_num_idx      integral                          32    'h0              
+    w4a8_mlp_virtual_sqr     w4a8_mlp_virtual_sequencer        -     @692             
+      rsp_export             uvm_analysis_export               -     @701             
+      seq_item_export        uvm_seq_item_pull_imp             -     @819             
+      arbitration_queue      array                             0     -                
+      lock_queue             array                             0     -                
+      num_last_reqs          integral                          32    'd1              
+      num_last_rsps          integral                          32    'd1              
+    refm                     w4a8_mlp_reference_model          -     @570             
+    w4a8_mlp_virtual_sqr     w4a8_mlp_virtual_sequencer        -     @692             
+    w4a8_mlp_cfg             w4a8_mlp_config                   -     @402             
+      gmem_w_cfg             axi_cfg                           -     @403             
+        has_checker          integral                          1     'h1              
+        has_coverage         integral                          1     'h1              
+        id_num               integral                          32    'h1              
+        reset_level          reset_level_enum                  32    RESET_LEVEL_LOW  
+        drv_type             drv_type_enum                     32    SLAVE            
+        write_latency_mode   latency_mode_enum                 32    TRANSACTION_FIRST
+        read_latency_mode    latency_mode_enum                 32    TRANSACTION_FIRST
+        clatency             axi_latency_gmem_w                -     @409             
+          wr_latency         integral                          32    'h0              
+          rd_latency         integral                          32    'h0              
+      gmem_sw_cfg            axi_cfg                           -     @404             
+        has_checker          integral                          1     'h1              
+        has_coverage         integral                          1     'h1              
+        id_num               integral                          32    'h1              
+        reset_level          reset_level_enum                  32    RESET_LEVEL_LOW  
+        drv_type             drv_type_enum                     32    SLAVE            
+        write_latency_mode   latency_mode_enum                 32    TRANSACTION_FIRST
+        read_latency_mode    latency_mode_enum                 32    TRANSACTION_FIRST
+        clatency             axi_latency_gmem_sw               -     @444             
+          wr_latency         integral                          32    'h0              
+          rd_latency         integral                          32    'h0              
+      gmem_x_cfg             axi_cfg                           -     @405             
+        has_checker          integral                          1     'h1              
+        has_coverage         integral                          1     'h1              
+        id_num               integral                          32    'h1              
+        reset_level          reset_level_enum                  32    RESET_LEVEL_LOW  
+        drv_type             drv_type_enum                     32    SLAVE            
+        write_latency_mode   latency_mode_enum                 32    TRANSACTION_FIRST
+        read_latency_mode    latency_mode_enum                 32    TRANSACTION_FIRST
+        clatency             axi_latency_gmem_x                -     @476             
+          wr_latency         integral                          32    'h0              
+          rd_latency         integral                          32    'h0              
+      gmem_y_cfg             axi_cfg                           -     @406             
+        has_checker          integral                          1     'h1              
+        has_coverage         integral                          1     'h1              
+        id_num               integral                          32    'h1              
+        reset_level          reset_level_enum                  32    RESET_LEVEL_LOW  
+        drv_type             drv_type_enum                     32    SLAVE            
+        write_latency_mode   latency_mode_enum                 32    TRANSACTION_FIRST
+        read_latency_mode    latency_mode_enum                 32    TRANSACTION_FIRST
+        clatency             axi_latency_gmem_y                -     @508             
+          wr_latency         integral                          32    'h0              
+          rd_latency         integral                          32    'h0              
+      control_cfg            axi_cfg                           -     @407             
+        has_checker          integral                          1     'h1              
+        has_coverage         integral                          1     'h1              
+        id_num               integral                          32    'h1              
+        reset_level          reset_level_enum                  32    RESET_LEVEL_LOW  
+        drv_type             drv_type_enum                     32    MASTER           
+        write_latency_mode   latency_mode_enum                 32    CHANNEL_FIRST    
+        read_latency_mode    latency_mode_enum                 32    CHANNEL_FIRST    
+        clatency             axi_latency                       -     @539             
+          wr_latency         integral                          32    'h0              
+          rd_latency         integral                          32    'h0              
+      check_ena              integral                          32    'h0              
+      cover_ena              integral                          32    'h0              
+--------------------------------------------------------------------------------------
+
+UVM_INFO D:/2026.1/2026.1/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv(20867) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+////////////////////////////////////////////////////////////////////////////////////
+// Inter-Transaction Progress: Completed Transaction / Total Transaction
+// Intra-Transaction Progress: Measured Latency / Latency Estimation * 100%
+//
+// RTL Simulation : "Inter-Transaction Progress" ["Intra-Transaction Progress"] @ "Simulation Time"
+////////////////////////////////////////////////////////////////////////////////////
+// RTL Simulation : 0 / 2 [0.00%] @ "117000"
+// RTL Simulation : 1 / 2 [100.00%] @ "26116341000"
+// RTL Simulation : 2 / 2 [100.00%] @ "73789587000"
+////////////////////////////////////////////////////////////////////////////////////
+$finish called at time : 73789633170 ps : File "D:/2026.1/2026.1/Vivado/data/system_verilog/uvm_1.2/xlnx_uvm_package.sv" Line 18699
+run: Time (s): cpu = 00:00:01 ; elapsed = 02:44:20 . Memory (MB): peak = 236.844 ; gain = 0.000
+## quit
+INFO: xsimkernel Simulation Memory Usage: 19598164 KB (Peak: 19598164 KB), Simulation CPU Usage: 7553921 ms
+INFO: [Common 17-206] Exiting xsim at Thu Dec 10 23:49:29 2026...

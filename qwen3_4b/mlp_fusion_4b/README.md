@@ -52,8 +52,11 @@ python pack_fused_weights.py \
 
 ## 4. 仿真与综合结果（Vitis HLS 2026.1，`xck26-sfvc784-2LV-c`）
 
-- **C 仿真（0 错误，本轮未运行 RTL 联合仿真）**：
+- **C 仿真（0 错误）**：
   - 使用 12 月 6 日 HF sidecar（`JetsonPatient/kv260-qwen3-4b-w4a8-sidecar-20261206`）真实第 0 层三合一权重，覆盖 `T = 1..8` 全部 **92,160 个 FP32 输出**（含 `T=8` 时的全零输入行），全部与独立参考**逐位一致**；并完成状态码边界校验。
+- **RTL 协同仿真（Verilog / XSim，PASS）**（`reports/w4a8_mlp_cosim.rpt`、`reports/cosim.log`）：
+  - 使用真实第 0 层三合一权重抽检 `T=1`（2,560 输出）与 `T=2`（5,120 输出），共 **7,680 个 FP32 输出**全部与参考实现**逐位一致**，0 错误。
+  - RTL 实测周期数：`T=1` 为 **`3,921,307` cycles**（约 `26.14 ms` @ 150 MHz）；`T=2` 为 **`7,158,119` cycles**（约 `47.72 ms` @ 150 MHz，单 token 约 `23.86 ms`）；总耗时 `2h 49m 39s`，`xsimkernel` 峰值内存 `19.6 GB`。
 - **HLS 综合估计**（`reports/w4a8_mlp_csynth.rpt`）：
   - 时钟：目标 `6.67 ns`（150 MHz），估算 **`6.104 ns`**
   - 资源：`BRAM_18K = 97 / 288 (33%)`，`URAM = 15 / 64 (23%)`，`DSP = 52 / 1248 (4%)`，`FF = 10,711 / 234,240 (4%)`，`LUT = 16,880 / 117,120 (14%)`
@@ -62,4 +65,4 @@ python pack_fused_weights.py \
 
 - `artifacts/w4a8_mlp_4b.xo`（`49,260,087` 字节，SHA-256：`f91f92b64736fa7c188c7966966e6480b36f096de9c0b50e8e5603c4748d6974`）
 - `samples/`：基于 12 月 6 日 HF sidecar 第 0 层真实权重导出的 `T=1` 与 `T=8` 逐位参考校验样本（`layer00_t{1,8}_input.int8.bin`、`layer00_t{1,8}_input_scales.fp32.bin`、`layer00_t{1,8}_output_ref.fp32.bin` 与 `layer00_fused_manifest.json`）
-- `reports/`：`w4a8_mlp_csynth.rpt`、`kernel.xml`、`csim.log`、`synth.log`
+- `reports/`：`w4a8_mlp_csynth.rpt`、`w4a8_mlp_cosim.rpt`、`kernel.xml`、`csim.log`、`synth.log`、`cosim.log`、`xsim.log`

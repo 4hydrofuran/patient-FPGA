@@ -163,11 +163,15 @@ Status mlp_ref(const std::vector<std::uint8_t>& w_bytes,
 
 int main(int argc, char** argv) {
     if (argc < 3) {
-        std::cerr << "Usage: tb_w4a8_mlp_4b <fused_dir> <sample_out_dir>\n";
+        std::cerr << "Usage: tb_w4a8_mlp_4b <fused_dir> <sample_out_dir> [all|rtl]\n";
         return 2;
     }
     const std::string fused_dir = argv[1];
     const std::string sample_dir = argv[2];
+    const std::string mode = (argc >= 4) ? argv[3] : "all";
+    const bool rtl_mode = (mode == "rtl");
+    const int max_test_tokens = rtl_mode ? 2 : kMaxTokens;
+    std::cout << "[INFO] mode=" << mode << " (testing T=1.." << max_test_tokens << ")" << std::endl;
 
     std::vector<std::uint8_t> w_raw(kTotalWeightBytes);
     std::vector<float> sw(kProjectionCount * kScaleCount);
@@ -205,9 +209,9 @@ int main(int argc, char** argv) {
         }
     }
 
-    // 1. 全覆盖 T=1..8 逐位比对。
+    // 1. 逐位比对（all 模式覆盖 T=1..8，rtl 模式抽检 T=1..2）。
     std::uint64_t total_outputs = 0;
-    for (int tokens = 1; tokens <= kMaxTokens; ++tokens) {
+    for (int tokens = 1; tokens <= max_test_tokens; ++tokens) {
         std::vector<float> y_dut(static_cast<std::size_t>(kMaxTokens) * kModelWidth, -999.0f);
         std::vector<float> y_ref;
         std::uint32_t status[1] = {99U};
@@ -218,22 +222,22 @@ int main(int argc, char** argv) {
 
         if (ref_st != kOk || status[0] != kOk) {
             std::cerr << "[FAIL] T=" << tokens << ": ref_st=" << ref_st
-                      << " dut_st=" << status[0] << "\n";
+                      << " dut_st=" << status[0] << std::endl;
             return 1;
         }
         const std::size_t count = static_cast<std::size_t>(tokens) * kModelWidth;
         for (std::size_t i = 0; i < count; ++i) {
             if (float_bits(y_dut[i]) != float_bits(y_ref[i])) {
                 std::cerr << "[FAIL] T=" << tokens << " mismatch at idx=" << i
-                          << " dut=" << y_dut[i] << " ref=" << y_ref[i] << "\n";
+                          << " dut=" << y_dut[i] << " ref=" << y_ref[i] << std::endl;
                 return 1;
             }
         }
         total_outputs += count;
         std::cout << "[PASS] layer00_real_T" << tokens << " (outputs=" << count
-                  << ", bit-exact)\n";
+                  << ", bit-exact)" << std::endl;
 
-        if (tokens == 1 || tokens == 8) {
+        if (!rtl_mode && (tokens == 1 || tokens == 8)) {
             const std::string tag = (tokens == 1) ? "t1" : "t8";
             if (!write_bytes(sample_dir + "/layer00_" + tag + "_input.int8.bin",
                              input_all.data(), count * sizeof(std::int8_t)) ||
@@ -246,8 +250,8 @@ int main(int argc, char** argv) {
         }
     }
 
-    // 2. 状态码边界校验。
-    {
+    // 2. 状态码边界校验（rtl 模式跳过以减少额外 30 MB 权重事务开销）。
+    if (!rtl_mode) {
         std::vector<float> y_tmp(kMaxTokens * kModelWidth, 0.0f);
         std::uint32_t st[1] = {99U};
 
