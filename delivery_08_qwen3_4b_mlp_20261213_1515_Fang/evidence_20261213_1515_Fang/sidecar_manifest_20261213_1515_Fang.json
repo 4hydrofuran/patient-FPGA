@@ -1,0 +1,4709 @@
+{
+  "schema": "A_W4A8_SIDECAR_V1",
+  "contract": "SP_W4A8_128x32_V1",
+  "contract_sha256": "83bd402b39350710d8689d50f79296e9625e9c75ccb0ecee145f08067c4ee3b6",
+  "model": "Mokuyou06/jetson-patient-d02-v2-concise-tl-20261206/artifacts/merged_bf16",
+  "model_architecture": "Qwen3ForCausalLM",
+  "num_hidden_layers": 36,
+  "hidden_size": 2560,
+  "intermediate_size": 7680,
+  "source_repo": "Mokuyou06/jetson-patient-d02-v2-concise-tl-20261206",
+  "source_revision": "44528fd50f20d7dad8133ee4bffaf418057b6457",
+  "source_subfolder": "artifacts/merged_bf16",
+  "source_config_sha256": "3c1f8a08f942f0bb927e81582d1e3275ced7fc7162fb055fc762631210a78f96",
+  "source_index_sha256": "c1decb99bfad3882e48881c1fed975cb33ec69e6fa873d85560c27fc9cf3f3f7",
+  "source_shard_sha256": {
+    "model-00001-of-00003.safetensors": "9586c5a9413fd436810c2dbf33bdf9c001dd7cba5f361f524916b9f72880d8c5",
+    "model-00002-of-00003.safetensors": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+    "model-00003-of-00003.safetensors": "90464ff3cf38474827ee75484354bbeac3bf02e1caaa7be4700f8af84bab40a3"
+  },
+  "endian": "little",
+  "weight_layout": "[N_tile32][K_group128][k_in_group][16_lane_pairs]; even_lane_low_nibble",
+  "scale_layout": "[N_tile32][K_group128][lane32]",
+  "precision": "BF16 losslessly promoted FP32; FP32 absmax/7 and w/scale; ties-to-even; FP32 scale underflow/nonfinite rejected; no epsilon/FTZ",
+  "W_range": [
+    -7,
+    7
+  ],
+  "A_range": [
+    -127,
+    127
+  ],
+  "group_K": 128,
+  "tile_N": 32,
+  "zero_group_scale": 1,
+  "invalid_w4_code_0x8_count": 0,
+  "total_zero_groups": 0,
+  "matrix_count": 108,
+  "payload_bytes": 1128038400,
+  "binary_header_bytes": 0,
+  "binary_alignment_bytes": 0,
+  "recommended_cpu_fallback_config": {
+    "name": "skip_down_6_16_34_L35full",
+    "cpu_fallback_ids": [
+      "l06_down",
+      "l16_down",
+      "l34_down",
+      "l35_gate",
+      "l35_up",
+      "l35_down"
+    ],
+    "fpga_matrix_count": 102,
+    "fpga_payload_bytes": 1065369600,
+    "note": "All 108 matrices are physically exported. Routing the 6 outlier matrices to CPU avoids person/drug mix-up redline and saves 59.77 MiB CMA."
+  },
+  "bridge_porting_note": "Each 4B .w.bin is 9,830,400 bytes (9.375 MiB), exceeding the 0.8B 8 MiB hash guard in bridge.cpp; bump that guard to >= 16 MiB on A-side.",
+  "entries": [
+    {
+      "id": "l00_gate",
+      "layer": 0,
+      "op": "gate",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.0.mlp.gate_proj.weight",
+      "source_tensor_sha256": "c626b8818e5c92ced6b3149ff97b6630d6e1aa612ef28721ea806d4b34bbfea3",
+      "source_file": "model-00001-of-00003.safetensors",
+      "source_file_sha256": "9586c5a9413fd436810c2dbf33bdf9c001dd7cba5f361f524916b9f72880d8c5",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        817239040,
+        856560640
+      ],
+      "absolute_offset": 817255576,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l00_gate.w.bin",
+          "bytes": 9830400,
+          "sha256": "17515f55010a30c99b05a361fcbc097cfd97b934a1f7911d5b8f0b8195615980",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l00_gate.sw.bin",
+          "bytes": 614400,
+          "sha256": "0f46d7aa1dfbccb480be151866f527db828b5d830bb803015ebc8984e6e14bda",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l00_up",
+      "layer": 0,
+      "op": "up",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.0.mlp.up_proj.weight",
+      "source_tensor_sha256": "8c7431329e237f4fecc55f43639222e8e7a4ba6607775d4fe60f55823ad53994",
+      "source_file": "model-00001-of-00003.safetensors",
+      "source_file_sha256": "9586c5a9413fd436810c2dbf33bdf9c001dd7cba5f361f524916b9f72880d8c5",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        856560640,
+        895882240
+      ],
+      "absolute_offset": 856577176,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l00_up.w.bin",
+          "bytes": 9830400,
+          "sha256": "1974812df63f0f8c926b3aab3319ccba071eb7787f097dfee4f3ede7e0dc8747",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l00_up.sw.bin",
+          "bytes": 614400,
+          "sha256": "9982b08e0561e5769cf643f67f2cba3bd59adef1b356cb8b87aa54aa76a29ecc",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l00_down",
+      "layer": 0,
+      "op": "down",
+      "N": 2560,
+      "K": 7680,
+      "Np": 2560,
+      "Kp": 7680,
+      "G": 60,
+      "source_tensor": "model.layers.0.mlp.down_proj.weight",
+      "source_tensor_sha256": "911321a64aca9ee3e1ecc21789f64c879391f0fb462b465642ed8dc67c0a1112",
+      "source_file": "model-00001-of-00003.safetensors",
+      "source_file_sha256": "9586c5a9413fd436810c2dbf33bdf9c001dd7cba5f361f524916b9f72880d8c5",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        2560,
+        7680
+      ],
+      "data_offsets": [
+        777917440,
+        817239040
+      ],
+      "absolute_offset": 777933976,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l00_down.w.bin",
+          "bytes": 9830400,
+          "sha256": "09c1b6fc0ad56e36a3437b5289756bb17c5691c2acb7ea653f09ab58adc5ce8f",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l00_down.sw.bin",
+          "bytes": 614400,
+          "sha256": "730ff37e20773daaaa6dbf75be344a1817712303ec6c371d079b889471cbbd16",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l01_gate",
+      "layer": 1,
+      "op": "gate",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.1.mlp.gate_proj.weight",
+      "source_tensor_sha256": "5d27ddcdc2521932f16f39d27f9aeea6cbac7649a9281a71d1f6bfa10f2432b5",
+      "source_file": "model-00001-of-00003.safetensors",
+      "source_file_sha256": "9586c5a9413fd436810c2dbf33bdf9c001dd7cba5f361f524916b9f72880d8c5",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        987643392,
+        1026964992
+      ],
+      "absolute_offset": 987659928,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l01_gate.w.bin",
+          "bytes": 9830400,
+          "sha256": "2e74e8815c75b5b3ec9a61c159053e7cb6944342fee3d7dabc93be859ac53f4b",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l01_gate.sw.bin",
+          "bytes": 614400,
+          "sha256": "391c0f1c1f93c6a4d4fc8c218114ce932b1c461d812180ae7cf93c50f54e23c2",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l01_up",
+      "layer": 1,
+      "op": "up",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.1.mlp.up_proj.weight",
+      "source_tensor_sha256": "588bc1639111b395d2f07987ab0969de1fb8905850a6c6a75ffd4f6fc26e452f",
+      "source_file": "model-00001-of-00003.safetensors",
+      "source_file_sha256": "9586c5a9413fd436810c2dbf33bdf9c001dd7cba5f361f524916b9f72880d8c5",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        1026964992,
+        1066286592
+      ],
+      "absolute_offset": 1026981528,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l01_up.w.bin",
+          "bytes": 9830400,
+          "sha256": "6bc352407a83fd4c734dd7f5f9ee592aa4446c80781b2ea3a42facb3e7fa2f7b",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l01_up.sw.bin",
+          "bytes": 614400,
+          "sha256": "023bd7a13af803e606cd3d7273eff227cc035cbb311459af92a1a41b3ef1ae18",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l01_down",
+      "layer": 1,
+      "op": "down",
+      "N": 2560,
+      "K": 7680,
+      "Np": 2560,
+      "Kp": 7680,
+      "G": 60,
+      "source_tensor": "model.layers.1.mlp.down_proj.weight",
+      "source_tensor_sha256": "1f3df93e8ab5efe6fae07d93d2086a0996cbeb9a5e681ba72765e10437920869",
+      "source_file": "model-00001-of-00003.safetensors",
+      "source_file_sha256": "9586c5a9413fd436810c2dbf33bdf9c001dd7cba5f361f524916b9f72880d8c5",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        2560,
+        7680
+      ],
+      "data_offsets": [
+        948321792,
+        987643392
+      ],
+      "absolute_offset": 948338328,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l01_down.w.bin",
+          "bytes": 9830400,
+          "sha256": "89a2eb4f2ecf66f30b597e2c208d066f4a559425d2953eb06d2a9f098caa3763",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l01_down.sw.bin",
+          "bytes": 614400,
+          "sha256": "26fa499afda5ab447d265f78781e6ad32442a7be50a805b947edfd48d714d4e5",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l02_gate",
+      "layer": 2,
+      "op": "gate",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.2.mlp.gate_proj.weight",
+      "source_tensor_sha256": "8a4217b13ded970960bcf0a65f64baa7f2c1a072a0d7cb3cf313bbe3b703deaa",
+      "source_file": "model-00001-of-00003.safetensors",
+      "source_file_sha256": "9586c5a9413fd436810c2dbf33bdf9c001dd7cba5f361f524916b9f72880d8c5",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        1669260800,
+        1708582400
+      ],
+      "absolute_offset": 1669277336,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l02_gate.w.bin",
+          "bytes": 9830400,
+          "sha256": "5b661ff18878966f11570019b611cf447679dd15af008ae47c945443c3a0eb16",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l02_gate.sw.bin",
+          "bytes": 614400,
+          "sha256": "4210a9586a1ea70a8caee64c7cd22f6edc6bc14772185867c73ca89967786c34",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l02_up",
+      "layer": 2,
+      "op": "up",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.2.mlp.up_proj.weight",
+      "source_tensor_sha256": "ca8d3495b03cb3d2461eea938c4c886226762588259a125cd5ba23eeb86437c3",
+      "source_file": "model-00001-of-00003.safetensors",
+      "source_file_sha256": "9586c5a9413fd436810c2dbf33bdf9c001dd7cba5f361f524916b9f72880d8c5",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        1708582400,
+        1747904000
+      ],
+      "absolute_offset": 1708598936,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l02_up.w.bin",
+          "bytes": 9830400,
+          "sha256": "476323447347a64c7e1975c5023de2c465983db6be266c0c8421213460e9fc1d",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l02_up.sw.bin",
+          "bytes": 614400,
+          "sha256": "e4beac75c37d3b9e745e84e8ae167743812c89a63bb6386fc5b6842ff2e95712",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l02_down",
+      "layer": 2,
+      "op": "down",
+      "N": 2560,
+      "K": 7680,
+      "Np": 2560,
+      "Kp": 7680,
+      "G": 60,
+      "source_tensor": "model.layers.2.mlp.down_proj.weight",
+      "source_tensor_sha256": "37bf02935e4f95b63a1ebe3b2e4ed04a98bedea870d22d2878719f7ca0f9d568",
+      "source_file": "model-00001-of-00003.safetensors",
+      "source_file_sha256": "9586c5a9413fd436810c2dbf33bdf9c001dd7cba5f361f524916b9f72880d8c5",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        2560,
+        7680
+      ],
+      "data_offsets": [
+        1629939200,
+        1669260800
+      ],
+      "absolute_offset": 1629955736,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l02_down.w.bin",
+          "bytes": 9830400,
+          "sha256": "56dcae5e526cd7f228e00f112986f24c785ebbfbee121ad8d77d05ef8ccca8d6",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l02_down.sw.bin",
+          "bytes": 614400,
+          "sha256": "4b6e0e1e36f95a5634d46c21cb79a12fe1752b80af527fb49baa4d73f3869787",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l03_gate",
+      "layer": 3,
+      "op": "gate",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.3.mlp.gate_proj.weight",
+      "source_tensor_sha256": "48be55b36b57b5af1894c5e1dd14035bf7b44d039076b5750d6ecb4ab0c8fa21",
+      "source_file": "model-00001-of-00003.safetensors",
+      "source_file_sha256": "9586c5a9413fd436810c2dbf33bdf9c001dd7cba5f361f524916b9f72880d8c5",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        1839665152,
+        1878986752
+      ],
+      "absolute_offset": 1839681688,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l03_gate.w.bin",
+          "bytes": 9830400,
+          "sha256": "021af321a08b125825ece0fdd3afe304816a77a06ef7000a94c3534413ae4281",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l03_gate.sw.bin",
+          "bytes": 614400,
+          "sha256": "4c6f7871b68403eb2b3744dcc67c2735aae0026732ea844090050045bdc9ab87",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l03_up",
+      "layer": 3,
+      "op": "up",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.3.mlp.up_proj.weight",
+      "source_tensor_sha256": "b5b563f88dd49d75a45d1f67d06b7c3b16f67208cbb37959c4eacfd0986a050b",
+      "source_file": "model-00001-of-00003.safetensors",
+      "source_file_sha256": "9586c5a9413fd436810c2dbf33bdf9c001dd7cba5f361f524916b9f72880d8c5",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        1878986752,
+        1918308352
+      ],
+      "absolute_offset": 1879003288,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l03_up.w.bin",
+          "bytes": 9830400,
+          "sha256": "871435c692934a2d92be5c00272673097ea99f6b268d1630c31d7090e552bc2a",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l03_up.sw.bin",
+          "bytes": 614400,
+          "sha256": "6d6a872b878077d18ed9d92892edb8f1c9c29c7840c0ac667069e4e7ebc7e7a3",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l03_down",
+      "layer": 3,
+      "op": "down",
+      "N": 2560,
+      "K": 7680,
+      "Np": 2560,
+      "Kp": 7680,
+      "G": 60,
+      "source_tensor": "model.layers.3.mlp.down_proj.weight",
+      "source_tensor_sha256": "d6496813ce9d9c09ff6796c612a757c78c933000f2ad9e32af43f30202f5b5a4",
+      "source_file": "model-00001-of-00003.safetensors",
+      "source_file_sha256": "9586c5a9413fd436810c2dbf33bdf9c001dd7cba5f361f524916b9f72880d8c5",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        2560,
+        7680
+      ],
+      "data_offsets": [
+        1800343552,
+        1839665152
+      ],
+      "absolute_offset": 1800360088,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l03_down.w.bin",
+          "bytes": 9830400,
+          "sha256": "8e38da9626a33905d86a71ec2ee11030880b0e513c03331a28240c986697dcb6",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l03_down.sw.bin",
+          "bytes": 614400,
+          "sha256": "cd4a314bf86c0b729d88af9c3a7a3d5a9fc0721b0386abccc7f0de3e922dd7d4",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l04_gate",
+      "layer": 4,
+      "op": "gate",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.4.mlp.gate_proj.weight",
+      "source_tensor_sha256": "cd1558123c418ea7b9af0653036e13ec21e3900b3530f74b97c0a55f18cddd7e",
+      "source_file": "model-00001-of-00003.safetensors",
+      "source_file_sha256": "9586c5a9413fd436810c2dbf33bdf9c001dd7cba5f361f524916b9f72880d8c5",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        2010069504,
+        2049391104
+      ],
+      "absolute_offset": 2010086040,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l04_gate.w.bin",
+          "bytes": 9830400,
+          "sha256": "15a718bf7dbfa9d5cbcce077679c5f17120561716cd62f4e0faa87c0e9f3eb92",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l04_gate.sw.bin",
+          "bytes": 614400,
+          "sha256": "7e2dae1b7e9d0e73f80ba8601e8a125d65394a7a42bfd2dfb2595ac69dcf3498",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l04_up",
+      "layer": 4,
+      "op": "up",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.4.mlp.up_proj.weight",
+      "source_tensor_sha256": "d88c78a4fb1b4eee3eb52ae24d3769821742adc5fabc1d90135da6c2b54184cc",
+      "source_file": "model-00001-of-00003.safetensors",
+      "source_file_sha256": "9586c5a9413fd436810c2dbf33bdf9c001dd7cba5f361f524916b9f72880d8c5",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        2049391104,
+        2088712704
+      ],
+      "absolute_offset": 2049407640,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l04_up.w.bin",
+          "bytes": 9830400,
+          "sha256": "45060c8b73b7b1f0814d34c3f75eddb5b492155821ec4457c062b0b75151f845",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l04_up.sw.bin",
+          "bytes": 614400,
+          "sha256": "c11552cc288efa4ff20c81788ebb255b23d4731ef148a8c7a1abac4e6df20338",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l04_down",
+      "layer": 4,
+      "op": "down",
+      "N": 2560,
+      "K": 7680,
+      "Np": 2560,
+      "Kp": 7680,
+      "G": 60,
+      "source_tensor": "model.layers.4.mlp.down_proj.weight",
+      "source_tensor_sha256": "b1b1e0a15205911471254a8c4a737e40d6d2b4462362e889b40abd0eb7ffd587",
+      "source_file": "model-00001-of-00003.safetensors",
+      "source_file_sha256": "9586c5a9413fd436810c2dbf33bdf9c001dd7cba5f361f524916b9f72880d8c5",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        2560,
+        7680
+      ],
+      "data_offsets": [
+        1970747904,
+        2010069504
+      ],
+      "absolute_offset": 1970764440,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l04_down.w.bin",
+          "bytes": 9830400,
+          "sha256": "da3627ead48b1e95c4781405f63254673dedcf985c528057630710dd900910d9",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l04_down.sw.bin",
+          "bytes": 614400,
+          "sha256": "ee24d99a865d3acb84747ecc01ee489be49e1ee4829348b48f3346b61bd579e8",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l05_gate",
+      "layer": 5,
+      "op": "gate",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.5.mlp.gate_proj.weight",
+      "source_tensor_sha256": "0fadce8cb7af4451826bad0eb3a051866d41b6665d33bc38ff582c5e2ccf553f",
+      "source_file": "model-00001-of-00003.safetensors",
+      "source_file_sha256": "9586c5a9413fd436810c2dbf33bdf9c001dd7cba5f361f524916b9f72880d8c5",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        2180473856,
+        2219795456
+      ],
+      "absolute_offset": 2180490392,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l05_gate.w.bin",
+          "bytes": 9830400,
+          "sha256": "aa48c051bddb20a778a48c4548efe10a768208ccb3cd7589c401d703493f9b0e",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l05_gate.sw.bin",
+          "bytes": 614400,
+          "sha256": "79bfe7ae39887b3f728a2332ea5a00f4e18c8bd3c9a39d783d78b0cd09608c6d",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l05_up",
+      "layer": 5,
+      "op": "up",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.5.mlp.up_proj.weight",
+      "source_tensor_sha256": "b36bec30f9588a0e96822efd47a02338ac8bec3f2281941c3c16aaa5d0d2a674",
+      "source_file": "model-00001-of-00003.safetensors",
+      "source_file_sha256": "9586c5a9413fd436810c2dbf33bdf9c001dd7cba5f361f524916b9f72880d8c5",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        2219795456,
+        2259117056
+      ],
+      "absolute_offset": 2219811992,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l05_up.w.bin",
+          "bytes": 9830400,
+          "sha256": "a7874e200ce5b61b33ac0c8e295a6b9aa7142aecf526d900b302501b75a8df44",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l05_up.sw.bin",
+          "bytes": 614400,
+          "sha256": "e3942ae62ae96e85beef3362402424a463164482a04d826771f9a67d70802994",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l05_down",
+      "layer": 5,
+      "op": "down",
+      "N": 2560,
+      "K": 7680,
+      "Np": 2560,
+      "Kp": 7680,
+      "G": 60,
+      "source_tensor": "model.layers.5.mlp.down_proj.weight",
+      "source_tensor_sha256": "4194f71bc34bb6377cb948b3fc348173a7493d50aa1fb304086a19fdb04a7f32",
+      "source_file": "model-00001-of-00003.safetensors",
+      "source_file_sha256": "9586c5a9413fd436810c2dbf33bdf9c001dd7cba5f361f524916b9f72880d8c5",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        2560,
+        7680
+      ],
+      "data_offsets": [
+        2141152256,
+        2180473856
+      ],
+      "absolute_offset": 2141168792,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l05_down.w.bin",
+          "bytes": 9830400,
+          "sha256": "598e479d0d47f913d1533860d3f48db8784a324fb268a5159c2d95cdba99e7e4",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l05_down.sw.bin",
+          "bytes": 614400,
+          "sha256": "440f281dfe61febee7bd78758bfcc2cd76bb0a01ecef0a2dfad27eae94aee6de",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l06_gate",
+      "layer": 6,
+      "op": "gate",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.6.mlp.gate_proj.weight",
+      "source_tensor_sha256": "17ba193a786dc4d31d087ea1076bb23759102ebb6e5c6050ec01e49ebc54461b",
+      "source_file": "model-00001-of-00003.safetensors",
+      "source_file_sha256": "9586c5a9413fd436810c2dbf33bdf9c001dd7cba5f361f524916b9f72880d8c5",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        2350878208,
+        2390199808
+      ],
+      "absolute_offset": 2350894744,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l06_gate.w.bin",
+          "bytes": 9830400,
+          "sha256": "0932c77c9cd17f484a2eb96a83adeb0163b875a925e6c8a413b53230dcf0bac6",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l06_gate.sw.bin",
+          "bytes": 614400,
+          "sha256": "a62ca15f59589d6074901a97a5b9e3136b4adf472b4222a482ac90cb1a319873",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l06_up",
+      "layer": 6,
+      "op": "up",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.6.mlp.up_proj.weight",
+      "source_tensor_sha256": "f7accffbf3025814c5c05dbb3ed31c6bc03e11a4b31c08b0156b771ab8bdd667",
+      "source_file": "model-00001-of-00003.safetensors",
+      "source_file_sha256": "9586c5a9413fd436810c2dbf33bdf9c001dd7cba5f361f524916b9f72880d8c5",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        2390199808,
+        2429521408
+      ],
+      "absolute_offset": 2390216344,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l06_up.w.bin",
+          "bytes": 9830400,
+          "sha256": "ffd7f0fa8a15e77b6d6d7feeccd3989ce17139a7334659ba553c7fbdcdebaea7",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l06_up.sw.bin",
+          "bytes": 614400,
+          "sha256": "0f1902f73031e4fcf37974e0bf44614916bdbac9377a0f598697191aaf252603",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l06_down",
+      "layer": 6,
+      "op": "down",
+      "N": 2560,
+      "K": 7680,
+      "Np": 2560,
+      "Kp": 7680,
+      "G": 60,
+      "source_tensor": "model.layers.6.mlp.down_proj.weight",
+      "source_tensor_sha256": "ef97c7b1aa8fceb19ebaec73df08fe55757f6eb9ee8284a746e0caccbee67151",
+      "source_file": "model-00001-of-00003.safetensors",
+      "source_file_sha256": "9586c5a9413fd436810c2dbf33bdf9c001dd7cba5f361f524916b9f72880d8c5",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        2560,
+        7680
+      ],
+      "data_offsets": [
+        2311556608,
+        2350878208
+      ],
+      "absolute_offset": 2311573144,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": true,
+      "files": {
+        "w.bin": {
+          "file": "l06_down.w.bin",
+          "bytes": 9830400,
+          "sha256": "144c9b3ef560fc8867838558c112c0b34848f0516d39646dee1174883180665c",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l06_down.sw.bin",
+          "bytes": 614400,
+          "sha256": "305d0a4f0f05cb87b29c4e4a44c7d6a4081d117b74ed37179eea6509d55f11a0",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l07_gate",
+      "layer": 7,
+      "op": "gate",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.7.mlp.gate_proj.weight",
+      "source_tensor_sha256": "39b25befd7ad0e337fe2ec9a5db22b2c3b1a124b91aab27928957f666a676000",
+      "source_file": "model-00001-of-00003.safetensors",
+      "source_file_sha256": "9586c5a9413fd436810c2dbf33bdf9c001dd7cba5f361f524916b9f72880d8c5",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        2521282560,
+        2560604160
+      ],
+      "absolute_offset": 2521299096,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l07_gate.w.bin",
+          "bytes": 9830400,
+          "sha256": "783b4421944f9fe8b9f18588b1892aa8ce712b77bee9d5ec8a0057dbd1822100",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l07_gate.sw.bin",
+          "bytes": 614400,
+          "sha256": "f49b3c5be0d173aee88872019df98969e4a7519418f7bc6c50c3a00432e2b75b",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l07_up",
+      "layer": 7,
+      "op": "up",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.7.mlp.up_proj.weight",
+      "source_tensor_sha256": "0a4476c74c43e4ef8d10f58b8b3ad45e025bc5e5ea01591bc2daeb0868de8153",
+      "source_file": "model-00001-of-00003.safetensors",
+      "source_file_sha256": "9586c5a9413fd436810c2dbf33bdf9c001dd7cba5f361f524916b9f72880d8c5",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        2560604160,
+        2599925760
+      ],
+      "absolute_offset": 2560620696,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l07_up.w.bin",
+          "bytes": 9830400,
+          "sha256": "ea82011a7ed9df66d0442eb806c5ee61cf6a623c0d24e016381b9a1c85cc7901",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l07_up.sw.bin",
+          "bytes": 614400,
+          "sha256": "b31ecd5c521baa8c4e0cc3317b4a8cf3a5a8e0cb13402647968c91685640058f",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l07_down",
+      "layer": 7,
+      "op": "down",
+      "N": 2560,
+      "K": 7680,
+      "Np": 2560,
+      "Kp": 7680,
+      "G": 60,
+      "source_tensor": "model.layers.7.mlp.down_proj.weight",
+      "source_tensor_sha256": "fc6bf982e878f796e2a3ad5499c793ffefafe9b4dd8b6f4724f023441d6cacd1",
+      "source_file": "model-00001-of-00003.safetensors",
+      "source_file_sha256": "9586c5a9413fd436810c2dbf33bdf9c001dd7cba5f361f524916b9f72880d8c5",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        2560,
+        7680
+      ],
+      "data_offsets": [
+        2481960960,
+        2521282560
+      ],
+      "absolute_offset": 2481977496,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l07_down.w.bin",
+          "bytes": 9830400,
+          "sha256": "bff38fb42226debfbf6bb09e9e18f3a9b335ccc98d302d2f0608e97c2c7ded54",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l07_down.sw.bin",
+          "bytes": 614400,
+          "sha256": "54d7581e1de42d83f2c2dcc78b6ee8573625549c740989a5dffc378e7bdc70d3",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l08_gate",
+      "layer": 8,
+      "op": "gate",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.8.mlp.gate_proj.weight",
+      "source_tensor_sha256": "8d4f646f83d72b278cb467e28cd51706d00842b4c1886b6a2e1a696884a54fb1",
+      "source_file": "model-00001-of-00003.safetensors",
+      "source_file_sha256": "9586c5a9413fd436810c2dbf33bdf9c001dd7cba5f361f524916b9f72880d8c5",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        2691686912,
+        2731008512
+      ],
+      "absolute_offset": 2691703448,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l08_gate.w.bin",
+          "bytes": 9830400,
+          "sha256": "ad53ef90df56acea41ef0099c08ceb1bdf1692eea4fa554190fc00ed09147485",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l08_gate.sw.bin",
+          "bytes": 614400,
+          "sha256": "90f28cf188019faaa4ae6e1b38371c55139c1e3b13ae774114b1bdd8ca7b4e5c",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l08_up",
+      "layer": 8,
+      "op": "up",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.8.mlp.up_proj.weight",
+      "source_tensor_sha256": "1a01ace9bb03d65cc12904398d50e6ce86eb2e293d11304138f7271c229a5a06",
+      "source_file": "model-00001-of-00003.safetensors",
+      "source_file_sha256": "9586c5a9413fd436810c2dbf33bdf9c001dd7cba5f361f524916b9f72880d8c5",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        2731008512,
+        2770330112
+      ],
+      "absolute_offset": 2731025048,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l08_up.w.bin",
+          "bytes": 9830400,
+          "sha256": "128b13d1e8148435179b6902271d6347b191f0403093a2cfb830ebb42e761e65",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l08_up.sw.bin",
+          "bytes": 614400,
+          "sha256": "7af68088993603746afc146ad85a6a10cc82865d8dc6ada4f0a9083ce861b1d0",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l08_down",
+      "layer": 8,
+      "op": "down",
+      "N": 2560,
+      "K": 7680,
+      "Np": 2560,
+      "Kp": 7680,
+      "G": 60,
+      "source_tensor": "model.layers.8.mlp.down_proj.weight",
+      "source_tensor_sha256": "b9ca8ed972c9027b4a29e760e7b2b0a1690c108e4eef42b183ac27498757041b",
+      "source_file": "model-00001-of-00003.safetensors",
+      "source_file_sha256": "9586c5a9413fd436810c2dbf33bdf9c001dd7cba5f361f524916b9f72880d8c5",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        2560,
+        7680
+      ],
+      "data_offsets": [
+        2652365312,
+        2691686912
+      ],
+      "absolute_offset": 2652381848,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l08_down.w.bin",
+          "bytes": 9830400,
+          "sha256": "a2561255f528ddd28e350f68da43770f40a26b39bffbd2b1cbc9de82dc1d023a",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l08_down.sw.bin",
+          "bytes": 614400,
+          "sha256": "d9aed6519874ef0faadbdcfa724290201c046afc29852146fe9af4bbe0262381",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l09_gate",
+      "layer": 9,
+      "op": "gate",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.9.mlp.gate_proj.weight",
+      "source_tensor_sha256": "7b3317ae133f37cd42198343ab344ac18b36266692f07e374919f420863009f0",
+      "source_file": "model-00001-of-00003.safetensors",
+      "source_file_sha256": "9586c5a9413fd436810c2dbf33bdf9c001dd7cba5f361f524916b9f72880d8c5",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        2862091264,
+        2901412864
+      ],
+      "absolute_offset": 2862107800,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l09_gate.w.bin",
+          "bytes": 9830400,
+          "sha256": "9082fa01b3a0b0191355844809a51fcd2c61cba4537b2977cce5894d8e482853",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l09_gate.sw.bin",
+          "bytes": 614400,
+          "sha256": "7ed5ff6386ef4b76505e910df99f453ae167df560eb421962b824d6f6d39fd96",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l09_up",
+      "layer": 9,
+      "op": "up",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.9.mlp.up_proj.weight",
+      "source_tensor_sha256": "767a5cde534d22305c7426d7f5b4ae11eeecdb9ccc2c50905501e4545ad3777f",
+      "source_file": "model-00001-of-00003.safetensors",
+      "source_file_sha256": "9586c5a9413fd436810c2dbf33bdf9c001dd7cba5f361f524916b9f72880d8c5",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        2901412864,
+        2940734464
+      ],
+      "absolute_offset": 2901429400,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l09_up.w.bin",
+          "bytes": 9830400,
+          "sha256": "e81cb25157c9efb592d8f977e09b140e15a63bed4c6f9146d96a8a8979d14702",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l09_up.sw.bin",
+          "bytes": 614400,
+          "sha256": "ce75b6bd4a1cac2e2d9334ac13a4a9d9fc3ef9a46879c0f04707166bbb313807",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l09_down",
+      "layer": 9,
+      "op": "down",
+      "N": 2560,
+      "K": 7680,
+      "Np": 2560,
+      "Kp": 7680,
+      "G": 60,
+      "source_tensor": "model.layers.9.mlp.down_proj.weight",
+      "source_tensor_sha256": "14fe915f8e375a32d7b79abbf64d2223ec47dbdd17c936216b43d76a301d3f9b",
+      "source_file": "model-00001-of-00003.safetensors",
+      "source_file_sha256": "9586c5a9413fd436810c2dbf33bdf9c001dd7cba5f361f524916b9f72880d8c5",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        2560,
+        7680
+      ],
+      "data_offsets": [
+        2822769664,
+        2862091264
+      ],
+      "absolute_offset": 2822786200,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l09_down.w.bin",
+          "bytes": 9830400,
+          "sha256": "4a384ff2d015709423daf141f8a744c9ca3f7264e8eb2ccc20734fda66667f87",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l09_down.sw.bin",
+          "bytes": 614400,
+          "sha256": "878d84fe132a7703b9efbd0c15cead56c421bbd2f5ae35ae40f2abbcb7fadf87",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l10_gate",
+      "layer": 10,
+      "op": "gate",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.10.mlp.gate_proj.weight",
+      "source_tensor_sha256": "88c31267789cdcfbc1f3f946b3a71c64a94f9d39533f2b88d2641e769d8a9009",
+      "source_file": "model-00001-of-00003.safetensors",
+      "source_file_sha256": "9586c5a9413fd436810c2dbf33bdf9c001dd7cba5f361f524916b9f72880d8c5",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        1158047744,
+        1197369344
+      ],
+      "absolute_offset": 1158064280,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l10_gate.w.bin",
+          "bytes": 9830400,
+          "sha256": "3bdaec347a44f594a8e2c1f7a32bf5415b10bdded0f6571df8568ae5784919a3",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l10_gate.sw.bin",
+          "bytes": 614400,
+          "sha256": "28b863d87cd0392a1ff7293638e2ba5aae074b309f633474206c2d5fc97380f2",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l10_up",
+      "layer": 10,
+      "op": "up",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.10.mlp.up_proj.weight",
+      "source_tensor_sha256": "1762cdf083782ce3ec56153fa33696b72f929d8dd462f141cb15107127bc5902",
+      "source_file": "model-00001-of-00003.safetensors",
+      "source_file_sha256": "9586c5a9413fd436810c2dbf33bdf9c001dd7cba5f361f524916b9f72880d8c5",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        1197369344,
+        1236690944
+      ],
+      "absolute_offset": 1197385880,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l10_up.w.bin",
+          "bytes": 9830400,
+          "sha256": "440d281498a72f11a6a4e609eefff18729ea31fd00a6b4fe3d75cbc6d78fe989",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l10_up.sw.bin",
+          "bytes": 614400,
+          "sha256": "01b087509951e4922d0cbbbafdaa3948f9420ea014bd5cf6584ee997365e7561",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l10_down",
+      "layer": 10,
+      "op": "down",
+      "N": 2560,
+      "K": 7680,
+      "Np": 2560,
+      "Kp": 7680,
+      "G": 60,
+      "source_tensor": "model.layers.10.mlp.down_proj.weight",
+      "source_tensor_sha256": "36c2da4bf35cc0b88164115cf3dc4481c6fbdee69464878afbede901e610e381",
+      "source_file": "model-00001-of-00003.safetensors",
+      "source_file_sha256": "9586c5a9413fd436810c2dbf33bdf9c001dd7cba5f361f524916b9f72880d8c5",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        2560,
+        7680
+      ],
+      "data_offsets": [
+        1118726144,
+        1158047744
+      ],
+      "absolute_offset": 1118742680,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l10_down.w.bin",
+          "bytes": 9830400,
+          "sha256": "058fe5c5a791da8fbc74912729371de707ca9c9522158c823ca0b1bb5909825c",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l10_down.sw.bin",
+          "bytes": 614400,
+          "sha256": "3df7ce1782bddcd806d3833f27cfd86895ee8f7834649fc06faea9ce320224cc",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l11_gate",
+      "layer": 11,
+      "op": "gate",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.11.mlp.gate_proj.weight",
+      "source_tensor_sha256": "2ae4902bda18da91ade23466721eab5dcc9f7f6268cc4b6d169874b2fe591ff6",
+      "source_file": "model-00001-of-00003.safetensors",
+      "source_file_sha256": "9586c5a9413fd436810c2dbf33bdf9c001dd7cba5f361f524916b9f72880d8c5",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        1328452096,
+        1367773696
+      ],
+      "absolute_offset": 1328468632,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l11_gate.w.bin",
+          "bytes": 9830400,
+          "sha256": "b33ae08b8338338df2913be41d1b8caf2717d775ebeb24e0552732f7aa71405b",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l11_gate.sw.bin",
+          "bytes": 614400,
+          "sha256": "d43c798a11021cc9b35683408991441a6b5d6693472cbab85605e7d27494872b",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l11_up",
+      "layer": 11,
+      "op": "up",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.11.mlp.up_proj.weight",
+      "source_tensor_sha256": "162165fb4098364eccf3458c00c2d7088d579d7ff19d41f8de80d2654aed6097",
+      "source_file": "model-00001-of-00003.safetensors",
+      "source_file_sha256": "9586c5a9413fd436810c2dbf33bdf9c001dd7cba5f361f524916b9f72880d8c5",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        1367773696,
+        1407095296
+      ],
+      "absolute_offset": 1367790232,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l11_up.w.bin",
+          "bytes": 9830400,
+          "sha256": "dbb38ba3a32f41ac27b668437244485d5298116936614a14ddd744a66fdf1b5d",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l11_up.sw.bin",
+          "bytes": 614400,
+          "sha256": "6436cb55a71e3c6f7f76b1e0ff28fff2bb6cb225032c84fa11e72bff1f5fcbac",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l11_down",
+      "layer": 11,
+      "op": "down",
+      "N": 2560,
+      "K": 7680,
+      "Np": 2560,
+      "Kp": 7680,
+      "G": 60,
+      "source_tensor": "model.layers.11.mlp.down_proj.weight",
+      "source_tensor_sha256": "efb2c102aa32dfaf8762577c6720c31607e7c71d714c627196bd1ab1fa98fc77",
+      "source_file": "model-00001-of-00003.safetensors",
+      "source_file_sha256": "9586c5a9413fd436810c2dbf33bdf9c001dd7cba5f361f524916b9f72880d8c5",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        2560,
+        7680
+      ],
+      "data_offsets": [
+        1289130496,
+        1328452096
+      ],
+      "absolute_offset": 1289147032,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l11_down.w.bin",
+          "bytes": 9830400,
+          "sha256": "6cd6697d7c081b17b1e092d18fd4df89767ddf76b86d152cb9685c6c9f4145b3",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l11_down.sw.bin",
+          "bytes": 614400,
+          "sha256": "c8e3decc680165697109a45907e98d597059f20da1ff7f86bc51efffef62c24f",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l12_gate",
+      "layer": 12,
+      "op": "gate",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.12.mlp.gate_proj.weight",
+      "source_tensor_sha256": "9143b0ec3c661542d47c83d9ba6847340863e12910ee6c4ec6a9694fa6b861f5",
+      "source_file": "model-00001-of-00003.safetensors",
+      "source_file_sha256": "9586c5a9413fd436810c2dbf33bdf9c001dd7cba5f361f524916b9f72880d8c5",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        1498856448,
+        1538178048
+      ],
+      "absolute_offset": 1498872984,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l12_gate.w.bin",
+          "bytes": 9830400,
+          "sha256": "17aa6576d32656ebfad325674685b3c7bf4107c209fa6aef2c27f6c1ae98c14b",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l12_gate.sw.bin",
+          "bytes": 614400,
+          "sha256": "748bdb7cffab7a3b290bdce45e136866e41112ba0bf1cb30d2606173c1b7381b",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l12_up",
+      "layer": 12,
+      "op": "up",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.12.mlp.up_proj.weight",
+      "source_tensor_sha256": "e285665379139aeb82af9debe0c5331e8f10763715a41d0691eb20da24cac7ba",
+      "source_file": "model-00001-of-00003.safetensors",
+      "source_file_sha256": "9586c5a9413fd436810c2dbf33bdf9c001dd7cba5f361f524916b9f72880d8c5",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        1538178048,
+        1577499648
+      ],
+      "absolute_offset": 1538194584,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l12_up.w.bin",
+          "bytes": 9830400,
+          "sha256": "5262cac59f8111b5b4f704b580e3155c154ab61049defe39a9d830462ee3b350",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l12_up.sw.bin",
+          "bytes": 614400,
+          "sha256": "bf6f67f213ca4f0749e59e1636d9e9b017e479c03efd7b22064d17527ca03d7a",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l12_down",
+      "layer": 12,
+      "op": "down",
+      "N": 2560,
+      "K": 7680,
+      "Np": 2560,
+      "Kp": 7680,
+      "G": 60,
+      "source_tensor": "model.layers.12.mlp.down_proj.weight",
+      "source_tensor_sha256": "8551b107dea7bf432371520152be94ff6a809984ab3065a53ac9141b5b9ca4d4",
+      "source_file": "model-00001-of-00003.safetensors",
+      "source_file_sha256": "9586c5a9413fd436810c2dbf33bdf9c001dd7cba5f361f524916b9f72880d8c5",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        2560,
+        7680
+      ],
+      "data_offsets": [
+        1459534848,
+        1498856448
+      ],
+      "absolute_offset": 1459551384,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l12_down.w.bin",
+          "bytes": 9830400,
+          "sha256": "3bcdf35b262eeb151a82f57ebd8e93d3e62ed41879a22e0371e07e6c55a3bc13",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l12_down.sw.bin",
+          "bytes": 614400,
+          "sha256": "ed56ac176f5826b40a1494db80daa35405a40866e2695fb878a899b8966abd3e",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l13_gate",
+      "layer": 13,
+      "op": "gate",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.13.mlp.gate_proj.weight",
+      "source_tensor_sha256": "bb12fefba92859df13c49dd2b668715426f080dfed6866f8a280acd3938b325e",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        39326720,
+        78648320
+      ],
+      "absolute_offset": 39349048,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l13_gate.w.bin",
+          "bytes": 9830400,
+          "sha256": "47c4d85d238821d4adcfba22f4012b9b51c6514b5982069973cfa84908e0ffe7",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l13_gate.sw.bin",
+          "bytes": 614400,
+          "sha256": "0fa392c79018b9f831e2bad9266cdef11533a81b3cb6682a3b38723aa4ce1ca9",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l13_up",
+      "layer": 13,
+      "op": "up",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.13.mlp.up_proj.weight",
+      "source_tensor_sha256": "0b38790ee551f391faab48282b77ffe58fae021733230a2d8f67f584de17f8c0",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        78648320,
+        117969920
+      ],
+      "absolute_offset": 78670648,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l13_up.w.bin",
+          "bytes": 9830400,
+          "sha256": "7b6598d8a5503991b26af430c15b9cf477e2cc40f608893e633c9bf971c3aeac",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l13_up.sw.bin",
+          "bytes": 614400,
+          "sha256": "52afe75655f1e774a4f3191b9ed252da8cc5f8738a8ba6d27c2a4fe830ec466f",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l13_down",
+      "layer": 13,
+      "op": "down",
+      "N": 2560,
+      "K": 7680,
+      "Np": 2560,
+      "Kp": 7680,
+      "G": 60,
+      "source_tensor": "model.layers.13.mlp.down_proj.weight",
+      "source_tensor_sha256": "ce387d893bda38ac3ec98a41f6f16b2baf77ba9e198baa8b961586b8256e9ee0",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        2560,
+        7680
+      ],
+      "data_offsets": [
+        5120,
+        39326720
+      ],
+      "absolute_offset": 27448,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l13_down.w.bin",
+          "bytes": 9830400,
+          "sha256": "4f7e1260a5a667126d2445d18d77f276798e9a645d9e00d2e65a388e76234e74",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l13_down.sw.bin",
+          "bytes": 614400,
+          "sha256": "479de89a92066f6a10f64ffb8d09b47a0a30c7985ea4e9634b9f0bda11fd58d0",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l14_gate",
+      "layer": 14,
+      "op": "gate",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.14.mlp.gate_proj.weight",
+      "source_tensor_sha256": "1f85d5bccf54fd46b9ad16f71c560d4acdcf139861dfc53c298872403e4fe262",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        209731072,
+        249052672
+      ],
+      "absolute_offset": 209753400,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l14_gate.w.bin",
+          "bytes": 9830400,
+          "sha256": "04900994b5fe220b8376e8c3dabb04a79e232af82af78408824cd2005af22abd",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l14_gate.sw.bin",
+          "bytes": 614400,
+          "sha256": "691d264b0beab11a4b1dc451c9a3fc527395c292b2737556c4510769e18a1a27",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l14_up",
+      "layer": 14,
+      "op": "up",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.14.mlp.up_proj.weight",
+      "source_tensor_sha256": "7bf837187e1ec28029ccff0c6993bc8c3f4e24d9058f0fabb05c721b1ef90d54",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        249052672,
+        288374272
+      ],
+      "absolute_offset": 249075000,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l14_up.w.bin",
+          "bytes": 9830400,
+          "sha256": "b53274f9807a23586a341d8b438d6ee10a595cb93e5447fbcce0b80a39f7bb63",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l14_up.sw.bin",
+          "bytes": 614400,
+          "sha256": "d9379a62197e6307fcbd02512708d6ca35c2bcb11371a6a2d262f699e6eab6ac",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l14_down",
+      "layer": 14,
+      "op": "down",
+      "N": 2560,
+      "K": 7680,
+      "Np": 2560,
+      "Kp": 7680,
+      "G": 60,
+      "source_tensor": "model.layers.14.mlp.down_proj.weight",
+      "source_tensor_sha256": "c89d9e791b6a817c94026dc44d5aaaec78e0d6e92af1fbc44abdf3cd08b17e66",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        2560,
+        7680
+      ],
+      "data_offsets": [
+        170409472,
+        209731072
+      ],
+      "absolute_offset": 170431800,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l14_down.w.bin",
+          "bytes": 9830400,
+          "sha256": "325668055e968693941ef8a186ff11aa5a9004ce320f9a97a5cdd4e631869f61",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l14_down.sw.bin",
+          "bytes": 614400,
+          "sha256": "a56c234eeb6db2b1e9ee72b73e2cfb62fab6e6aa32212f504e5a4544a88af378",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l15_gate",
+      "layer": 15,
+      "op": "gate",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.15.mlp.gate_proj.weight",
+      "source_tensor_sha256": "5e382cc9c70c477cf2c69216df38d134ce56e2065e662605813f94139c4b8d65",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        380135424,
+        419457024
+      ],
+      "absolute_offset": 380157752,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l15_gate.w.bin",
+          "bytes": 9830400,
+          "sha256": "f9b74bc5d8e1b7b0e0a5f6fcafcb9ff504cdcf8c021a9b4e998be21a029d9fe9",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l15_gate.sw.bin",
+          "bytes": 614400,
+          "sha256": "08bd621731f5d25f6539768dfa5e8ce1f0d7ce2d651d169bbfb3d6fd887c48ff",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l15_up",
+      "layer": 15,
+      "op": "up",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.15.mlp.up_proj.weight",
+      "source_tensor_sha256": "b3a0a19f562f0ead25d74d593ddd94e8135eb9bdb5e2be5d1d634db5523e31b0",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        419457024,
+        458778624
+      ],
+      "absolute_offset": 419479352,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l15_up.w.bin",
+          "bytes": 9830400,
+          "sha256": "c3c3d28d09398b6dabbada2141a512d723c3c1fda801f99e07bfd1ea2edf860d",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l15_up.sw.bin",
+          "bytes": 614400,
+          "sha256": "c013f18495d5c33a462cd3b3b52499f2d987ea3bef171143d5f5aa4000a50611",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l15_down",
+      "layer": 15,
+      "op": "down",
+      "N": 2560,
+      "K": 7680,
+      "Np": 2560,
+      "Kp": 7680,
+      "G": 60,
+      "source_tensor": "model.layers.15.mlp.down_proj.weight",
+      "source_tensor_sha256": "96009550339790631d23b4e6bba4cf857e642c4ad5d2cb85c8e9961caad680a6",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        2560,
+        7680
+      ],
+      "data_offsets": [
+        340813824,
+        380135424
+      ],
+      "absolute_offset": 340836152,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l15_down.w.bin",
+          "bytes": 9830400,
+          "sha256": "aa0b86ad79f9786628526f688562786a62f76d65c37a6894a146d413b2a0e40d",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l15_down.sw.bin",
+          "bytes": 614400,
+          "sha256": "e785cebf5c8355de7653d34cbba805c2a2b70dd70e9b8e82966baf4cee916485",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l16_gate",
+      "layer": 16,
+      "op": "gate",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.16.mlp.gate_proj.weight",
+      "source_tensor_sha256": "947aae9dfcfe7ffaa6d9840039a722a101996676d0041b73b744a72f0b0fb50c",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        550539776,
+        589861376
+      ],
+      "absolute_offset": 550562104,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l16_gate.w.bin",
+          "bytes": 9830400,
+          "sha256": "4238e0edba252de7a25b4e88c792f4494678295e5e73c3b8795d16fd4e57eb80",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l16_gate.sw.bin",
+          "bytes": 614400,
+          "sha256": "0c6fc107561126b99735ec59248884ae286ca629868c1414c3e0388f965bbef1",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l16_up",
+      "layer": 16,
+      "op": "up",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.16.mlp.up_proj.weight",
+      "source_tensor_sha256": "0b1d5f1a04e8de126852a77edce80a83b89f540b096e83b2e54f84e906bae724",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        589861376,
+        629182976
+      ],
+      "absolute_offset": 589883704,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l16_up.w.bin",
+          "bytes": 9830400,
+          "sha256": "20537cc0d4457464b2b8db9c9c220f70555664e6349b16d54c60e5d9946a69a0",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l16_up.sw.bin",
+          "bytes": 614400,
+          "sha256": "df0aeb85f5fad566e68ef4129767048ab6b5bef3128f6581e9d40699546a8a12",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l16_down",
+      "layer": 16,
+      "op": "down",
+      "N": 2560,
+      "K": 7680,
+      "Np": 2560,
+      "Kp": 7680,
+      "G": 60,
+      "source_tensor": "model.layers.16.mlp.down_proj.weight",
+      "source_tensor_sha256": "6db6c711073a5d361eb95201e4ecd31ec24e1624b57feae04c2fcd252a1cf29b",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        2560,
+        7680
+      ],
+      "data_offsets": [
+        511218176,
+        550539776
+      ],
+      "absolute_offset": 511240504,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": true,
+      "files": {
+        "w.bin": {
+          "file": "l16_down.w.bin",
+          "bytes": 9830400,
+          "sha256": "26fc3b7ca181a85a24d1f051342f34f6f445b43f7a8c2e94e904ead28988d4ad",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l16_down.sw.bin",
+          "bytes": 614400,
+          "sha256": "df2de63078686efe47de61ca9a346058f59847010c1a3dbf560aa810a42560ec",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l17_gate",
+      "layer": 17,
+      "op": "gate",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.17.mlp.gate_proj.weight",
+      "source_tensor_sha256": "5cee17759684b6f18a2afa6d5e23d1801f2cf1de06ae4d6075cadee87ad8edf1",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        720944128,
+        760265728
+      ],
+      "absolute_offset": 720966456,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l17_gate.w.bin",
+          "bytes": 9830400,
+          "sha256": "ceea30eda6050a1aadc935d96cf47c1263a7666417e47863adb273bea331be5c",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l17_gate.sw.bin",
+          "bytes": 614400,
+          "sha256": "8a3265db192b4a7e62ea3027caf0f29abf0b98983eede728dcc1f40b1d75ae89",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l17_up",
+      "layer": 17,
+      "op": "up",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.17.mlp.up_proj.weight",
+      "source_tensor_sha256": "a0df6b6d10910263d4cdfd1d7e6b594fd1264dea8566a771182f72ee57210e38",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        760265728,
+        799587328
+      ],
+      "absolute_offset": 760288056,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l17_up.w.bin",
+          "bytes": 9830400,
+          "sha256": "69e78cc5578ca30df625d94d98fd36d6f76c42beaa38d5b557cf078c456e805f",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l17_up.sw.bin",
+          "bytes": 614400,
+          "sha256": "df62cfd9fc9fdd4af3ecdee7ebc742d584d37077f5f729abbbcc4e5b2aabca4a",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l17_down",
+      "layer": 17,
+      "op": "down",
+      "N": 2560,
+      "K": 7680,
+      "Np": 2560,
+      "Kp": 7680,
+      "G": 60,
+      "source_tensor": "model.layers.17.mlp.down_proj.weight",
+      "source_tensor_sha256": "d6afaedc37f48e878046d5e5c5ffb29f32912838225c924ca77ca036b81dc53e",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        2560,
+        7680
+      ],
+      "data_offsets": [
+        681622528,
+        720944128
+      ],
+      "absolute_offset": 681644856,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l17_down.w.bin",
+          "bytes": 9830400,
+          "sha256": "720f711f021a9bc4c0a13788d53a9e3630e658a245a4add92ad49f1621dfb007",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l17_down.sw.bin",
+          "bytes": 614400,
+          "sha256": "49db4eb16c8e2aecd73739e44078a012688313adcf494ceab9de520b79b433ea",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l18_gate",
+      "layer": 18,
+      "op": "gate",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.18.mlp.gate_proj.weight",
+      "source_tensor_sha256": "f74e03e48ff12ed483f6679fc28005fc736b071cc3afc7b4afe22a769c2bbb7f",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        891348480,
+        930670080
+      ],
+      "absolute_offset": 891370808,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l18_gate.w.bin",
+          "bytes": 9830400,
+          "sha256": "f432a91a5b5c0bdf03d7725bfbba9eb9b8b9b3db8301eb9512431a4bdeb494f9",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l18_gate.sw.bin",
+          "bytes": 614400,
+          "sha256": "707c061bb4b255ad9e2049d2264f2caacc143cb0afd4456262dde61d24a59e33",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l18_up",
+      "layer": 18,
+      "op": "up",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.18.mlp.up_proj.weight",
+      "source_tensor_sha256": "1e070cc3acc47bd2a0464fa3fd3e3e53e1e96b5287912ebb6cfbf1cf65762140",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        930670080,
+        969991680
+      ],
+      "absolute_offset": 930692408,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l18_up.w.bin",
+          "bytes": 9830400,
+          "sha256": "1c6325caf20a42427b0d39f42d21649b34b9138ed0a323e00aa21a7f22010a43",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l18_up.sw.bin",
+          "bytes": 614400,
+          "sha256": "30227e7248becbebf0e0da24b6700ad40613756070a2230de2021f964f51afb8",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l18_down",
+      "layer": 18,
+      "op": "down",
+      "N": 2560,
+      "K": 7680,
+      "Np": 2560,
+      "Kp": 7680,
+      "G": 60,
+      "source_tensor": "model.layers.18.mlp.down_proj.weight",
+      "source_tensor_sha256": "dcaae022c6801de275a9712b52e790b364878fd685af3baaff17a4dc1865383d",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        2560,
+        7680
+      ],
+      "data_offsets": [
+        852026880,
+        891348480
+      ],
+      "absolute_offset": 852049208,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l18_down.w.bin",
+          "bytes": 9830400,
+          "sha256": "065d4dcda14bc40688dca855ed9e4a9e49fcd82eeaac6efd393406cf7abc9292",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l18_down.sw.bin",
+          "bytes": 614400,
+          "sha256": "ea87c369d026c271e7e307462395e0bef41bdba61de45cc3a343bba31c10a3e3",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l19_gate",
+      "layer": 19,
+      "op": "gate",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.19.mlp.gate_proj.weight",
+      "source_tensor_sha256": "bc4ff49b9f9031a83a23419914c3294a44f828041f1b4da2ca49244ca1e230da",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        1061752832,
+        1101074432
+      ],
+      "absolute_offset": 1061775160,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l19_gate.w.bin",
+          "bytes": 9830400,
+          "sha256": "40022f811761a82aeeacf5499e0c5b36af9e1efe221a20ae532e17db38c5d69c",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l19_gate.sw.bin",
+          "bytes": 614400,
+          "sha256": "57e14f4900073cbfe513fcf088e4a9a0d309a464c494b7b31e975e7ce3e42815",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l19_up",
+      "layer": 19,
+      "op": "up",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.19.mlp.up_proj.weight",
+      "source_tensor_sha256": "341c55386be64e6bda0d5568bd984a921867a0aeccf1e4a12f3d5454c1dfbbeb",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        1101074432,
+        1140396032
+      ],
+      "absolute_offset": 1101096760,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l19_up.w.bin",
+          "bytes": 9830400,
+          "sha256": "3d604c9bf5b0ab559c7edc0f77fb739c40089cfeeda0fc337785620119ce04df",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l19_up.sw.bin",
+          "bytes": 614400,
+          "sha256": "9b7e39f37eaa0e368238dd163553e3674823be7134f48194c191434edf2921a6",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l19_down",
+      "layer": 19,
+      "op": "down",
+      "N": 2560,
+      "K": 7680,
+      "Np": 2560,
+      "Kp": 7680,
+      "G": 60,
+      "source_tensor": "model.layers.19.mlp.down_proj.weight",
+      "source_tensor_sha256": "70eaa8e453570fdbeec75e7097eaa5d69ddb8add7e85d4eb86afcabb3ae176ca",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        2560,
+        7680
+      ],
+      "data_offsets": [
+        1022431232,
+        1061752832
+      ],
+      "absolute_offset": 1022453560,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l19_down.w.bin",
+          "bytes": 9830400,
+          "sha256": "75d3233ddfefdc163b59e27f204d037283c96e42c9cc845a09b10d44cca4db0a",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l19_down.sw.bin",
+          "bytes": 614400,
+          "sha256": "080efad6b791e6e2dc9856ff590a85ba07ca0992bc252a3c4cd1eee43b677e61",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l20_gate",
+      "layer": 20,
+      "op": "gate",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.20.mlp.gate_proj.weight",
+      "source_tensor_sha256": "b17d19ed32af60f3170b95c84a3001245b046ecccc100174246d6faecdf79158",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        1232157184,
+        1271478784
+      ],
+      "absolute_offset": 1232179512,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l20_gate.w.bin",
+          "bytes": 9830400,
+          "sha256": "c0d9f82cc344b7daad5eece21e110b8762d66602589895719d19d9da4255540f",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l20_gate.sw.bin",
+          "bytes": 614400,
+          "sha256": "a464d740fdfd0b93d163441dead6f07fab9396eed3b4daebc57b0e1fe497d8af",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l20_up",
+      "layer": 20,
+      "op": "up",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.20.mlp.up_proj.weight",
+      "source_tensor_sha256": "64611521c4f9c1a3df2d46f4c929507a4e826db09fe4f202b67ad0e28a4be608",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        1271478784,
+        1310800384
+      ],
+      "absolute_offset": 1271501112,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l20_up.w.bin",
+          "bytes": 9830400,
+          "sha256": "d77bfa5c31ef720caa71267c2d56a55f68926122991310b8bfd5fdcc2149feb3",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l20_up.sw.bin",
+          "bytes": 614400,
+          "sha256": "905cedc6dfa7095e1286b15df1f5032911f6a3462743cb05745759fed1543824",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l20_down",
+      "layer": 20,
+      "op": "down",
+      "N": 2560,
+      "K": 7680,
+      "Np": 2560,
+      "Kp": 7680,
+      "G": 60,
+      "source_tensor": "model.layers.20.mlp.down_proj.weight",
+      "source_tensor_sha256": "e643b36c41f2fe0e4e6f45726aa430f3e389cf6edcc0d544671ffdb60595d2c3",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        2560,
+        7680
+      ],
+      "data_offsets": [
+        1192835584,
+        1232157184
+      ],
+      "absolute_offset": 1192857912,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l20_down.w.bin",
+          "bytes": 9830400,
+          "sha256": "8bc3fd7900051ea91228707c86a2b63945f714104243dabbd88d11ae33641ebf",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l20_down.sw.bin",
+          "bytes": 614400,
+          "sha256": "fa621276763df67b467271147fc72426f3d84f75b837e60e5eae76b87e2128db",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l21_gate",
+      "layer": 21,
+      "op": "gate",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.21.mlp.gate_proj.weight",
+      "source_tensor_sha256": "7f1b336772379ca1db86a6f88cc5d170c61c12223272600130b8db7fe2db3098",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        1402561536,
+        1441883136
+      ],
+      "absolute_offset": 1402583864,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l21_gate.w.bin",
+          "bytes": 9830400,
+          "sha256": "5dd75437ccd0e0ba23cb3b19d3c423af6dd1edd973c4db6e227bbcf18b52b111",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l21_gate.sw.bin",
+          "bytes": 614400,
+          "sha256": "cbfafdead2fba60570e5745ade10dda943dff1f951901941f7a906fd736194f6",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l21_up",
+      "layer": 21,
+      "op": "up",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.21.mlp.up_proj.weight",
+      "source_tensor_sha256": "55ac78e8639c10a30c12371dbe4aaeb9c458c66f913f026c52fc43790eacac05",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        1441883136,
+        1481204736
+      ],
+      "absolute_offset": 1441905464,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l21_up.w.bin",
+          "bytes": 9830400,
+          "sha256": "8fccfe86cfd46075ff9e4acb5ee247fc2b5ef326dcd5fdc055fb07630deb17e1",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l21_up.sw.bin",
+          "bytes": 614400,
+          "sha256": "39ef6913ad157e9993a6f0167bfd2db63acf98b7d06d26e4f0489c391453dd0d",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l21_down",
+      "layer": 21,
+      "op": "down",
+      "N": 2560,
+      "K": 7680,
+      "Np": 2560,
+      "Kp": 7680,
+      "G": 60,
+      "source_tensor": "model.layers.21.mlp.down_proj.weight",
+      "source_tensor_sha256": "1db03dc95e6eb252d61458fa3533d2b0ab347ca639c16155785687bc62fdaaa0",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        2560,
+        7680
+      ],
+      "data_offsets": [
+        1363239936,
+        1402561536
+      ],
+      "absolute_offset": 1363262264,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l21_down.w.bin",
+          "bytes": 9830400,
+          "sha256": "d71e595e13c2ef2f2ff5c957b41f3c2110703a833c145e70eac2797c04e5c8fd",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l21_down.sw.bin",
+          "bytes": 614400,
+          "sha256": "6df9b65cae7ac390744bf9e81ccf5bc9351052d9da6ecdba9f9a99ace5bb8e6a",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l22_gate",
+      "layer": 22,
+      "op": "gate",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.22.mlp.gate_proj.weight",
+      "source_tensor_sha256": "45e0e729b25aabdfb6e65346d1783b9d2d76aabcccbe4dbcdbdc0f6889c7fb1c",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        1572965888,
+        1612287488
+      ],
+      "absolute_offset": 1572988216,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l22_gate.w.bin",
+          "bytes": 9830400,
+          "sha256": "5158361b613c1ca32469d043c18cb5efc08239655ea0d81f4c6ee1b99aa1fbd8",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l22_gate.sw.bin",
+          "bytes": 614400,
+          "sha256": "eadea02adaca798a16c7c83ce70de60d63365a502b29d242363dddf68d42b708",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l22_up",
+      "layer": 22,
+      "op": "up",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.22.mlp.up_proj.weight",
+      "source_tensor_sha256": "a5d3a37b589d1d6a35831505b2b1b6d0b4c5ac9884e06ab3d0a2b2b6f6ba78b4",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        1612287488,
+        1651609088
+      ],
+      "absolute_offset": 1612309816,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l22_up.w.bin",
+          "bytes": 9830400,
+          "sha256": "41ba6fcc306631eeac00fc5fbc05cfd58eef80052ec869ee82c2a4a87ab53677",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l22_up.sw.bin",
+          "bytes": 614400,
+          "sha256": "7a83222057f4c72287e8e01c366eebc1f899ffaa02b6014debbc3021a234b06f",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l22_down",
+      "layer": 22,
+      "op": "down",
+      "N": 2560,
+      "K": 7680,
+      "Np": 2560,
+      "Kp": 7680,
+      "G": 60,
+      "source_tensor": "model.layers.22.mlp.down_proj.weight",
+      "source_tensor_sha256": "a04539a84bc955b534adc015f7adca577d4999148fa8f26e21094561472820eb",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        2560,
+        7680
+      ],
+      "data_offsets": [
+        1533644288,
+        1572965888
+      ],
+      "absolute_offset": 1533666616,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l22_down.w.bin",
+          "bytes": 9830400,
+          "sha256": "5898924042ce7d30dcc0714ea41465baf833859954ff706d53670eca5ef5d0ef",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l22_down.sw.bin",
+          "bytes": 614400,
+          "sha256": "c36ffb4451373e71fad10b3bf73aeabda0bb4af379df33a9ed032fe1ac30b9e0",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l23_gate",
+      "layer": 23,
+      "op": "gate",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.23.mlp.gate_proj.weight",
+      "source_tensor_sha256": "04661f9963833b212e9b59ee38bd589368097abc3d8ee1d4cfdfeaf5e50f08c0",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        1743370240,
+        1782691840
+      ],
+      "absolute_offset": 1743392568,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l23_gate.w.bin",
+          "bytes": 9830400,
+          "sha256": "2e082de3ce5864573df0ad909815fa83db9c4852ccdf2fd51965370e933a2e7e",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l23_gate.sw.bin",
+          "bytes": 614400,
+          "sha256": "f7e0adf758678d6dfc42fadce8e0f76ba520f1cb044363d93228f5073b899484",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l23_up",
+      "layer": 23,
+      "op": "up",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.23.mlp.up_proj.weight",
+      "source_tensor_sha256": "d2377a72e3462c497fa15e4dd530354e2a0b0b00de3f661ed04714d6cda115c2",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        1782691840,
+        1822013440
+      ],
+      "absolute_offset": 1782714168,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l23_up.w.bin",
+          "bytes": 9830400,
+          "sha256": "173c155677c28565b5cc3a752b0faeb42eeaec52ad27c4b5a84c3dec74563e60",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l23_up.sw.bin",
+          "bytes": 614400,
+          "sha256": "92409140e7248e3a4a3571c52f88f170bab189efa82ff62667202870e745ee8b",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l23_down",
+      "layer": 23,
+      "op": "down",
+      "N": 2560,
+      "K": 7680,
+      "Np": 2560,
+      "Kp": 7680,
+      "G": 60,
+      "source_tensor": "model.layers.23.mlp.down_proj.weight",
+      "source_tensor_sha256": "b027b39de62211395bde804259e0793bbbec859a5d0377810e09a87c3dd10ab6",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        2560,
+        7680
+      ],
+      "data_offsets": [
+        1704048640,
+        1743370240
+      ],
+      "absolute_offset": 1704070968,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l23_down.w.bin",
+          "bytes": 9830400,
+          "sha256": "8cdc06940bedcc883a7e013d5d8c524cb12f46c7389dd75879cf26b54ae84d95",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l23_down.sw.bin",
+          "bytes": 614400,
+          "sha256": "85629309c9a563784f3bd4bae7e753978f1ca37113d63c9d5c78255503b8b710",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l24_gate",
+      "layer": 24,
+      "op": "gate",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.24.mlp.gate_proj.weight",
+      "source_tensor_sha256": "a0208cb878e3b90b73c9c5b46bfcd67dc4efd02e8595b43320704ddd259aa594",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        1913774592,
+        1953096192
+      ],
+      "absolute_offset": 1913796920,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l24_gate.w.bin",
+          "bytes": 9830400,
+          "sha256": "7702409530c5f0b34f4ff367b38469e149dcccb3f471501b68e27c2cf22e238d",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l24_gate.sw.bin",
+          "bytes": 614400,
+          "sha256": "6a80d48566e8a6d021461e70e5dfe19fea388d1ee66f1740d11426dba390e1f6",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l24_up",
+      "layer": 24,
+      "op": "up",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.24.mlp.up_proj.weight",
+      "source_tensor_sha256": "2eb6238df54d3f902fa9f9d6407fb50c6d5703257fd17108acde932fa0ddcd7b",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        1953096192,
+        1992417792
+      ],
+      "absolute_offset": 1953118520,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l24_up.w.bin",
+          "bytes": 9830400,
+          "sha256": "16b036efdc684bf44220bb8492c19ac80ec54de770f713ba464b15b32a09173d",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l24_up.sw.bin",
+          "bytes": 614400,
+          "sha256": "afad89d971586205dbb86adc03f15f60e2316c3131de16c5df4e50aaab55004b",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l24_down",
+      "layer": 24,
+      "op": "down",
+      "N": 2560,
+      "K": 7680,
+      "Np": 2560,
+      "Kp": 7680,
+      "G": 60,
+      "source_tensor": "model.layers.24.mlp.down_proj.weight",
+      "source_tensor_sha256": "c2c257d513385556215bf1bb42df8c2b0a90cb039bf7616616bdb0e1ad1847a8",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        2560,
+        7680
+      ],
+      "data_offsets": [
+        1874452992,
+        1913774592
+      ],
+      "absolute_offset": 1874475320,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l24_down.w.bin",
+          "bytes": 9830400,
+          "sha256": "585dec1d464e277224c351804fd2dbfd51731eb4314f346a7e65ab451ebf006e",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l24_down.sw.bin",
+          "bytes": 614400,
+          "sha256": "1aa914aae51ca5e1530a1a4561b779a139a50c8ad6b497ae72fd40f123af6273",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l25_gate",
+      "layer": 25,
+      "op": "gate",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.25.mlp.gate_proj.weight",
+      "source_tensor_sha256": "b31772fe29832e4d28cd13a52a663e06f148814ed4cfc71e59a0c90cbf35f7e6",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        2084178944,
+        2123500544
+      ],
+      "absolute_offset": 2084201272,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l25_gate.w.bin",
+          "bytes": 9830400,
+          "sha256": "83e3c9761df16e1cb0c7a5275fff2e06dc90309ddf3d596e14aed9af54ef1e64",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l25_gate.sw.bin",
+          "bytes": 614400,
+          "sha256": "3f41c1ea6eefb9ab7078e1d19ce7352caee074d1c18f9fbebd7b3fe02d6949a1",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l25_up",
+      "layer": 25,
+      "op": "up",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.25.mlp.up_proj.weight",
+      "source_tensor_sha256": "a2ab05e099aff1eb6d3d39ae29c5087ddd02428c189b732bc6e33468ee361970",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        2123500544,
+        2162822144
+      ],
+      "absolute_offset": 2123522872,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l25_up.w.bin",
+          "bytes": 9830400,
+          "sha256": "45c8df4b79c875b8c6c45f4ee1bcdabfee2bd0b6c891351ca218523debe447ae",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l25_up.sw.bin",
+          "bytes": 614400,
+          "sha256": "b81893a613fea9fe2c143c3bb7b6d4f128e1f4153d9e864f00f168fe4dca8bd6",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l25_down",
+      "layer": 25,
+      "op": "down",
+      "N": 2560,
+      "K": 7680,
+      "Np": 2560,
+      "Kp": 7680,
+      "G": 60,
+      "source_tensor": "model.layers.25.mlp.down_proj.weight",
+      "source_tensor_sha256": "0e4fba49e630a1a4200944a5f0cba831641c83b6cb1176db34b77b75758d6856",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        2560,
+        7680
+      ],
+      "data_offsets": [
+        2044857344,
+        2084178944
+      ],
+      "absolute_offset": 2044879672,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l25_down.w.bin",
+          "bytes": 9830400,
+          "sha256": "f266175193c509f6776e7e97434879e652924740ca67605291e56319cdb57e1f",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l25_down.sw.bin",
+          "bytes": 614400,
+          "sha256": "55c41de54dbc89e2f9fb6aad8a96122932fcc439788bcd8b7c467cd2f53ee4fe",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l26_gate",
+      "layer": 26,
+      "op": "gate",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.26.mlp.gate_proj.weight",
+      "source_tensor_sha256": "8907505e9b9f573b206abd0991726ae4e93e2819fd92d78a8468e34eb1f60ea0",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        2254583296,
+        2293904896
+      ],
+      "absolute_offset": 2254605624,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l26_gate.w.bin",
+          "bytes": 9830400,
+          "sha256": "817b902e31e5f7297750543e1012ac5807b0e90ad64a8644f98a3b163961f0de",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l26_gate.sw.bin",
+          "bytes": 614400,
+          "sha256": "c77e10540779e335e82abada402821b11bc14e28612830c49771a29b222d5f19",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l26_up",
+      "layer": 26,
+      "op": "up",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.26.mlp.up_proj.weight",
+      "source_tensor_sha256": "47e7589246285e3b3cda0b747ab108d21486265058bfafda519bbbab9d834c27",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        2293904896,
+        2333226496
+      ],
+      "absolute_offset": 2293927224,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l26_up.w.bin",
+          "bytes": 9830400,
+          "sha256": "db2e971d4934e91ce60fc4d6a5d74c9a6a3cc517e8faf5f67d5fc7ae23ae0f40",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l26_up.sw.bin",
+          "bytes": 614400,
+          "sha256": "e1178a4f49d977ada3799fcd707996dd7d390fcf7a07078aea26dd0847bf52c5",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l26_down",
+      "layer": 26,
+      "op": "down",
+      "N": 2560,
+      "K": 7680,
+      "Np": 2560,
+      "Kp": 7680,
+      "G": 60,
+      "source_tensor": "model.layers.26.mlp.down_proj.weight",
+      "source_tensor_sha256": "ffb98b5dc88c1b4edd5397451e02dfdd079b71a6f5909c82c7ce2d9d0b471e0e",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        2560,
+        7680
+      ],
+      "data_offsets": [
+        2215261696,
+        2254583296
+      ],
+      "absolute_offset": 2215284024,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l26_down.w.bin",
+          "bytes": 9830400,
+          "sha256": "0866c37c219a32ca5d7cc3c97a9225e0b62c0e4aed89d1014770e5300d794dee",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l26_down.sw.bin",
+          "bytes": 614400,
+          "sha256": "1e168dd8a8ff4205028313be4fdf195781235e612785da7db671be235db681aa",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l27_gate",
+      "layer": 27,
+      "op": "gate",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.27.mlp.gate_proj.weight",
+      "source_tensor_sha256": "b02a2880e7652b82ca1b2acef068404e3fa83de2890e583560e003b29a47d36e",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        2424987648,
+        2464309248
+      ],
+      "absolute_offset": 2425009976,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l27_gate.w.bin",
+          "bytes": 9830400,
+          "sha256": "f388880a347c5d56fa07ce31873bae3dc41223c41e4ab0c77aa804f520d081e8",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l27_gate.sw.bin",
+          "bytes": 614400,
+          "sha256": "1c3dc7e73567cce7eba14d610e645de20982a78d16fb0a997f0b04fad40ac9eb",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l27_up",
+      "layer": 27,
+      "op": "up",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.27.mlp.up_proj.weight",
+      "source_tensor_sha256": "397f367529af6427ef65271bab76022f9a849c44060913feedbcde2b9423d939",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        2464309248,
+        2503630848
+      ],
+      "absolute_offset": 2464331576,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l27_up.w.bin",
+          "bytes": 9830400,
+          "sha256": "ba308c2c9e4484177899a30d14d98783aa282340cd49e28638b19ce71d943a31",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l27_up.sw.bin",
+          "bytes": 614400,
+          "sha256": "49639fd863aa4904dcbe1f6f2460f2e9aa39435de5354409ff8628c9f70b9f8a",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l27_down",
+      "layer": 27,
+      "op": "down",
+      "N": 2560,
+      "K": 7680,
+      "Np": 2560,
+      "Kp": 7680,
+      "G": 60,
+      "source_tensor": "model.layers.27.mlp.down_proj.weight",
+      "source_tensor_sha256": "00c82dca170a10a452703d24d68df0f845651a3ef3cd08edb45161f3a209b142",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        2560,
+        7680
+      ],
+      "data_offsets": [
+        2385666048,
+        2424987648
+      ],
+      "absolute_offset": 2385688376,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l27_down.w.bin",
+          "bytes": 9830400,
+          "sha256": "38ebd14631facea153db03b89a8151cc0896aaa4ea3e4c62ccd22f8115eb6610",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l27_down.sw.bin",
+          "bytes": 614400,
+          "sha256": "16ec4a6b5f95597b764abb86b7c0fef1cc7649703f345832a42b2b024a7acdaf",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l28_gate",
+      "layer": 28,
+      "op": "gate",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.28.mlp.gate_proj.weight",
+      "source_tensor_sha256": "ba1d872fbf9efda302ed4f78d585022802f0eb2f4a9e01317b3d21c06055d6b2",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        2595392000,
+        2634713600
+      ],
+      "absolute_offset": 2595414328,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l28_gate.w.bin",
+          "bytes": 9830400,
+          "sha256": "41f444fd4eb048ef4b70a678d4b373be5845cc1c885e5747285241a40ed14c9d",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l28_gate.sw.bin",
+          "bytes": 614400,
+          "sha256": "6a73e1912fa0b65f1026b14fb2bfa7e9f76fab977a0356ac0517ddea4c63637f",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l28_up",
+      "layer": 28,
+      "op": "up",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.28.mlp.up_proj.weight",
+      "source_tensor_sha256": "cc8026149020013c94347caa473456d0e20f00c9aa0d5c3746219f8769458a66",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        2634713600,
+        2674035200
+      ],
+      "absolute_offset": 2634735928,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l28_up.w.bin",
+          "bytes": 9830400,
+          "sha256": "c40c74abaaea58aefe2ff43c445140ad31add7d2cc1a2c1b3564def4b14158de",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l28_up.sw.bin",
+          "bytes": 614400,
+          "sha256": "aa0ddb7d685817c85e3af8a0ab775558fb80382e6a6d3a65d9452d93e784087e",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l28_down",
+      "layer": 28,
+      "op": "down",
+      "N": 2560,
+      "K": 7680,
+      "Np": 2560,
+      "Kp": 7680,
+      "G": 60,
+      "source_tensor": "model.layers.28.mlp.down_proj.weight",
+      "source_tensor_sha256": "082d73e92a9705ab6936679411ea9e93792f706dafec3ae52f440e0bc1721081",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        2560,
+        7680
+      ],
+      "data_offsets": [
+        2556070400,
+        2595392000
+      ],
+      "absolute_offset": 2556092728,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l28_down.w.bin",
+          "bytes": 9830400,
+          "sha256": "1f129fbfceb4e256ca6eecaec99a3a3e4b8cc14f343c7efcb27481e2e9cbea29",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l28_down.sw.bin",
+          "bytes": 614400,
+          "sha256": "a485580ad0c5e3ceb7ac32403ef60250ff2b5c0b36b6577fcb841edd434567a4",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l29_gate",
+      "layer": 29,
+      "op": "gate",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.29.mlp.gate_proj.weight",
+      "source_tensor_sha256": "d33994e3a8ef232f78b6c75c1f8354349dd19a3160e97fdd0e498bd488da3014",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        2765796352,
+        2805117952
+      ],
+      "absolute_offset": 2765818680,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l29_gate.w.bin",
+          "bytes": 9830400,
+          "sha256": "a16208d8d6464cea9f565f390b14b61d643809dd59c37b99ccf82a4229e1613f",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l29_gate.sw.bin",
+          "bytes": 614400,
+          "sha256": "20e39c1ed8873859b095499693068a3654a4370f7d538a2cecc4759a52ce16b9",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l29_up",
+      "layer": 29,
+      "op": "up",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.29.mlp.up_proj.weight",
+      "source_tensor_sha256": "33909ac8429c25f6e6327bdf36b8c3c5f0014d75843c8cb53e06e563d5c279fd",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        2805117952,
+        2844439552
+      ],
+      "absolute_offset": 2805140280,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l29_up.w.bin",
+          "bytes": 9830400,
+          "sha256": "7a9ea5f17795cf7df041fe52a5e2eff311f2711daf1c09a1326320a5ae9e5bbe",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l29_up.sw.bin",
+          "bytes": 614400,
+          "sha256": "47b1de96da5b8dfd8bbff96477a766c18484e8bacb46ab82c3404672250b8783",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l29_down",
+      "layer": 29,
+      "op": "down",
+      "N": 2560,
+      "K": 7680,
+      "Np": 2560,
+      "Kp": 7680,
+      "G": 60,
+      "source_tensor": "model.layers.29.mlp.down_proj.weight",
+      "source_tensor_sha256": "3787107eb14a100280d91ceec0d0488efef1174a2948cf855d845fdbd6a5e552",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        2560,
+        7680
+      ],
+      "data_offsets": [
+        2726474752,
+        2765796352
+      ],
+      "absolute_offset": 2726497080,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l29_down.w.bin",
+          "bytes": 9830400,
+          "sha256": "8a776048fb59118140b62acf8d0ac6c728ebeedebb68a8e28a67898ef25fab80",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l29_down.sw.bin",
+          "bytes": 614400,
+          "sha256": "17cf62e26661b67fab3f154591b1578cf6045280890001797bf705870f96f1ac",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l30_gate",
+      "layer": 30,
+      "op": "gate",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.30.mlp.gate_proj.weight",
+      "source_tensor_sha256": "522f5b9dabe50d1efbcce0b19c533c3f521151122f9bded6e76d515871b75975",
+      "source_file": "model-00002-of-00003.safetensors",
+      "source_file_sha256": "659aa473d74409a04a094353882554c921cf712b659ef588f2e2bc1b09040810",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        2896873984,
+        2936195584
+      ],
+      "absolute_offset": 2896896312,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l30_gate.w.bin",
+          "bytes": 9830400,
+          "sha256": "3bdbf7f8484993d0cb853b810364f1428adeb645de6f25fac4193ab34cb6b4ef",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l30_gate.sw.bin",
+          "bytes": 614400,
+          "sha256": "9304ff4f78a902e31b7ad11f751a91539c0937d54849f1959fb4b3823726a136",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l30_up",
+      "layer": 30,
+      "op": "up",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.30.mlp.up_proj.weight",
+      "source_tensor_sha256": "a801c4f544dfc3703c069f1960eff0ccf5d88e31e1c62689d3e9c646808a5dd2",
+      "source_file": "model-00003-of-00003.safetensors",
+      "source_file_sha256": "90464ff3cf38474827ee75484354bbeac3bf02e1caaa7be4700f8af84bab40a3",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        39326720,
+        78648320
+      ],
+      "absolute_offset": 39333528,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l30_up.w.bin",
+          "bytes": 9830400,
+          "sha256": "0bc7ec086cc9ab4d2c6d23ff0eff6e5e48a768bbbcb93b7572db6133fca701cf",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l30_up.sw.bin",
+          "bytes": 614400,
+          "sha256": "d8271f96baf1f069d602178930504d0da8e037f620531686088a7a2c690bbdea",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l30_down",
+      "layer": 30,
+      "op": "down",
+      "N": 2560,
+      "K": 7680,
+      "Np": 2560,
+      "Kp": 7680,
+      "G": 60,
+      "source_tensor": "model.layers.30.mlp.down_proj.weight",
+      "source_tensor_sha256": "b765a1d814bafcfce15ad896bcc5a71492b1a0d328ce392d64188daa18af4974",
+      "source_file": "model-00003-of-00003.safetensors",
+      "source_file_sha256": "90464ff3cf38474827ee75484354bbeac3bf02e1caaa7be4700f8af84bab40a3",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        2560,
+        7680
+      ],
+      "data_offsets": [
+        5120,
+        39326720
+      ],
+      "absolute_offset": 11928,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l30_down.w.bin",
+          "bytes": 9830400,
+          "sha256": "ac6f5308a1432db92ec26cbc4fb320df9450ffd6b3f55a49eddbdad38e346be5",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l30_down.sw.bin",
+          "bytes": 614400,
+          "sha256": "a6024ac3ba2c50c0fe8fa2f3d178182a1933137a92437a631fafab4f83e6c7f7",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l31_gate",
+      "layer": 31,
+      "op": "gate",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.31.mlp.gate_proj.weight",
+      "source_tensor_sha256": "500340e0ef958b4d288f81826efdd569638b8b10e03b3d86451c88a873209cd8",
+      "source_file": "model-00003-of-00003.safetensors",
+      "source_file_sha256": "90464ff3cf38474827ee75484354bbeac3bf02e1caaa7be4700f8af84bab40a3",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        117980160,
+        157301760
+      ],
+      "absolute_offset": 117986968,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l31_gate.w.bin",
+          "bytes": 9830400,
+          "sha256": "f324e03f197f9883f3c51242b4cf0e2ecef42d62687464bd38f8c08fb65635cd",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l31_gate.sw.bin",
+          "bytes": 614400,
+          "sha256": "f8a24529378bf4e2d9c4e11e2a5dc21f51281bf3ef631c247c9b048738a6fb2a",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l31_up",
+      "layer": 31,
+      "op": "up",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.31.mlp.up_proj.weight",
+      "source_tensor_sha256": "6767fd2fb42236e508f758950b71a264c6dde813e79470993d183bd38b0e990c",
+      "source_file": "model-00003-of-00003.safetensors",
+      "source_file_sha256": "90464ff3cf38474827ee75484354bbeac3bf02e1caaa7be4700f8af84bab40a3",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        157301760,
+        196623360
+      ],
+      "absolute_offset": 157308568,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l31_up.w.bin",
+          "bytes": 9830400,
+          "sha256": "0c82a1621f777c064efde06efdad1c9823cedb8e13cc02498c6c2fb7abfae3e0",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l31_up.sw.bin",
+          "bytes": 614400,
+          "sha256": "3e43feb38c3b99d2f5ab1bbffcdadd8c9efd39c8024b2dfff3433c87a272dd54",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l31_down",
+      "layer": 31,
+      "op": "down",
+      "N": 2560,
+      "K": 7680,
+      "Np": 2560,
+      "Kp": 7680,
+      "G": 60,
+      "source_tensor": "model.layers.31.mlp.down_proj.weight",
+      "source_tensor_sha256": "46c4b8f36e296f423b4661be8df2aeb2ad55ba13aa8a8cfe3492e1bb1cf7d943",
+      "source_file": "model-00003-of-00003.safetensors",
+      "source_file_sha256": "90464ff3cf38474827ee75484354bbeac3bf02e1caaa7be4700f8af84bab40a3",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        2560,
+        7680
+      ],
+      "data_offsets": [
+        78658560,
+        117980160
+      ],
+      "absolute_offset": 78665368,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l31_down.w.bin",
+          "bytes": 9830400,
+          "sha256": "90a9f501f9e72351d70ad5f35093ca8c1e74423adb227bcf15c25c4ef84f6918",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l31_down.sw.bin",
+          "bytes": 614400,
+          "sha256": "9a12379b15495e56b31b62b8789db6b8747e7ae4cc9194f0752225011449fdfd",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l32_gate",
+      "layer": 32,
+      "op": "gate",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.32.mlp.gate_proj.weight",
+      "source_tensor_sha256": "979aed5865df7c97f05ffa103623a292ae33cc77f9f15ab8d8f6086f0a36a77a",
+      "source_file": "model-00003-of-00003.safetensors",
+      "source_file_sha256": "90464ff3cf38474827ee75484354bbeac3bf02e1caaa7be4700f8af84bab40a3",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        288384512,
+        327706112
+      ],
+      "absolute_offset": 288391320,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l32_gate.w.bin",
+          "bytes": 9830400,
+          "sha256": "b3b0ef5c0c1a2a1fe764cca994f754fe1ca5e2797d358e320264b6e849d73498",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l32_gate.sw.bin",
+          "bytes": 614400,
+          "sha256": "5ac0bc1fc671a5bd76599981df734be848d443cf88f7d6c7657e9b7d84b01f4a",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l32_up",
+      "layer": 32,
+      "op": "up",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.32.mlp.up_proj.weight",
+      "source_tensor_sha256": "5fdd2918465c87efddb33f799ba9d8a837549658139d5f20e8cec28c5b38b81f",
+      "source_file": "model-00003-of-00003.safetensors",
+      "source_file_sha256": "90464ff3cf38474827ee75484354bbeac3bf02e1caaa7be4700f8af84bab40a3",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        327706112,
+        367027712
+      ],
+      "absolute_offset": 327712920,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l32_up.w.bin",
+          "bytes": 9830400,
+          "sha256": "fba53382e90e9ccf240ebc4cc7bba4a07eb24c0726d7c32d13279b1f2c623b49",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l32_up.sw.bin",
+          "bytes": 614400,
+          "sha256": "2d8858748fa3c90f8e35276795351f14a6261c52fa09740c1a462a6486fdc86b",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l32_down",
+      "layer": 32,
+      "op": "down",
+      "N": 2560,
+      "K": 7680,
+      "Np": 2560,
+      "Kp": 7680,
+      "G": 60,
+      "source_tensor": "model.layers.32.mlp.down_proj.weight",
+      "source_tensor_sha256": "5e7a169c912fbae4b738a3a444f6a51387b4ca3a9a6714bf8256887ff3d9978a",
+      "source_file": "model-00003-of-00003.safetensors",
+      "source_file_sha256": "90464ff3cf38474827ee75484354bbeac3bf02e1caaa7be4700f8af84bab40a3",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        2560,
+        7680
+      ],
+      "data_offsets": [
+        249062912,
+        288384512
+      ],
+      "absolute_offset": 249069720,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l32_down.w.bin",
+          "bytes": 9830400,
+          "sha256": "3286858c58fb3786ebb641d1361427610168e3333a43c4f852f7ed236eba662a",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l32_down.sw.bin",
+          "bytes": 614400,
+          "sha256": "906a3b0e18fe9b925c6e6162c4020537c51e6f5df7113029b7a5d0119ae9e03e",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l33_gate",
+      "layer": 33,
+      "op": "gate",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.33.mlp.gate_proj.weight",
+      "source_tensor_sha256": "33ebae8d7e9d7e6cbe620233a5cb72d0193e03d78478a7a3ea3f5c8092ccdd0c",
+      "source_file": "model-00003-of-00003.safetensors",
+      "source_file_sha256": "90464ff3cf38474827ee75484354bbeac3bf02e1caaa7be4700f8af84bab40a3",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        458788864,
+        498110464
+      ],
+      "absolute_offset": 458795672,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l33_gate.w.bin",
+          "bytes": 9830400,
+          "sha256": "6dfdbe835ff1cd7e2ec82d3ceae8924020f59aca2d1df6081cda1094c1a727a4",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l33_gate.sw.bin",
+          "bytes": 614400,
+          "sha256": "7a1b279a88a6850379444d8f73d38ffd7b2f8ef778f83d62b70150ddf06fda98",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l33_up",
+      "layer": 33,
+      "op": "up",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.33.mlp.up_proj.weight",
+      "source_tensor_sha256": "48d82753fa007d3a0b77bae7c0320cddab9527f7650761b38daae974c53191c4",
+      "source_file": "model-00003-of-00003.safetensors",
+      "source_file_sha256": "90464ff3cf38474827ee75484354bbeac3bf02e1caaa7be4700f8af84bab40a3",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        498110464,
+        537432064
+      ],
+      "absolute_offset": 498117272,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l33_up.w.bin",
+          "bytes": 9830400,
+          "sha256": "26aa59f9a682f935fc6f4a943b97c157591a1862d5aa5e8e17f502b69d734cf6",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l33_up.sw.bin",
+          "bytes": 614400,
+          "sha256": "87f952e5f9482e8496f64ae12bb675469e6f67b212612f3093f840ec7bce8f13",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l33_down",
+      "layer": 33,
+      "op": "down",
+      "N": 2560,
+      "K": 7680,
+      "Np": 2560,
+      "Kp": 7680,
+      "G": 60,
+      "source_tensor": "model.layers.33.mlp.down_proj.weight",
+      "source_tensor_sha256": "387d43da1af9693aa139cafd7a4be103280c8328883996894bbe9540e3068742",
+      "source_file": "model-00003-of-00003.safetensors",
+      "source_file_sha256": "90464ff3cf38474827ee75484354bbeac3bf02e1caaa7be4700f8af84bab40a3",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        2560,
+        7680
+      ],
+      "data_offsets": [
+        419467264,
+        458788864
+      ],
+      "absolute_offset": 419474072,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l33_down.w.bin",
+          "bytes": 9830400,
+          "sha256": "02ba96d443cf0fddab4fb1f17f9ceacfc528e63d2b2aa9913238af9b29e8673c",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l33_down.sw.bin",
+          "bytes": 614400,
+          "sha256": "d0dd6a40d9ac35096e1b4263f18d5f2256708c367ee27a0223e9f881c06d126e",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l34_gate",
+      "layer": 34,
+      "op": "gate",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.34.mlp.gate_proj.weight",
+      "source_tensor_sha256": "eba56c314f51fc95df73995632535c4848a02633bf9d638a79efd9c73277ed97",
+      "source_file": "model-00003-of-00003.safetensors",
+      "source_file_sha256": "90464ff3cf38474827ee75484354bbeac3bf02e1caaa7be4700f8af84bab40a3",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        629193216,
+        668514816
+      ],
+      "absolute_offset": 629200024,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l34_gate.w.bin",
+          "bytes": 9830400,
+          "sha256": "17c8cc6cebb44ed0941e0328d94aa3e12f62115665fc8acc878fcd153a9868c5",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l34_gate.sw.bin",
+          "bytes": 614400,
+          "sha256": "f42005ec4714827e2748606dad0850971d86377be6e4684287c6dab8992c6808",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l34_up",
+      "layer": 34,
+      "op": "up",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.34.mlp.up_proj.weight",
+      "source_tensor_sha256": "994e08b9a3b99ce274ed552a6b91107e2b0bbf17cb405d09d6d3e750110a60d0",
+      "source_file": "model-00003-of-00003.safetensors",
+      "source_file_sha256": "90464ff3cf38474827ee75484354bbeac3bf02e1caaa7be4700f8af84bab40a3",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        668514816,
+        707836416
+      ],
+      "absolute_offset": 668521624,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": false,
+      "files": {
+        "w.bin": {
+          "file": "l34_up.w.bin",
+          "bytes": 9830400,
+          "sha256": "91c314ce2243956da0e1f4196d28040e11386d8c557d57537107af2ac02427a3",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l34_up.sw.bin",
+          "bytes": 614400,
+          "sha256": "2d4fd9a7b341d5f851510a72dbb256067e52bf17033c870055e605ce8bdb2c1d",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l34_down",
+      "layer": 34,
+      "op": "down",
+      "N": 2560,
+      "K": 7680,
+      "Np": 2560,
+      "Kp": 7680,
+      "G": 60,
+      "source_tensor": "model.layers.34.mlp.down_proj.weight",
+      "source_tensor_sha256": "90ae07d9e7b60fd455aed1f4da9e0d7421b6f17921742283dcd8b8bc7bb90802",
+      "source_file": "model-00003-of-00003.safetensors",
+      "source_file_sha256": "90464ff3cf38474827ee75484354bbeac3bf02e1caaa7be4700f8af84bab40a3",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        2560,
+        7680
+      ],
+      "data_offsets": [
+        589871616,
+        629193216
+      ],
+      "absolute_offset": 589878424,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": true,
+      "files": {
+        "w.bin": {
+          "file": "l34_down.w.bin",
+          "bytes": 9830400,
+          "sha256": "264ef199cddbe0eb68c560db2a3e85ff63772c654a54ab736d8efeb80c91a37f",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l34_down.sw.bin",
+          "bytes": 614400,
+          "sha256": "2f3513f66f8d68a3af5dfbb59ef71feb06a45e0190a7935a9710e94bed410337",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l35_gate",
+      "layer": 35,
+      "op": "gate",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.35.mlp.gate_proj.weight",
+      "source_tensor_sha256": "47ea389feac78c35a871f09cee6f6531005fac338c7b0f27b17b4d095dbf1262",
+      "source_file": "model-00003-of-00003.safetensors",
+      "source_file_sha256": "90464ff3cf38474827ee75484354bbeac3bf02e1caaa7be4700f8af84bab40a3",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        799597568,
+        838919168
+      ],
+      "absolute_offset": 799604376,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": true,
+      "files": {
+        "w.bin": {
+          "file": "l35_gate.w.bin",
+          "bytes": 9830400,
+          "sha256": "79b609a5310980181b741541694b1857dd322d28f41359338034206927f0319d",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l35_gate.sw.bin",
+          "bytes": 614400,
+          "sha256": "ad1f4808a6cac510904fbf82fdaa708eff2ca100284ac94c42277d8a2cc774f0",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l35_up",
+      "layer": 35,
+      "op": "up",
+      "N": 7680,
+      "K": 2560,
+      "Np": 7680,
+      "Kp": 2560,
+      "G": 20,
+      "source_tensor": "model.layers.35.mlp.up_proj.weight",
+      "source_tensor_sha256": "39336ac9772057b8df8968f65f9c86763c45f67a2611fc10d6e38e387e72aaf5",
+      "source_file": "model-00003-of-00003.safetensors",
+      "source_file_sha256": "90464ff3cf38474827ee75484354bbeac3bf02e1caaa7be4700f8af84bab40a3",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        7680,
+        2560
+      ],
+      "data_offsets": [
+        838919168,
+        878240768
+      ],
+      "absolute_offset": 838925976,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": true,
+      "files": {
+        "w.bin": {
+          "file": "l35_up.w.bin",
+          "bytes": 9830400,
+          "sha256": "14c7dc27c8de1d3d7b1d1e968a0edc3d1565a5d267c45db01f35b01cd4f887cf",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l35_up.sw.bin",
+          "bytes": 614400,
+          "sha256": "b9ad278c8b114bbe8a9e0ff51fdd2847b122576dd5a5daa8bb15d210eb4d880b",
+          "dtype": "float32_le"
+        }
+      }
+    },
+    {
+      "id": "l35_down",
+      "layer": 35,
+      "op": "down",
+      "N": 2560,
+      "K": 7680,
+      "Np": 2560,
+      "Kp": 7680,
+      "G": 60,
+      "source_tensor": "model.layers.35.mlp.down_proj.weight",
+      "source_tensor_sha256": "f13a00bc1194b78fb3c36cb6141078e6c6520f8c8fe43e655147e44d4f420343",
+      "source_file": "model-00003-of-00003.safetensors",
+      "source_file_sha256": "90464ff3cf38474827ee75484354bbeac3bf02e1caaa7be4700f8af84bab40a3",
+      "source_dtype": "BF16",
+      "source_shape_NK": [
+        2560,
+        7680
+      ],
+      "data_offsets": [
+        760275968,
+        799597568
+      ],
+      "absolute_offset": 760282776,
+      "orientation": "Y=X@W.T; contiguous source [N,K]; no transpose",
+      "bias": null,
+      "padding_weight_code": 0,
+      "padding_scale": 1,
+      "recommended_cpu_fallback": true,
+      "files": {
+        "w.bin": {
+          "file": "l35_down.w.bin",
+          "bytes": 9830400,
+          "sha256": "d750556368d55c767fba005d3973f3437911d526f49caf04db3742d0e0efddba",
+          "dtype": "uint8_packed_signed4"
+        },
+        "sw.bin": {
+          "file": "l35_down.sw.bin",
+          "bytes": 614400,
+          "sha256": "f455f1679dd1ccedc73ee7bb298a3321eefb1ab1f3dfad6353c31dc21284c3c2",
+          "dtype": "float32_le"
+        }
+      }
+    }
+  ],
+  "producer": {
+    "export_w4a8_4b.py": "37605c33ad35f03584ca116389fc51525f57c31556377a6e17453bda93d1e794"
+  },
+  "numpy": "2.4.6",
+  "license": "apache-2.0",
+  "embedding_head": "Not exported; original shared embedding/head preserved in runtime",
+  "runtime_download": false
+}
