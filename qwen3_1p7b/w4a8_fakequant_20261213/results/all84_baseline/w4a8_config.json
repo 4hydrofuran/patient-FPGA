@@ -1,0 +1,51 @@
+{
+  "contract": "SP_W4A8_128x32_V1",
+  "kernel_granularity": "whole_layer_fused_mlp",
+  "source_repo": "Mokuyou06/jetson-patient-qwen3-1p7b-v2-concise-tl-20261213",
+  "source_revision": "3fde3382fe550837c8daee89e84d58da69c4b7ea",
+  "source_subfolder": "artifacts/merged_bf16",
+  "architecture": {
+    "model_type": "qwen3",
+    "num_hidden_layers": 28,
+    "hidden_size": 2048,
+    "intermediate_size": 6144,
+    "layer_fused_weight_mib": 19.125
+  },
+  "weight_bits": 4,
+  "weight_symmetric": true,
+  "weight_range": [
+    -7,
+    7
+  ],
+  "weight_group_size_k": 128,
+  "activation_bits": 8,
+  "activation_symmetric": true,
+  "activation_range": [
+    -127,
+    127
+  ],
+  "activation_mode": "dynamic_per_token",
+  "rounding": "nearest_ties_to_even",
+  "zero_group_scale": 1.0,
+  "skip_layers": [],
+  "offloaded_layer_count": 28,
+  "fpga_fused_weight_mib": 535.5,
+  "embed_tokens_and_lm_head_fp": true,
+  "rmsnorm_and_attention_fp": true,
+  "calib_source": "input/train.jsonl",
+  "calib_samples": 256,
+  "calib_seed": 42,
+  "decoding": {
+    "enable_thinking": false,
+    "do_sample": false,
+    "max_new_tokens": 128,
+    "board_reference_max_new_tokens": 96,
+    "max_context_tokens": 2048,
+    "self_history_multiturn": true
+  },
+  "runtime": {
+    "gpu": "NVIDIA L4",
+    "dtype": "torch.bfloat16",
+    "torch_version": "2.6.0+cu124"
+  }
+}

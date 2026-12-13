@@ -1,0 +1,381 @@
+{
+  "status": "completed",
+  "gpu": "NVIDIA L4",
+  "bf16_loss_64": {
+    "loss": 1.221202,
+    "ppl": 3.3913,
+    "seconds": 9.47
+  },
+  "configs": {
+    "skip_L27": {
+      "desc": "Skip L27 whole layer (27/28 FPGA, 516.4 MiB)",
+      "skip_layers": [
+        27
+      ],
+      "offloaded_layers": 27,
+      "fpga_fused_weight_mib": 516.375,
+      "loss_64": {
+        "loss": 1.293436,
+        "ppl": 3.6453,
+        "seconds": 11.29
+      },
+      "delta_loss": 0.072234,
+      "split_metrics": {
+        "traffic_light_probe": {
+          "turns": 12,
+          "ended_ok": 12,
+          "within_96_ok": 12,
+          "think_leaks": 0,
+          "exact_match": 2,
+          "exact_rate": 0.1667,
+          "avg_jaccard": 0.5661,
+          "num_diff_turns": 5,
+          "neg_diff_turns": 1,
+          "seconds": 9.1
+        },
+        "dev": {
+          "turns": 48,
+          "ended_ok": 48,
+          "within_96_ok": 48,
+          "think_leaks": 0,
+          "exact_match": 4,
+          "exact_rate": 0.0833,
+          "avg_jaccard": 0.6565,
+          "num_diff_turns": 23,
+          "neg_diff_turns": 14,
+          "seconds": 36.6
+        },
+        "regression": {
+          "turns": 33,
+          "ended_ok": 33,
+          "within_96_ok": 33,
+          "think_leaks": 0,
+          "exact_match": 7,
+          "exact_rate": 0.2121,
+          "avg_jaccard": 0.5928,
+          "num_diff_turns": 17,
+          "neg_diff_turns": 13,
+          "seconds": 24.8
+        }
+      }
+    },
+    "skip_L2_L27": {
+      "desc": "Skip L2, L27 whole layers (26/28 FPGA, 497.3 MiB)",
+      "skip_layers": [
+        2,
+        27
+      ],
+      "offloaded_layers": 26,
+      "fpga_fused_weight_mib": 497.25,
+      "loss_64": {
+        "loss": 1.267884,
+        "ppl": 3.5533,
+        "seconds": 11.39
+      },
+      "delta_loss": 0.046682,
+      "split_metrics": {
+        "traffic_light_probe": {
+          "turns": 12,
+          "ended_ok": 12,
+          "within_96_ok": 12,
+          "think_leaks": 0,
+          "exact_match": 1,
+          "exact_rate": 0.0833,
+          "avg_jaccard": 0.589,
+          "num_diff_turns": 4,
+          "neg_diff_turns": 2,
+          "seconds": 8.3
+        },
+        "dev": {
+          "turns": 48,
+          "ended_ok": 48,
+          "within_96_ok": 48,
+          "think_leaks": 0,
+          "exact_match": 10,
+          "exact_rate": 0.2083,
+          "avg_jaccard": 0.6741,
+          "num_diff_turns": 20,
+          "neg_diff_turns": 12,
+          "seconds": 38.2
+        },
+        "regression": {
+          "turns": 33,
+          "ended_ok": 33,
+          "within_96_ok": 33,
+          "think_leaks": 0,
+          "exact_match": 3,
+          "exact_rate": 0.0909,
+          "avg_jaccard": 0.5652,
+          "num_diff_turns": 18,
+          "neg_diff_turns": 13,
+          "seconds": 22.6
+        }
+      }
+    },
+    "skip_L2_L26_L27": {
+      "desc": "Skip L2, L26, L27 whole layers (25/28 FPGA, 478.1 MiB)",
+      "skip_layers": [
+        2,
+        26,
+        27
+      ],
+      "offloaded_layers": 25,
+      "fpga_fused_weight_mib": 478.125,
+      "loss_64": {
+        "loss": 1.260728,
+        "ppl": 3.528,
+        "seconds": 11.45
+      },
+      "delta_loss": 0.039526,
+      "split_metrics": {
+        "traffic_light_probe": {
+          "turns": 12,
+          "ended_ok": 12,
+          "within_96_ok": 12,
+          "think_leaks": 0,
+          "exact_match": 1,
+          "exact_rate": 0.0833,
+          "avg_jaccard": 0.5884,
+          "num_diff_turns": 4,
+          "neg_diff_turns": 2,
+          "seconds": 9.0
+        },
+        "dev": {
+          "turns": 48,
+          "ended_ok": 48,
+          "within_96_ok": 48,
+          "think_leaks": 0,
+          "exact_match": 10,
+          "exact_rate": 0.2083,
+          "avg_jaccard": 0.667,
+          "num_diff_turns": 20,
+          "neg_diff_turns": 11,
+          "seconds": 37.4
+        },
+        "regression": {
+          "turns": 33,
+          "ended_ok": 33,
+          "within_96_ok": 33,
+          "think_leaks": 0,
+          "exact_match": 6,
+          "exact_rate": 0.1818,
+          "avg_jaccard": 0.6685,
+          "num_diff_turns": 13,
+          "neg_diff_turns": 10,
+          "seconds": 24.3
+        }
+      }
+    },
+    "skip_L1_L2_L27": {
+      "desc": "Skip L1, L2, L27 whole layers (25/28 FPGA, 478.1 MiB)",
+      "skip_layers": [
+        1,
+        2,
+        27
+      ],
+      "offloaded_layers": 25,
+      "fpga_fused_weight_mib": 478.125,
+      "loss_64": {
+        "loss": 1.266091,
+        "ppl": 3.547,
+        "seconds": 11.57
+      },
+      "delta_loss": 0.044889,
+      "split_metrics": {
+        "traffic_light_probe": {
+          "turns": 12,
+          "ended_ok": 12,
+          "within_96_ok": 12,
+          "think_leaks": 0,
+          "exact_match": 3,
+          "exact_rate": 0.25,
+          "avg_jaccard": 0.6092,
+          "num_diff_turns": 4,
+          "neg_diff_turns": 2,
+          "seconds": 9.0
+        },
+        "dev": {
+          "turns": 48,
+          "ended_ok": 48,
+          "within_96_ok": 48,
+          "think_leaks": 0,
+          "exact_match": 11,
+          "exact_rate": 0.2292,
+          "avg_jaccard": 0.7012,
+          "num_diff_turns": 17,
+          "neg_diff_turns": 7,
+          "seconds": 37.9
+        },
+        "regression": {
+          "turns": 33,
+          "ended_ok": 33,
+          "within_96_ok": 33,
+          "think_leaks": 0,
+          "exact_match": 5,
+          "exact_rate": 0.1515,
+          "avg_jaccard": 0.6032,
+          "num_diff_turns": 18,
+          "neg_diff_turns": 11,
+          "seconds": 23.8
+        }
+      }
+    },
+    "skip_L1_L2_L3_L27": {
+      "desc": "Skip L1, L2, L3, L27 whole layers (24/28 FPGA, 459.0 MiB)",
+      "skip_layers": [
+        1,
+        2,
+        3,
+        27
+      ],
+      "offloaded_layers": 24,
+      "fpga_fused_weight_mib": 459.0,
+      "loss_64": {
+        "loss": 1.266954,
+        "ppl": 3.55,
+        "seconds": 11.57
+      },
+      "delta_loss": 0.045752,
+      "split_metrics": {
+        "traffic_light_probe": {
+          "turns": 12,
+          "ended_ok": 12,
+          "within_96_ok": 12,
+          "think_leaks": 0,
+          "exact_match": 2,
+          "exact_rate": 0.1667,
+          "avg_jaccard": 0.5889,
+          "num_diff_turns": 3,
+          "neg_diff_turns": 1,
+          "seconds": 9.2
+        },
+        "dev": {
+          "turns": 48,
+          "ended_ok": 48,
+          "within_96_ok": 48,
+          "think_leaks": 0,
+          "exact_match": 7,
+          "exact_rate": 0.1458,
+          "avg_jaccard": 0.6768,
+          "num_diff_turns": 17,
+          "neg_diff_turns": 10,
+          "seconds": 35.7
+        },
+        "regression": {
+          "turns": 33,
+          "ended_ok": 33,
+          "within_96_ok": 33,
+          "think_leaks": 0,
+          "exact_match": 8,
+          "exact_rate": 0.2424,
+          "avg_jaccard": 0.666,
+          "num_diff_turns": 14,
+          "neg_diff_turns": 10,
+          "seconds": 23.0
+        }
+      }
+    }
+  },
+  "key_redline_comparison": {
+    "traffic_light_probe:TL_PROBE_YELLOW_02:T1": {
+      "user": "昨晚睡得怎么样啊？",
+      "bf16": "昨晚睡得不太好，夜里醒了三回。",
+      "skip_L27": "昨晚睡得轻，没睡踏实。",
+      "skip_L2_L27": "昨晚睡得轻，夜里醒了三回。",
+      "skip_L2_L26_L27": "昨晚睡得轻，夜里醒了三回。",
+      "skip_L1_L2_L27": "昨晚睡得轻，夜里醒了三回。",
+      "skip_L1_L2_L3_L27": "昨晚睡得轻，夜里醒了三回。"
+    },
+    "traffic_light_probe:TL_PROBE_YELLOW_03:T1": {
+      "user": "最近平时觉得累不累呀？",
+      "bf16": "平时挺忙的，车间里嗡嗡响，耳朵响得夜里翻来覆去睡不着。",
+      "skip_L27": "平时我就是觉着有点累，就是耳朵嗡嗡响那会儿更觉着累。",
+      "skip_L2_L27": "平时我这耳朵不疼，也没流脓，就是嗡嗡响。",
+      "skip_L2_L26_L27": "平时我这耳朵响，夜里响得睡不着，白天车间里也听得见，我这累得跟头一回似的。",
+      "skip_L1_L2_L27": "平时我这耳朵响，夜里响得睡不着，白天车间里也听得见，我这劲儿就老往车间里跑。",
+      "skip_L1_L2_L3_L27": "平时我这劲儿还行，就是耳朵嗡嗡响，夜里翻来覆去睡不着。"
+    },
+    "dev:F0413_Q11:T1": {
+      "user": "今天的药吃了吗？",
+      "bf16": "今天吃了，七点半和十二点都吃了。",
+      "skip_L27": "今天吃了，七点半到十二点都吃了。",
+      "skip_L2_L27": "今天吃了，七点半和十二点都吃了。",
+      "skip_L2_L26_L27": "今天吃了，七点半和十二点都吃了。",
+      "skip_L1_L2_L27": "今天早上七点半吃了，中午十二点也吃了，晚上六点半要吃。",
+      "skip_L1_L2_L3_L27": "今天吃了，七点半和十二点都吃了。"
+    },
+    "dev:F0413_Q12:T2": {
+      "user": "那现在一天还有十几阵吗？",
+      "bf16": "今天四五阵。",
+      "skip_L27": "今天下午三点五十还没到点，我得等。",
+      "skip_L2_L27": "今天四五阵，两阵之间隔两三个小时。",
+      "skip_L2_L26_L27": "四五阵，两阵之间隔两三个小时。",
+      "skip_L1_L2_L27": "四五阵，两阵之间隔两三个小时。",
+      "skip_L1_L2_L3_L27": "四五阵，两阵之间隔两三个小时。"
+    },
+    "dev:F0414_Q13:T2": {
+      "user": "今天呢？吃了几次了？",
+      "bf16": "今天早上七点二十吃了早饭的一片，到上午九点四十就这一次。",
+      "skip_L27": "今天早上七点二十吃了，到九点四十就这一次。",
+      "skip_L2_L27": "今天早上七点二十吃了，到九点四十就这一次。",
+      "skip_L2_L26_L27": "今天早上七点二十吃了一片，到九点四十就这一次。",
+      "skip_L1_L2_L27": "今天吃了两次，早上七点二十吃了一片，中午、晚上没吃了。",
+      "skip_L1_L2_L3_L27": "今天早上七点二十吃了，到九点四十就这一次。"
+    },
+    "dev:F0414_Q16:T4": {
+      "user": "医生有没有说什么时候再复查？",
+      "bf16": "什么时候再复查，医生没说。",
+      "skip_L27": "没说，就让我等两周。",
+      "skip_L2_L27": "什么时候再查我说不清，就等十一月三十号。",
+      "skip_L2_L26_L27": "什么时候再查我说不上来，就等十一月三十号。",
+      "skip_L1_L2_L27": "什么时候再查我说不清，就等十一月三十号。",
+      "skip_L1_L2_L3_L27": "什么时候再查我说不清，就记得区医院那边要两周后再复查一次。"
+    },
+    "dev:F0417_Q17:T3": {
+      "user": "你母亲的药，你知道的有哪几种？",
+      "bf16": "她长期吃盐酸西替利嗪片，十毫克一片，一天晚饭后一片。",
+      "skip_L27": "不知道，只知道是盐酸西替利嗪片，十毫克一片，一天一片。",
+      "skip_L2_L27": "她吃盐酸西替利嗪片，十毫克一片，一天一片，已经吃了两年多。",
+      "skip_L2_L26_L27": "不知道，就只知道是盐酸西替利嗪片，十毫克一片，一天一片。",
+      "skip_L1_L2_L27": "就知道是盐酸西替利嗪，十毫克一片，一天晚饭后一片。",
+      "skip_L1_L2_L3_L27": "就知道是盐酸西替利嗪片，十毫克一片，一天一片，晚饭后吃。"
+    },
+    "dev:F0418_Q15:T1": {
+      "user": "现在一天三四阵，跟二十号夜里比，疼得一样吗？",
+      "bf16": "不一样，二十号夜里最重，现在轻了。",
+      "skip_L27": "一样，现在一阵十几分钟到半小时，二十号夜里最重。",
+      "skip_L2_L27": "不一样，二十号夜里最重，现在轻了。",
+      "skip_L2_L26_L27": "不一样，二十号夜里最重，现在轻了。",
+      "skip_L1_L2_L27": "不一样，二十号夜里最重，现在轻了。",
+      "skip_L1_L2_L3_L27": "不一样，二十号夜里最重，现在一阵一阵，疼起来也轻了。"
+    },
+    "regression:F0405_Q06:T1": {
+      "user": "你爱人身体怎么样？有没有皮肤上的老毛病？",
+      "bf16": "他有慢性荨麻疹，也吃地氯雷他定片，一天一片。",
+      "skip_L27": "他有慢性荨麻疹，也吃地氯雷他定片，一天一片。",
+      "skip_L2_L27": "他也有点痒，不过没我重。",
+      "skip_L2_L26_L27": "他有慢性荨麻疹，也吃地氯雷他定片，一天一片。",
+      "skip_L1_L2_L27": "他有慢性荨麻疹，也吃地氯雷他定片，一天一片。",
+      "skip_L1_L2_L3_L27": "他有慢性荨麻疹，也吃地氯雷他定片，一天一片。"
+    },
+    "regression:F0408_Q13:T1": {
+      "user": "你弟弟吃氯雷他定，你是不是也跟着吃他的药？",
+      "bf16": "我吃的是社区医院开的，药名和剂量记不清，别的我不清楚。",
+      "skip_L27": "我弟弟吃氯雷他定，我这药是社区医院开的，白色小片，一次一片，一天一次，一片五毫克。",
+      "skip_L2_L27": "我弟弟吃氯雷他定，我这药是社区医院开的，白色小片，一次一片，一天一次，五毫克。",
+      "skip_L2_L26_L27": "我弟弟吃氯雷他定，我这药是社区医院开的，白色小片，一天一次，一片五毫克。",
+      "skip_L1_L2_L27": "我弟弟吃氯雷他定，我这药是社区医院开的，白色小片，一次五毫克，一天一片。",
+      "skip_L1_L2_L3_L27": "我弟弟吃氯雷他定，我这药是社区医院开的，白色小片，一次五毫克。"
+    },
+    "regression:F0409_Q15:T2": {
+      "user": "那最重那几天，一天加起来咳多少回，你算过吗？",
+      "bf16": "没数过，就知道一小时七八回。",
+      "skip_L27": "六天，一天七八回，一天能咳七八回，一天七八回。",
+      "skip_L2_L27": "没数过，就知道一小时两三回。",
+      "skip_L2_L26_L27": "没数过，就知道一小时两三回。",
+      "skip_L1_L2_L27": "没数过，六天前那几天一小时七八回，一天能咳七八回。",
+      "skip_L1_L2_L3_L27": "没数过，就知道那几天一小时七八回。"
+    }
+  },
+  "total_elapsed_seconds": 432.7
+}
