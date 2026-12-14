@@ -1,0 +1,108 @@
+
+****** vitis-run v2026.1 (64-bit)
+  **** SW Build 6511674 on 2026-06-16-13:14:00
+  **** Start of session at: Sun Dec 13 16:59:01 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+  **** HLS Build v2026.1 6493734
+
+INFO: [HLS 200-2005] Using work_dir C:/Windows/Temp/k17b1213/sim2/hls_build 
+
+INFO: [HLS 200-2006] Changing directory to C:/Windows/Temp/k17b1213/sim2
+
+INFO: [HLS 200-2176] Writing Vitis IDE component file C:/Windows/Temp/k17b1213/sim2/hls_build/vitis-comp.json
+
+INFO: [HLS 200-10] Creating and opening component 'C:/Windows/Temp/k17b1213/sim2/hls_build'.
+
+INFO: [HLS 200-2174] Applying component config ini file src/run_w4a8_mlp_1p7b.cfg
+
+INFO: [HLS 200-1465] Applying config ini 'syn.file=w4a8_mlp.cpp' from src/run_w4a8_mlp_1p7b.cfg(7)
+
+INFO: [HLS 200-10] Adding design file 'C:/Windows/Temp/k17b1213/sim2/src/w4a8_mlp.cpp' to the project
+
+INFO: [HLS 200-1465] Applying config ini 'syn.file=mlp_postprocess.cpp' from src/run_w4a8_mlp_1p7b.cfg(8)
+
+INFO: [HLS 200-10] Adding design file 'C:/Windows/Temp/k17b1213/sim2/src/mlp_postprocess.cpp' to the project
+
+INFO: [HLS 200-1465] Applying config ini 'syn.cflags=-ffp-contract=off' from src/run_w4a8_mlp_1p7b.cfg(9)
+
+INFO: [HLS 200-1465] Applying config ini 'tb.file=tb_w4a8_mlp_1p7b.cpp' from src/run_w4a8_mlp_1p7b.cfg(12)
+
+INFO: [HLS 200-10] Adding test bench file 'C:/Windows/Temp/k17b1213/sim2/src/tb_w4a8_mlp_1p7b.cpp' to the project
+
+INFO: [HLS 200-1465] Applying config ini 'tb.cflags=-ffp-contract=off' from src/run_w4a8_mlp_1p7b.cfg(13)
+
+INFO: [HLS 200-1465] Applying config ini 'syn.top=w4a8_mlp' from src/run_w4a8_mlp_1p7b.cfg(6)
+
+INFO: [HLS 200-1465] Applying config ini 'flow_target=vitis' from src/run_w4a8_mlp_1p7b.cfg(4)
+
+INFO: [HLS 200-1505] Using flow_target 'vitis'
+
+Resolution: For help on HLS 200-1505 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+
+WARNING: [HLS 200-2149] The 'flow_target' option is deprecated and will be removed in a future release. For 'vitis' value see below messsages for equivalent options.
+
+INFO: [HLS 200-435] Setting 'flow_target=vitis' configuration: config_interface -default_axi=1
+
+INFO: [HLS 200-435] Setting 'flow_target=vitis' configuration: config_interface -m_axi_latency=64
+
+INFO: [HLS 200-435] Setting 'flow_target=vitis' configuration: config_interface -m_axi_alignment_byte_size=64
+
+INFO: [HLS 200-435] Setting 'flow_target=vitis' configuration: config_interface -m_axi_max_widen_bitwidth=512
+
+INFO: [HLS 200-435] Setting 'flow_target=vitis' configuration: config_rtl -register_reset_num=3
+
+INFO: [HLS 200-1465] Applying config ini 'part=xck26-sfvc784-2LV-c' from src/run_w4a8_mlp_1p7b.cfg(1)
+
+INFO: [HLS 200-1611] Setting target device to 'xck26-sfvc784-2LV-c'
+
+INFO: [HLS 200-1465] Applying config ini 'clock=6.667' from src/run_w4a8_mlp_1p7b.cfg(5)
+
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 6.667ns.
+
+INFO: [HLS 200-1465] Applying config ini 'cosim.O=1' from src/run_w4a8_mlp_1p7b.cfg(22)
+
+INFO: [HLS 200-1907] Replacing 'config_cosim -O=1' with 'config_sim -O=1' in current solution file
+
+INFO: [HLS 200-1465] Applying config ini 'cosim.argv=synthetic C:/Windows/Temp/k17b1213/sim2/layer0_samples rtl' from src/run_w4a8_mlp_1p7b.cfg(21)
+
+INFO: [HLS 200-1907] Replacing 'config_cosim -O=1' with 'config_sim -O=1' in current solution file
+
+INFO: [HLS 200-1465] Applying config ini 'cosim.rtl=verilog' from src/run_w4a8_mlp_1p7b.cfg(15)
+
+INFO: [HLS 200-1907] Replacing 'config_cosim -O=1' with 'config_sim -O=1' in current solution file
+
+INFO: [HLS 200-1465] Applying config ini 'cosim.tool=xsim' from src/run_w4a8_mlp_1p7b.cfg(16)
+
+INFO: [HLS 200-1907] Replacing 'config_cosim -O=1' with 'config_sim -O=1' in current solution file
+
+INFO: [HLS 200-1465] Applying config ini 'cosim.trace_level=none' from src/run_w4a8_mlp_1p7b.cfg(17)
+
+INFO: [HLS 200-1907] Replacing 'config_cosim -O=1' with 'config_sim -O=1' in current solution file
+
+INFO: [HLS 200-1465] Applying config ini 'csim.O=1' from src/run_w4a8_mlp_1p7b.cfg(14)
+
+INFO: [HLS 200-1907] Replacing 'config_csim -O=1' with 'config_sim -O=1' in current solution file
+
+INFO: [HLS 200-1465] Applying config ini 'csim.argv=synthetic C:/Windows/Temp/k17b1213/sim2/layer0_samples all' from src/run_w4a8_mlp_1p7b.cfg(20)
+
+INFO: [HLS 200-1907] Replacing 'config_csim -O=1' with 'config_sim -O=1' in current solution file
+
+INFO: [HLS 200-1465] Applying config ini 'package.output.format=xo' from src/run_w4a8_mlp_1p7b.cfg(18)
+
+INFO: [HLS 200-1465] Applying config ini 'syn.compile.pipeline_loops=0' from src/run_w4a8_mlp_1p7b.cfg(11)
+
+INFO: [HLS 200-1465] Applying config ini 'syn.compile.unsafe_math_optimizations=0' from src/run_w4a8_mlp_1p7b.cfg(10)
+
+INFO: [HLS 200-2176] Writing Vitis IDE component file C:/Windows/Temp/k17b1213/sim2/hls_build/vitis-comp.json
+
+INFO: [SIM 211-2] *************** CSIM start ***************
+
+INFO: [HLS 200-2191] C-Simulation will use clang-16 as the compiler
+
+INFO: [HLS 200-2036] Building optimized C Simulation binaries
+
+      0 [main] cat (8028) D:\2026.1\2026.1\Vitis\tps\win64\msys2_bash\usr\bin\cat.exe: *** fatal error - NtCreateDirectoryObject(\BaseNamedObjects\msys-2.0S5-32e9fa10d05df5c8): 0xC0000022
+      0 [main] cat (31180) D:\2026.1\2026.1\Vitis\tps\win64\msys2_bash\usr\bin\cat.exe: *** fatal error - NtCreateDirectoryObject(\BaseNamedObjects\msys-2.0S5-32e9fa10d05df5c8): 0xC0000022
+      0 [main] tee (28056) D:\2026.1\2026.1\Vitis\tps\win64\msys2_bash\usr\bin\tee.exe: *** fatal error - NtCreateDirectoryObject(\BaseNamedObjects\msys-2.0S5-32e9fa10d05df5c8): 0xC0000022

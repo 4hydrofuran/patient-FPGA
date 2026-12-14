@@ -1,0 +1,164 @@
+
+
+================================================================
+== Vitis HLS Report for 'p_anonymous_namespace_consume_groups_Pipeline_init_totals'
+================================================================
+* Date:           Sun Dec 13 17:09:40 2026
+
+* Version:        2026.1 (Build 6493734 on Jun 16 2026)
+* Project:        hls_build
+* Solution:       hls (Vitis Kernel Flow Target)
+* Product family: zynquplus
+* Target device:  xck26-sfvc784-2LV-c
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  6.67 ns|  2.445 ns|     1.80 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+-------------------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval |      Pipeline     |
+    |   min   |   max   |    min   |    max   | min | max |        Type       |
+    +---------+---------+----------+----------+-----+-----+-------------------+
+    |       34|       34|  0.227 us|  0.227 us|    0|    0|  loop pipeline stp|
+    +---------+---------+----------+----------+-----+-----+-------------------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +---------------+---------+---------+----------+-----------+-----------+------+----------+
+        |               |  Latency (cycles) | Iteration|  Initiation Interval  | Trip |          |
+        |   Loop Name   |   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        +---------------+---------+---------+----------+-----------+-----------+------+----------+
+        |- init_totals  |       32|       32|         1|          1|          1|    32|       yes|
+        +---------------+---------+---------+----------+-----------+-----------+------+----------+
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+------+--------+--------+-----+
+|       Name      | BRAM_18K|  DSP |   FF   |   LUT  | URAM|
++-----------------+---------+------+--------+--------+-----+
+|DSP              |        -|     -|       -|       -|    -|
+|Expression       |        -|     -|       0|      27|    -|
+|FIFO             |        -|     -|       -|       -|    -|
+|Instance         |        -|     -|       -|       -|    -|
+|Memory           |        -|     -|       -|       -|    -|
+|Multiplexer      |        -|     -|       0|      27|    -|
+|Register         |        -|     -|       8|       -|    -|
++-----------------+---------+------+--------+--------+-----+
+|Total            |        0|     0|       8|      54|    0|
++-----------------+---------+------+--------+--------+-----+
+|Available        |      288|  1248|  234240|  117120|   64|
++-----------------+---------+------+--------+--------+-----+
+|Utilization (%)  |        0|     0|      ~0|      ~0|    0|
++-----------------+---------+------+--------+--------+-----+
+
++ Detail: 
+    * Instance: 
+    N/A
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +---------------------+----------+----+---+----+------------+------------+
+    |    Variable Name    | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +---------------------+----------+----+---+----+------------+------------+
+    |add_ln61_fu_174_p2   |         +|   0|  0|  13|           6|           1|
+    |icmp_ln61_fu_168_p2  |      icmp|   0|  0|  14|           6|           7|
+    +---------------------+----------+----+---+----+------------+------------+
+    |Total                |          |   0|  0|  27|          12|           8|
+    +---------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +-------------------------+----+-----------+-----+-----------+
+    |           Name          | LUT| Input Size| Bits| Total Bits|
+    +-------------------------+----+-----------+-----+-----------+
+    |ap_done_int              |   9|          2|    1|          2|
+    |ap_sig_allocacmp_lane_3  |   9|          2|    6|         12|
+    |lane_fu_44               |   9|          2|    6|         12|
+    +-------------------------+----+-----------+-----+-----------+
+    |Total                    |  27|          6|   13|         26|
+    +-------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +-------------+---+----+-----+-----------+
+    |     Name    | FF| LUT| Bits| Const Bits|
+    +-------------+---+----+-----+-----------+
+    |ap_CS_fsm    |  1|   0|    1|          0|
+    |ap_done_reg  |  1|   0|    1|          0|
+    |lane_fu_44   |  6|   0|    6|          0|
+    +-------------+---+----+-----+-----------+
+    |Total        |  8|   0|    8|          0|
+    +-------------+---+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++-------------------+-----+-----+------------+----------------------------------------------------------+--------------+
+|     RTL Ports     | Dir | Bits|  Protocol  |                       Source Object                      |    C Type    |
++-------------------+-----+-----+------------+----------------------------------------------------------+--------------+
+|ap_clk             |   in|    1|  ap_ctrl_hs|  (anonymous namespace)consume_groups_Pipeline_init_totals|  return value|
+|ap_rst             |   in|    1|  ap_ctrl_hs|  (anonymous namespace)consume_groups_Pipeline_init_totals|  return value|
+|ap_start           |   in|    1|  ap_ctrl_hs|  (anonymous namespace)consume_groups_Pipeline_init_totals|  return value|
+|ap_done            |  out|    1|  ap_ctrl_hs|  (anonymous namespace)consume_groups_Pipeline_init_totals|  return value|
+|ap_idle            |  out|    1|  ap_ctrl_hs|  (anonymous namespace)consume_groups_Pipeline_init_totals|  return value|
+|ap_ready           |  out|    1|  ap_ctrl_hs|  (anonymous namespace)consume_groups_Pipeline_init_totals|  return value|
+|totals_7_address0  |  out|    5|   ap_memory|                                                  totals_7|         array|
+|totals_7_ce0       |  out|    1|   ap_memory|                                                  totals_7|         array|
+|totals_7_we0       |  out|    1|   ap_memory|                                                  totals_7|         array|
+|totals_7_d0        |  out|   32|   ap_memory|                                                  totals_7|         array|
+|totals_6_address0  |  out|    5|   ap_memory|                                                  totals_6|         array|
+|totals_6_ce0       |  out|    1|   ap_memory|                                                  totals_6|         array|
+|totals_6_we0       |  out|    1|   ap_memory|                                                  totals_6|         array|
+|totals_6_d0        |  out|   32|   ap_memory|                                                  totals_6|         array|
+|totals_5_address0  |  out|    5|   ap_memory|                                                  totals_5|         array|
+|totals_5_ce0       |  out|    1|   ap_memory|                                                  totals_5|         array|
+|totals_5_we0       |  out|    1|   ap_memory|                                                  totals_5|         array|
+|totals_5_d0        |  out|   32|   ap_memory|                                                  totals_5|         array|
+|totals_4_address0  |  out|    5|   ap_memory|                                                  totals_4|         array|
+|totals_4_ce0       |  out|    1|   ap_memory|                                                  totals_4|         array|
+|totals_4_we0       |  out|    1|   ap_memory|                                                  totals_4|         array|
+|totals_4_d0        |  out|   32|   ap_memory|                                                  totals_4|         array|
+|totals_3_address0  |  out|    5|   ap_memory|                                                  totals_3|         array|
+|totals_3_ce0       |  out|    1|   ap_memory|                                                  totals_3|         array|
+|totals_3_we0       |  out|    1|   ap_memory|                                                  totals_3|         array|
+|totals_3_d0        |  out|   32|   ap_memory|                                                  totals_3|         array|
+|totals_2_address0  |  out|    5|   ap_memory|                                                  totals_2|         array|
+|totals_2_ce0       |  out|    1|   ap_memory|                                                  totals_2|         array|
+|totals_2_we0       |  out|    1|   ap_memory|                                                  totals_2|         array|
+|totals_2_d0        |  out|   32|   ap_memory|                                                  totals_2|         array|
+|totals_1_address0  |  out|    5|   ap_memory|                                                  totals_1|         array|
+|totals_1_ce0       |  out|    1|   ap_memory|                                                  totals_1|         array|
+|totals_1_we0       |  out|    1|   ap_memory|                                                  totals_1|         array|
+|totals_1_d0        |  out|   32|   ap_memory|                                                  totals_1|         array|
+|totals_0_address0  |  out|    5|   ap_memory|                                                  totals_0|         array|
+|totals_0_ce0       |  out|    1|   ap_memory|                                                  totals_0|         array|
+|totals_0_we0       |  out|    1|   ap_memory|                                                  totals_0|         array|
+|totals_0_d0        |  out|   32|   ap_memory|                                                  totals_0|         array|
++-------------------+-----+-----+------------+----------------------------------------------------------+--------------+
+

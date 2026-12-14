@@ -1,0 +1,306 @@
+
+
+================================================================
+== Vitis HLS Report for 'p_anonymous_namespace_consume_groups'
+================================================================
+* Date:           Sun Dec 13 17:09:57 2026
+
+* Version:        2026.1 (Build 6493734 on Jun 16 2026)
+* Project:        hls_build
+* Solution:       hls (Vitis Kernel Flow Target)
+* Product family: zynquplus
+* Target device:  xck26-sfvc784-2LV-c
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  6.67 ns|  4.828 ns|     1.80 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+-----------+-----------+------+------+---------+
+    |  Latency (cycles) |   Latency (absolute)  |   Interval  | Pipeline|
+    |   min   |   max   |    min    |    max    |  min |  max |   Type  |
+    +---------+---------+-----------+-----------+------+------+---------+
+    |     3092|     9204|  20.614 us|  61.363 us|  3092|  9204|       no|
+    +---------+---------+-----------+-----------+------+------+---------+
+
+    + Detail: 
+        * Instance: 
+        +-------------------------------------------------------------------------+-------------------------------------------------------------+---------+---------+----------+----------+-----+-----+-------------------+
+        |                                                                         |                                                             |  Latency (cycles) |  Latency (absolute) |  Interval |      Pipeline     |
+        |                                 Instance                                |                            Module                           |   min   |   max   |    min   |    max   | min | max |        Type       |
+        +-------------------------------------------------------------------------+-------------------------------------------------------------+---------+---------+----------+----------+-----+-----+-------------------+
+        |grp_p_anonymous_namespace_consume_groups_Pipeline_init_totals_fu_1238    |p_anonymous_namespace_consume_groups_Pipeline_init_totals    |       34|       34|  0.227 us|  0.227 us|    0|    0|  loop pipeline stp|
+        |grp_p_anonymous_namespace_consume_groups_Pipeline_sum_positions_fu_1258  |p_anonymous_namespace_consume_groups_Pipeline_sum_positions  |      133|      133|  0.887 us|  0.887 us|    0|    0|  loop pipeline stp|
+        |grp_p_anonymous_namespace_consume_groups_Pipeline_restore_fu_1541        |p_anonymous_namespace_consume_groups_Pipeline_restore        |       53|       53|  0.353 us|  0.353 us|    0|    0|  loop pipeline stp|
+        +-------------------------------------------------------------------------+-------------------------------------------------------------+---------+---------+----------+----------+-----+-----+-------------------+
+
+        * Loop: 
+        +-----------------------+---------+---------+----------+-----------+-----------+---------+----------+
+        |                       |  Latency (cycles) | Iteration|  Initiation Interval  |   Trip  |          |
+        |       Loop Name       |   min   |   max   |  Latency |  achieved |   target  |  Count  | Pipelined|
+        +-----------------------+---------+---------+----------+-----------+-----------+---------+----------+
+        |- consume_groups_loop  |     3056|     9168|       191|          -|          -|  16 ~ 48|        no|
+        +-----------------------+---------+---------+----------+-----------+-----------+---------+----------+
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+------+--------+--------+-----+
+|       Name      | BRAM_18K|  DSP |   FF   |   LUT  | URAM|
++-----------------+---------+------+--------+--------+-----+
+|DSP              |        -|     -|       -|       -|    -|
+|Expression       |        -|     -|       0|      30|    -|
+|FIFO             |        -|     -|       -|       -|    -|
+|Instance         |        -|   320|   15040|   16883|    -|
+|Memory           |        -|     -|       -|       -|    -|
+|Multiplexer      |        -|     -|       0|     638|    -|
+|Register         |        -|     -|     407|       -|    -|
++-----------------+---------+------+--------+--------+-----+
+|Total            |        0|   320|   15447|   17551|    0|
++-----------------+---------+------+--------+--------+-----+
+|Available        |      288|  1248|  234240|  117120|   64|
++-----------------+---------+------+--------+--------+-----+
+|Utilization (%)  |        0|    25|       6|      14|    0|
++-----------------+---------+------+--------+--------+-----+
+
++ Detail: 
+    * Instance: 
+    +-------------------------------------------------------------------------+-------------------------------------------------------------+---------+-----+------+-------+-----+
+    |                                 Instance                                |                            Module                           | BRAM_18K| DSP |  FF  |  LUT  | URAM|
+    +-------------------------------------------------------------------------+-------------------------------------------------------------+---------+-----+------+-------+-----+
+    |grp_p_anonymous_namespace_consume_groups_Pipeline_init_totals_fu_1238    |p_anonymous_namespace_consume_groups_Pipeline_init_totals    |        0|    0|     8|     54|    0|
+    |grp_p_anonymous_namespace_consume_groups_Pipeline_restore_fu_1541        |p_anonymous_namespace_consume_groups_Pipeline_restore        |        0|   64|  6685|   5795|    0|
+    |grp_p_anonymous_namespace_consume_groups_Pipeline_sum_positions_fu_1258  |p_anonymous_namespace_consume_groups_Pipeline_sum_positions  |        0|  256|  8347|  11034|    0|
+    +-------------------------------------------------------------------------+-------------------------------------------------------------+---------+-----+------+-------+-----+
+    |Total                                                                    |                                                             |        0|  320| 15040|  16883|    0|
+    +-------------------------------------------------------------------------+-------------------------------------------------------------+---------+-----+------+-------+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +----------------------+----------+----+---+----+------------+------------+
+    |     Variable Name    | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +----------------------+----------+----+---+----+------------+------------+
+    |add_ln69_fu_1874_p2   |         +|   0|  0|  13|           6|           1|
+    |ap_block_state3       |       and|   0|  0|   2|           1|           1|
+    |icmp_ln69_fu_1869_p2  |      icmp|   0|  0|  13|           6|           6|
+    |ap_block_state1       |        or|   0|  0|   2|           1|           1|
+    +----------------------+----------+----+---+----+------------+------------+
+    |Total                 |          |   0|  0|  30|          14|           9|
+    +----------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +-------------------+----+-----------+-----+-----------+
+    |        Name       | LUT| Input Size| Bits| Total Bits|
+    +-------------------+----+-----------+-----+-----------+
+    |ap_NS_fsm          |  43|          8|    1|          8|
+    |ap_done            |   9|          2|    1|          2|
+    |group_fu_134       |   9|          2|    6|         12|
+    |queue_address0     |  14|          3|    8|         24|
+    |queue_blk_n        |   9|          2|    1|          2|
+    |queue_ce0          |  14|          3|    1|          3|
+    |queue_read         |  20|          4|    1|          4|
+    |totals_0_address0  |  14|          3|    5|         15|
+    |totals_0_ce0       |  14|          3|    1|          3|
+    |totals_0_ce1       |   9|          2|    1|          2|
+    |totals_0_d0        |  14|          3|   32|         96|
+    |totals_0_we0       |  14|          3|    1|          3|
+    |totals_1_address0  |  14|          3|    5|         15|
+    |totals_1_ce0       |  14|          3|    1|          3|
+    |totals_1_ce1       |   9|          2|    1|          2|
+    |totals_1_d0        |  14|          3|   32|         96|
+    |totals_1_we0       |  14|          3|    1|          3|
+    |totals_2_address0  |  14|          3|    5|         15|
+    |totals_2_ce0       |  14|          3|    1|          3|
+    |totals_2_ce1       |   9|          2|    1|          2|
+    |totals_2_d0        |  14|          3|   32|         96|
+    |totals_2_we0       |  14|          3|    1|          3|
+    |totals_3_address0  |  14|          3|    5|         15|
+    |totals_3_ce0       |  14|          3|    1|          3|
+    |totals_3_ce1       |   9|          2|    1|          2|
+    |totals_3_d0        |  14|          3|   32|         96|
+    |totals_3_we0       |  14|          3|    1|          3|
+    |totals_4_address0  |  14|          3|    5|         15|
+    |totals_4_ce0       |  14|          3|    1|          3|
+    |totals_4_ce1       |   9|          2|    1|          2|
+    |totals_4_d0        |  14|          3|   32|         96|
+    |totals_4_we0       |  14|          3|    1|          3|
+    |totals_5_address0  |  14|          3|    5|         15|
+    |totals_5_ce0       |  14|          3|    1|          3|
+    |totals_5_ce1       |   9|          2|    1|          2|
+    |totals_5_d0        |  14|          3|   32|         96|
+    |totals_5_we0       |  14|          3|    1|          3|
+    |totals_6_address0  |  14|          3|    5|         15|
+    |totals_6_ce0       |  14|          3|    1|          3|
+    |totals_6_ce1       |   9|          2|    1|          2|
+    |totals_6_d0        |  14|          3|   32|         96|
+    |totals_6_we0       |  14|          3|    1|          3|
+    |totals_7_address0  |  14|          3|    5|         15|
+    |totals_7_ce0       |  14|          3|    1|          3|
+    |totals_7_ce1       |   9|          2|    1|          2|
+    |totals_7_d0        |  14|          3|   32|         96|
+    |totals_7_we0       |  14|          3|    1|          3|
+    +-------------------+----+-----------+-----+-----------+
+    |Total              | 638|        136|  339|       1007|
+    +-------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +--------------------------------------------------------------------------------------+----+----+-----+-----------+
+    |                                         Name                                         | FF | LUT| Bits| Const Bits|
+    +--------------------------------------------------------------------------------------+----+----+-----+-----------+
+    |ap_CS_fsm                                                                             |   7|   0|    7|          0|
+    |ap_done_reg                                                                           |   1|   0|    1|          0|
+    |group_fu_134                                                                          |   6|   0|    6|          0|
+    |groups_read_reg_4467                                                                  |   6|   0|    6|          0|
+    |grp_p_anonymous_namespace_consume_groups_Pipeline_init_totals_fu_1238_ap_start_reg    |   1|   0|    1|          0|
+    |grp_p_anonymous_namespace_consume_groups_Pipeline_restore_fu_1541_ap_start_reg        |   1|   0|    1|          0|
+    |grp_p_anonymous_namespace_consume_groups_Pipeline_sum_positions_fu_1258_ap_start_reg  |   1|   0|    1|          0|
+    |scales_0_val_read_reg_4507                                                            |  32|   0|   32|          0|
+    |scales_1_val_read_reg_4502                                                            |  32|   0|   32|          0|
+    |scales_2_val_read_reg_4497                                                            |  32|   0|   32|          0|
+    |scales_3_val_read_reg_4492                                                            |  32|   0|   32|          0|
+    |scales_4_val_read_reg_4487                                                            |  32|   0|   32|          0|
+    |scales_5_val_read_reg_4482                                                            |  32|   0|   32|          0|
+    |scales_6_val_read_reg_4477                                                            |  32|   0|   32|          0|
+    |scales_7_val_read_reg_4472                                                            |  32|   0|   32|          0|
+    |shl_ln_reg_4533                                                                       |   6|   0|   13|          7|
+    |tmp_10_reg_4518                                                                       |  30|   0|   30|          0|
+    |tmp_11_reg_4524                                                                       |  31|   0|   31|          0|
+    |tmp_9_reg_4512                                                                        |  29|   0|   29|          0|
+    |tokens_read_reg_4461                                                                  |  32|   0|   32|          0|
+    +--------------------------------------------------------------------------------------+----+----+-----+-----------+
+    |Total                                                                                 | 407|   0|  414|          7|
+    +--------------------------------------------------------------------------------------+----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++------------------------+-----+-----+------------+-------------------------------------+--------------+
+|        RTL Ports       | Dir | Bits|  Protocol  |            Source Object            |    C Type    |
++------------------------+-----+-----+------------+-------------------------------------+--------------+
+|ap_clk                  |   in|    1|  ap_ctrl_hs|  (anonymous namespace)consume_groups|  return value|
+|ap_rst                  |   in|    1|  ap_ctrl_hs|  (anonymous namespace)consume_groups|  return value|
+|ap_start                |   in|    1|  ap_ctrl_hs|  (anonymous namespace)consume_groups|  return value|
+|ap_done                 |  out|    1|  ap_ctrl_hs|  (anonymous namespace)consume_groups|  return value|
+|ap_continue             |   in|    1|  ap_ctrl_hs|  (anonymous namespace)consume_groups|  return value|
+|ap_idle                 |  out|    1|  ap_ctrl_hs|  (anonymous namespace)consume_groups|  return value|
+|ap_ready                |  out|    1|  ap_ctrl_hs|  (anonymous namespace)consume_groups|  return value|
+|queue_empty_n           |   in|    1|  ap_ctrl_hs|  (anonymous namespace)consume_groups|  return value|
+|queue_read              |  out|    1|  ap_ctrl_hs|  (anonymous namespace)consume_groups|  return value|
+|queue_address0          |  out|    8|    mem_fifo|                                queue|         array|
+|queue_ce0               |  out|    1|    mem_fifo|                                queue|         array|
+|queue_q0                |   in|  128|    mem_fifo|                                queue|         array|
+|activations_0_address0  |  out|   13|   ap_stable|                        activations_0|         array|
+|activations_0_ce0       |  out|    1|   ap_stable|                        activations_0|         array|
+|activations_0_q0        |   in|    8|   ap_stable|                        activations_0|         array|
+|activations_1_address0  |  out|   13|   ap_stable|                        activations_1|         array|
+|activations_1_ce0       |  out|    1|   ap_stable|                        activations_1|         array|
+|activations_1_q0        |   in|    8|   ap_stable|                        activations_1|         array|
+|activations_2_address0  |  out|   13|   ap_stable|                        activations_2|         array|
+|activations_2_ce0       |  out|    1|   ap_stable|                        activations_2|         array|
+|activations_2_q0        |   in|    8|   ap_stable|                        activations_2|         array|
+|activations_3_address0  |  out|   13|   ap_stable|                        activations_3|         array|
+|activations_3_ce0       |  out|    1|   ap_stable|                        activations_3|         array|
+|activations_3_q0        |   in|    8|   ap_stable|                        activations_3|         array|
+|activations_4_address0  |  out|   13|   ap_stable|                        activations_4|         array|
+|activations_4_ce0       |  out|    1|   ap_stable|                        activations_4|         array|
+|activations_4_q0        |   in|    8|   ap_stable|                        activations_4|         array|
+|activations_5_address0  |  out|   13|   ap_stable|                        activations_5|         array|
+|activations_5_ce0       |  out|    1|   ap_stable|                        activations_5|         array|
+|activations_5_q0        |   in|    8|   ap_stable|                        activations_5|         array|
+|activations_6_address0  |  out|   13|   ap_stable|                        activations_6|         array|
+|activations_6_ce0       |  out|    1|   ap_stable|                        activations_6|         array|
+|activations_6_q0        |   in|    8|   ap_stable|                        activations_6|         array|
+|activations_7_address0  |  out|   13|   ap_stable|                        activations_7|         array|
+|activations_7_ce0       |  out|    1|   ap_stable|                        activations_7|         array|
+|activations_7_q0        |   in|    8|   ap_stable|                        activations_7|         array|
+|scales_0_val            |   in|   32|   ap_stable|                         scales_0_val|        scalar|
+|scales_1_val            |   in|   32|   ap_stable|                         scales_1_val|        scalar|
+|scales_2_val            |   in|   32|   ap_stable|                         scales_2_val|        scalar|
+|scales_3_val            |   in|   32|   ap_stable|                         scales_3_val|        scalar|
+|scales_4_val            |   in|   32|   ap_stable|                         scales_4_val|        scalar|
+|scales_5_val            |   in|   32|   ap_stable|                         scales_5_val|        scalar|
+|scales_6_val            |   in|   32|   ap_stable|                         scales_6_val|        scalar|
+|scales_7_val            |   in|   32|   ap_stable|                         scales_7_val|        scalar|
+|groups                  |   in|    6|   ap_stable|                               groups|        scalar|
+|tokens                  |   in|   32|   ap_stable|                               tokens|        scalar|
+|totals_0_address0       |  out|    5|   ap_memory|                             totals_0|         array|
+|totals_0_ce0            |  out|    1|   ap_memory|                             totals_0|         array|
+|totals_0_we0            |  out|    1|   ap_memory|                             totals_0|         array|
+|totals_0_d0             |  out|   32|   ap_memory|                             totals_0|         array|
+|totals_0_address1       |  out|    5|   ap_memory|                             totals_0|         array|
+|totals_0_ce1            |  out|    1|   ap_memory|                             totals_0|         array|
+|totals_0_q1             |   in|   32|   ap_memory|                             totals_0|         array|
+|totals_1_address0       |  out|    5|   ap_memory|                             totals_1|         array|
+|totals_1_ce0            |  out|    1|   ap_memory|                             totals_1|         array|
+|totals_1_we0            |  out|    1|   ap_memory|                             totals_1|         array|
+|totals_1_d0             |  out|   32|   ap_memory|                             totals_1|         array|
+|totals_1_address1       |  out|    5|   ap_memory|                             totals_1|         array|
+|totals_1_ce1            |  out|    1|   ap_memory|                             totals_1|         array|
+|totals_1_q1             |   in|   32|   ap_memory|                             totals_1|         array|
+|totals_2_address0       |  out|    5|   ap_memory|                             totals_2|         array|
+|totals_2_ce0            |  out|    1|   ap_memory|                             totals_2|         array|
+|totals_2_we0            |  out|    1|   ap_memory|                             totals_2|         array|
+|totals_2_d0             |  out|   32|   ap_memory|                             totals_2|         array|
+|totals_2_address1       |  out|    5|   ap_memory|                             totals_2|         array|
+|totals_2_ce1            |  out|    1|   ap_memory|                             totals_2|         array|
+|totals_2_q1             |   in|   32|   ap_memory|                             totals_2|         array|
+|totals_3_address0       |  out|    5|   ap_memory|                             totals_3|         array|
+|totals_3_ce0            |  out|    1|   ap_memory|                             totals_3|         array|
+|totals_3_we0            |  out|    1|   ap_memory|                             totals_3|         array|
+|totals_3_d0             |  out|   32|   ap_memory|                             totals_3|         array|
+|totals_3_address1       |  out|    5|   ap_memory|                             totals_3|         array|
+|totals_3_ce1            |  out|    1|   ap_memory|                             totals_3|         array|
+|totals_3_q1             |   in|   32|   ap_memory|                             totals_3|         array|
+|totals_4_address0       |  out|    5|   ap_memory|                             totals_4|         array|
+|totals_4_ce0            |  out|    1|   ap_memory|                             totals_4|         array|
+|totals_4_we0            |  out|    1|   ap_memory|                             totals_4|         array|
+|totals_4_d0             |  out|   32|   ap_memory|                             totals_4|         array|
+|totals_4_address1       |  out|    5|   ap_memory|                             totals_4|         array|
+|totals_4_ce1            |  out|    1|   ap_memory|                             totals_4|         array|
+|totals_4_q1             |   in|   32|   ap_memory|                             totals_4|         array|
+|totals_5_address0       |  out|    5|   ap_memory|                             totals_5|         array|
+|totals_5_ce0            |  out|    1|   ap_memory|                             totals_5|         array|
+|totals_5_we0            |  out|    1|   ap_memory|                             totals_5|         array|
+|totals_5_d0             |  out|   32|   ap_memory|                             totals_5|         array|
+|totals_5_address1       |  out|    5|   ap_memory|                             totals_5|         array|
+|totals_5_ce1            |  out|    1|   ap_memory|                             totals_5|         array|
+|totals_5_q1             |   in|   32|   ap_memory|                             totals_5|         array|
+|totals_6_address0       |  out|    5|   ap_memory|                             totals_6|         array|
+|totals_6_ce0            |  out|    1|   ap_memory|                             totals_6|         array|
+|totals_6_we0            |  out|    1|   ap_memory|                             totals_6|         array|
+|totals_6_d0             |  out|   32|   ap_memory|                             totals_6|         array|
+|totals_6_address1       |  out|    5|   ap_memory|                             totals_6|         array|
+|totals_6_ce1            |  out|    1|   ap_memory|                             totals_6|         array|
+|totals_6_q1             |   in|   32|   ap_memory|                             totals_6|         array|
+|totals_7_address0       |  out|    5|   ap_memory|                             totals_7|         array|
+|totals_7_ce0            |  out|    1|   ap_memory|                             totals_7|         array|
+|totals_7_we0            |  out|    1|   ap_memory|                             totals_7|         array|
+|totals_7_d0             |  out|   32|   ap_memory|                             totals_7|         array|
+|totals_7_address1       |  out|    5|   ap_memory|                             totals_7|         array|
+|totals_7_ce1            |  out|    1|   ap_memory|                             totals_7|         array|
+|totals_7_q1             |   in|   32|   ap_memory|                             totals_7|         array|
++------------------------+-----+-----+------------+-------------------------------------+--------------+
+

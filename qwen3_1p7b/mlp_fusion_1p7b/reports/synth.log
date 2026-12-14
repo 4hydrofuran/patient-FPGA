@@ -1,0 +1,1185 @@
+
+****** vitis-run v2026.1 (64-bit)
+  **** SW Build 6511674 on 2026-06-16-13:14:00
+  **** Start of session at: Sun Dec 13 17:08:28 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+  **** HLS Build v2026.1 6493734
+
+Sourcing Tcl script 'C:/Windows/Temp/k17b1213/v4/build.tcl'
+
+INFO: [HLS 200-1510] Running: open_project -reset hls_build 
+
+WARNING: [HLS 200-2182] The 'hls_build' project will not automatically appear within Vitis IDE workspaces and is meant only for TCL batch use.  Please use open_component instead of open_project/open_solution to generate Vitis IDE compatible component files and directory structure.
+
+Resolution: For help on HLS 200-2182 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-2182.html
+
+INFO: [HLS 200-10] Creating and opening solution 'C:/Windows/Temp/k17b1213/v4/hls_build'.
+
+INFO: [HLS 200-1510] Running: set_top w4a8_mlp 
+
+INFO: [HLS 200-1510] Running: add_files src/w4a8_mlp.cpp -cflags -ffp-contract=off 
+
+INFO: [HLS 200-10] Adding design file 'src/w4a8_mlp.cpp' to the project
+
+INFO: [HLS 200-1510] Running: add_files src/mlp_postprocess.cpp -cflags -ffp-contract=off 
+
+INFO: [HLS 200-10] Adding design file 'src/mlp_postprocess.cpp' to the project
+
+INFO: [HLS 200-1510] Running: open_solution -reset hls -flow_target vitis 
+
+INFO: [HLS 200-10] Creating and opening solution 'C:/Windows/Temp/k17b1213/v4/hls_build/hls'.
+
+INFO: [HLS 200-10] Cleaning up the solution database.
+
+INFO: [HLS 200-1505] Using flow_target 'vitis'
+
+Resolution: For help on HLS 200-1505 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+
+WARNING: [HLS 200-2149] The 'flow_target' option is deprecated and will be removed in a future release. For 'vitis' value see below messsages for equivalent options.
+
+INFO: [HLS 200-435] Setting 'flow_target=vitis' configuration: config_interface -default_axi=1
+
+INFO: [HLS 200-435] Setting 'flow_target=vitis' configuration: config_interface -m_axi_latency=64
+
+INFO: [HLS 200-435] Setting 'flow_target=vitis' configuration: config_interface -m_axi_alignment_byte_size=64
+
+INFO: [HLS 200-435] Setting 'flow_target=vitis' configuration: config_interface -m_axi_max_widen_bitwidth=512
+
+INFO: [HLS 200-435] Setting 'flow_target=vitis' configuration: config_rtl -register_reset_num=3
+
+WARNING: [HLS 200-484] The 'open_solution -flow_target' command is deprecated and will be removed in a future release.
+
+INFO: [HLS 200-1510] Running: set_part xck26-sfvc784-2LV-c 
+
+INFO: [HLS 200-1611] Setting target device to 'xck26-sfvc784-2LV-c'
+
+INFO: [HLS 200-1510] Running: create_clock -period 6.667 
+
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 6.667ns.
+
+INFO: [HLS 200-1510] Running: config_compile -unsafe_math_optimizations=false -pipeline_loops 0 
+
+INFO: [HLS 200-1510] Running: csynth_design 
+
+INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 2.244 seconds; current allocated memory: 421.270 MB.
+
+INFO: [HLS 200-2191] C-Synthesis will use clang-16 as the compiler
+
+INFO: [HLS 200-10] Analyzing design file 'src/mlp_postprocess.cpp' ... 
+
+INFO: [HLS 200-10] Analyzing design file 'src/w4a8_mlp.cpp' ... 
+
+INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 1 seconds. CPU system time: 1 seconds. Elapsed time: 14.017 seconds; current allocated memory: 424.859 MB.
+
+Pipeline |D:/2026.1/2026.1/Vitis/win64/tools/clang-3.9-csynth/bin/clang -foptimization-record-file=C:/Windows/Temp/k17b1
+
+Running Clang synchronously
+
+INFO: [HLS 200-1995] There were 9,725 instructions in the design after the 'Compile/Link' phase of compilation. See the Design Size Report for more details (C:/Windows/Temp/k17b1213/v4/hls_build/hls/syn/report/csynth_design_size.rpt:2)
+
+INFO: [HLS 214-131] Inlining function 'mlp::accumulate_swiglu(float const*, float const*, float*, int, float&)' into 'w4a8_mlp' (src/w4a8_mlp.cpp:213:25)
+
+INFO: [HLS 214-131] Inlining function 'mlp::quantize_row(float const*, float, signed char*, float&)' into 'w4a8_mlp' (src/w4a8_mlp.cpp:232:21)
+
+INFO: [HLS 214-291] Loop 'anonymous' is marked as complete unroll implied by the pipeline pragma (src/mlp_postprocess.cpp:26:9)
+
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_81_2' is marked as complete unroll implied by the pipeline pragma (src/w4a8_mlp.cpp:81:30)
+
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_86_3' is marked as complete unroll implied by the pipeline pragma (src/w4a8_mlp.cpp:86:30)
+
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_89_4' is marked as complete unroll implied by the pipeline pragma (src/w4a8_mlp.cpp:89:34)
+
+INFO: [HLS 214-291] Loop 'anonymous' is marked as complete unroll implied by the pipeline pragma (src/w4a8_mlp.cpp:101:13)
+
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_102_5' is marked as complete unroll implied by the pipeline pragma (src/w4a8_mlp.cpp:102:31)
+
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_63_1' is marked as complete unroll implied by the pipeline pragma (src/w4a8_mlp.cpp:63:26)
+
+INFO: [HLS 214-291] Loop 'anonymous' is marked as complete unroll implied by the pipeline pragma (src/w4a8_mlp.cpp:50:13)
+
+INFO: [HLS 214-186] Unrolling loop 'anonymous' (src/mlp_postprocess.cpp:26:9) in function 'w4a8_mlp' completely with a factor of 1 (src/w4a8_mlp.cpp:130:0)
+
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_166_1' (src/w4a8_mlp.cpp:166:23) in function 'w4a8_mlp' completely with a factor of 8 (src/w4a8_mlp.cpp:130:0)
+
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_81_2' (src/w4a8_mlp.cpp:81:30) in function '(anonymous namespace)::consume_groups' completely with a factor of 32 (src/w4a8_mlp.cpp:58:0)
+
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_86_3' (src/w4a8_mlp.cpp:86:30) in function '(anonymous namespace)::consume_groups' completely with a factor of 8 (src/w4a8_mlp.cpp:58:0)
+
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_89_4' (src/w4a8_mlp.cpp:89:34) in function '(anonymous namespace)::consume_groups' completely with a factor of 32 (src/w4a8_mlp.cpp:58:0)
+
+INFO: [HLS 214-186] Unrolling loop 'anonymous' (src/w4a8_mlp.cpp:101:13) in function '(anonymous namespace)::consume_groups' completely with a factor of 1 (src/w4a8_mlp.cpp:58:0)
+
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_102_5' (src/w4a8_mlp.cpp:102:31) in function '(anonymous namespace)::consume_groups' completely with a factor of 8 (src/w4a8_mlp.cpp:58:0)
+
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_63_1' (src/w4a8_mlp.cpp:63:26) in function '(anonymous namespace)::consume_groups' completely with a factor of 8 (src/w4a8_mlp.cpp:58:0)
+
+INFO: [HLS 214-186] Unrolling loop 'anonymous' (src/w4a8_mlp.cpp:50:13) in function '(anonymous namespace)::load_groups' completely with a factor of 1 (src/w4a8_mlp.cpp:31:0)
+
+INFO: [HLS 200-1995] There were 4,396 instructions in the design after the 'Unroll/Inline' phase of compilation. See the Design Size Report for more details (C:/Windows/Temp/k17b1213/v4/hls_build/hls/syn/report/csynth_design_size.rpt:2)
+
+INFO: [HLS 200-1995] There were 2,586 instructions in the design after the 'Unroll/Inline (step 2)' phase of compilation. See the Design Size Report for more details (C:/Windows/Temp/k17b1213/v4/hls_build/hls/syn/report/csynth_design_size.rpt:2)
+
+INFO: [HLS 214-178] Inlining function 'fp_struct<float>::data() const' into 'fp_struct<float>::to_float() const' (C:\scratch\HEAD\hls_product\738\2026.1\src\shared\hls\clib/src/hls\utils/x_hls_utils.h:322:0)
+
+INFO: [HLS 214-178] Inlining function 'fp_struct<float>::to_float() const' into 'fp_struct<float>::to_ieee() const' (C:\scratch\HEAD\hls_product\738\2026.1\src\shared\hls\clib/src/hls\utils/x_hls_utils.h:346:0)
+
+INFO: [HLS 214-178] Inlining function 'fp_struct<float>::fp_struct(float)' into 'float generic_copysign<float>(float, float)' (C:\scratch\HEAD\hls_product\738\2026.1\src\shared\hls\clib/hlsmath/include/FloatingPoint/hls_copysign.h:10:0)
+
+INFO: [HLS 214-178] Inlining function 'fp_struct<float>::to_ieee() const' into 'float generic_copysign<float>(float, float)' (C:\scratch\HEAD\hls_product\738\2026.1\src\shared\hls\clib/hlsmath/include/FloatingPoint/hls_copysign.h:10:0)
+
+INFO: [HLS 214-178] Inlining function 'float generic_copysign<float>(float, float)' into 'float generic_fabs<float>(float)' (C:\scratch\HEAD\hls_product\738\2026.1\src\shared\hls\clib/hlsmath/include/FloatingPoint/hls_fabs.h:12:0)
+
+INFO: [HLS 214-178] Inlining function 'float generic_fabs<float>(float)' into 'fabsf' (C:\scratch\HEAD\hls_product\738\2026.1\src\shared\hls\clib\hlsmath\src\c\fabsfloat.cpp:7:0)
+
+INFO: [HLS 214-178] Inlining function 'fabsf' into 'std::isfinite(float)' (D:/2026.1/2026.1/Vitis/tps/mingw/8.3.0/win64.o/nt\lib\gcc\x86_64-w64-mingw32\8.3.0\include\c++\cmath:563:0)
+
+INFO: [HLS 214-178] Inlining function 'fabsf' into 'std::fabs(float)' (D:/2026.1/2026.1/Vitis/tps/mingw/8.3.0/win64.o/nt\lib\gcc\x86_64-w64-mingw32\8.3.0\include\c++\cmath:242:0)
+
+INFO: [HLS 214-178] Inlining function 'fp_struct<float>::fp_struct(float)' into 'int generic_cast_IEEE754<int, (ap_q_mode)6, float>(float, bool, hls::enable_if<std::numeric_limits<int>::is_signed, bool>::type)' (C:\scratch\HEAD\hls_product\738\2026.1\src\shared\hls\clib/hlsmath/include/FloatingPoint\hls_case_IEEE754.h:12:0)
+
+INFO: [HLS 214-178] Inlining function 'fp_struct<float>::mantissa() const' into 'int generic_cast_IEEE754<int, (ap_q_mode)6, float>(float, bool, hls::enable_if<std::numeric_limits<int>::is_signed, bool>::type)' (C:\scratch\HEAD\hls_product\738\2026.1\src\shared\hls\clib/hlsmath/include/FloatingPoint\hls_case_IEEE754.h:12:0)
+
+INFO: [HLS 214-178] Inlining function 'fp_struct<float>::expv() const' into 'int generic_cast_IEEE754<int, (ap_q_mode)6, float>(float, bool, hls::enable_if<std::numeric_limits<int>::is_signed, bool>::type)' (C:\scratch\HEAD\hls_product\738\2026.1\src\shared\hls\clib/hlsmath/include/FloatingPoint\hls_case_IEEE754.h:12:0)
+
+INFO: [HLS 214-178] Inlining function 'fp_struct<float>::__signbit() const' into 'int generic_cast_IEEE754<int, (ap_q_mode)6, float>(float, bool, hls::enable_if<std::numeric_limits<int>::is_signed, bool>::type)' (C:\scratch\HEAD\hls_product\738\2026.1\src\shared\hls\clib/hlsmath/include/FloatingPoint\hls_case_IEEE754.h:12:0)
+
+INFO: [HLS 214-178] Inlining function 'int generic_cast_IEEE754<int, (ap_q_mode)6, float>(float, bool, hls::enable_if<std::numeric_limits<int>::is_signed, bool>::type)' into 'int generic_cast_IEEE754<int, float>(float, bool)' (C:\scratch\HEAD\hls_product\738\2026.1\src\shared\hls\clib/hlsmath/include/FloatingPoint\hls_case_IEEE754.h:116:0)
+
+INFO: [HLS 214-178] Inlining function 'int generic_cast_IEEE754<int, float>(float, bool)' into '__hls_fptosi_float_i32' (C:\scratch\HEAD\hls_product\738\2026.1\src\shared\hls\clib\hlsmath\src\lib_floatconversion.cpp:51:0)
+
+INFO: [HLS 214-178] Inlining function 'std::exp(float)' into 'w4a8_mlp' (src/w4a8_mlp.cpp:130:0)
+
+INFO: [HLS 214-178] Inlining function 'std::fabs(float)' into 'w4a8_mlp' (src/w4a8_mlp.cpp:130:0)
+
+INFO: [HLS 214-178] Inlining function '__hls_fptosi_float_i32' into 'w4a8_mlp' (src/w4a8_mlp.cpp:130:0)
+
+INFO: [HLS 200-1995] There were 2,777 instructions in the design after the 'Unroll/Inline (step 3)' phase of compilation. See the Design Size Report for more details (C:/Windows/Temp/k17b1213/v4/hls_build/hls/syn/report/csynth_design_size.rpt:2)
+
+INFO: [HLS 200-1995] There were 2,548 instructions in the design after the 'Unroll/Inline (step 4)' phase of compilation. See the Design Size Report for more details (C:/Windows/Temp/k17b1213/v4/hls_build/hls/syn/report/csynth_design_size.rpt:2)
+
+WARNING: [HLS 214-464] Skipping array undecay on variable length array 'weights'. (src/w4a8_mlp.cpp:114:0)
+
+WARNING: [HLS 214-464] Skipping array undecay on variable length array 'weight_scales'. (src/w4a8_mlp.cpp:114:0)
+
+INFO: [HLS 214-248] Applying array_partition to 'sums': Complete partitioning on dimension 1. Complete partitioning on dimension 2. (src/w4a8_mlp.cpp:73:22)
+
+INFO: [HLS 214-248] Applying array_partition to 'activations': Complete partitioning on dimension 1. (src/w4a8_mlp.cpp:153:17)
+
+INFO: [HLS 214-248] Applying array_partition to 'totals': Complete partitioning on dimension 1. (src/w4a8_mlp.cpp:159:11)
+
+INFO: [HLS 214-248] Applying array_partition to 'scales': Complete partitioning on dimension 1. (src/w4a8_mlp.cpp:160:11)
+
+INFO: [HLS 200-1995] There were 3,908 instructions in the design after the 'Array/Struct' phase of compilation. See the Design Size Report for more details (C:/Windows/Temp/k17b1213/v4/hls_build/hls/syn/report/csynth_design_size.rpt:2)
+
+INFO: [HLS 200-1995] There were 1,929 instructions in the design after the 'Array/Struct (step 2)' phase of compilation. See the Design Size Report for more details (C:/Windows/Temp/k17b1213/v4/hls_build/hls/syn/report/csynth_design_size.rpt:2)
+
+INFO: [HLS 214-241] Aggregating stream-of-blocks variable 'queue' with compact=bit mode in 128-bits (src/w4a8_mlp.cpp:117:16)
+
+INFO: [HLS 200-1995] There were 1,933 instructions in the design after the 'Array/Struct (step 3)' phase of compilation. See the Design Size Report for more details (C:/Windows/Temp/k17b1213/v4/hls_build/hls/syn/report/csynth_design_size.rpt:2)
+
+INFO: [HLS 200-1995] There were 1,937 instructions in the design after the 'Array/Struct (step 4)' phase of compilation. See the Design Size Report for more details (C:/Windows/Temp/k17b1213/v4/hls_build/hls/syn/report/csynth_design_size.rpt:2)
+
+INFO: [HLS 200-1995] There were 2,332 instructions in the design after the 'Array/Struct (step 5)' phase of compilation. See the Design Size Report for more details (C:/Windows/Temp/k17b1213/v4/hls_build/hls/syn/report/csynth_design_size.rpt:2)
+
+INFO: [HLS 200-1995] There were 2,248 instructions in the design after the 'Performance' phase of compilation. See the Design Size Report for more details (C:/Windows/Temp/k17b1213/v4/hls_build/hls/syn/report/csynth_design_size.rpt:2)
+
+INFO: [HLS 200-1995] There were 1,973 instructions in the design after the 'Performance (step 2)' phase of compilation. See the Design Size Report for more details (C:/Windows/Temp/k17b1213/v4/hls_build/hls/syn/report/csynth_design_size.rpt:2)
+
+INFO: [HLS 200-1995] There were 1,968 instructions in the design after the 'Performance (step 3)' phase of compilation. See the Design Size Report for more details (C:/Windows/Temp/k17b1213/v4/hls_build/hls/syn/report/csynth_design_size.rpt:2)
+
+INFO: [HLS 200-1995] There were 1,968 instructions in the design after the 'Performance (step 4)' phase of compilation. See the Design Size Report for more details (C:/Windows/Temp/k17b1213/v4/hls_build/hls/syn/report/csynth_design_size.rpt:2)
+
+INFO: [HLS 214-115] Multiple burst reads of variable length and bit width 128 has been inferred on bundle 'gmem_w'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (src/w4a8_mlp.cpp:34:5)
+
+INFO: [HLS 214-115] Multiple burst reads of variable length and bit width 32 has been inferred on bundle 'gmem_sw'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (src/w4a8_mlp.cpp:34:5)
+
+INFO: [HLS 214-115] Multiple burst reads of length 128 and bit width 128 has been inferred on bundle 'gmem_x'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (src/w4a8_mlp.cpp:181:9)
+
+INFO: [HLS 214-115] Multiple burst writes of length 2 and bit width 512 has been inferred on bundle 'gmem_y'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (src/w4a8_mlp.cpp:220:21)
+
+INFO: [HLS 200-1995] There were 1,995 instructions in the design after the 'HW Transforms' phase of compilation. See the Design Size Report for more details (C:/Windows/Temp/k17b1213/v4/hls_build/hls/syn/report/csynth_design_size.rpt:2)
+
+INFO: [HLS 200-1995] There were 2,010 instructions in the design after the 'HW Transforms (step 2)' phase of compilation. See the Design Size Report for more details (C:/Windows/Temp/k17b1213/v4/hls_build/hls/syn/report/csynth_design_size.rpt:2)
+
+INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 1 seconds. CPU system time: 1 seconds. Elapsed time: 10.516 seconds; current allocated memory: 428.570 MB.
+
+INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.027 seconds; current allocated memory: 428.570 MB.
+
+INFO: [HLS 200-10] Starting code transformations ...
+
+INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.224 seconds; current allocated memory: 437.938 MB.
+
+INFO: [HLS 200-10] Checking synthesizability ...
+
+INFO: [XFORM 203-602] Inlining function 'std::isfinite' into 'w4a8_mlp' (src/w4a8_mlp.cpp:174) automatically.
+
+INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.143 seconds; current allocated memory: 443.043 MB.
+
+INFO: [XFORM 203-602] Inlining function 'std::isfinite' into 'w4a8_mlp' (src/w4a8_mlp.cpp:174) automatically.
+
+INFO: [HLS 200-1947] Using 'stable' for argument 'gmem_w' of dataflow function '(anonymous namespace)::compute_tile' (src/w4a8_mlp.cpp:115:1).
+
+INFO: [HLS 200-1947] Using 'stable' for argument 'weights' of dataflow function '(anonymous namespace)::compute_tile' (src/w4a8_mlp.cpp:115:1).
+
+INFO: [HLS 200-1947] Using 'stable' for argument 'gmem_sw' of dataflow function '(anonymous namespace)::compute_tile' (src/w4a8_mlp.cpp:115:1).
+
+INFO: [HLS 200-1947] Using 'stable' for argument 'weight_scales' of dataflow function '(anonymous namespace)::compute_tile' (src/w4a8_mlp.cpp:115:1).
+
+INFO: [HLS 200-1947] Using 'stable' for argument 'activations_0' of dataflow function '(anonymous namespace)::compute_tile' (src/w4a8_mlp.cpp:115:1).
+
+INFO: [HLS 200-1947] Using 'stable' for argument 'activations_1' of dataflow function '(anonymous namespace)::compute_tile' (src/w4a8_mlp.cpp:115:1).
+
+INFO: [HLS 200-1947] Using 'stable' for argument 'activations_2' of dataflow function '(anonymous namespace)::compute_tile' (src/w4a8_mlp.cpp:115:1).
+
+INFO: [HLS 200-1947] Using 'stable' for argument 'activations_3' of dataflow function '(anonymous namespace)::compute_tile' (src/w4a8_mlp.cpp:115:1).
+
+INFO: [HLS 200-1947] Using 'stable' for argument 'activations_4' of dataflow function '(anonymous namespace)::compute_tile' (src/w4a8_mlp.cpp:115:1).
+
+INFO: [HLS 200-1947] Using 'stable' for argument 'activations_5' of dataflow function '(anonymous namespace)::compute_tile' (src/w4a8_mlp.cpp:115:1).
+
+INFO: [HLS 200-1947] Using 'stable' for argument 'activations_6' of dataflow function '(anonymous namespace)::compute_tile' (src/w4a8_mlp.cpp:115:1).
+
+INFO: [HLS 200-1947] Using 'stable' for argument 'activations_7' of dataflow function '(anonymous namespace)::compute_tile' (src/w4a8_mlp.cpp:115:1).
+
+INFO: [HLS 200-1947] Using 'stable' for argument 'scales_0.val1' of dataflow function '(anonymous namespace)::compute_tile' (src/w4a8_mlp.cpp:115:1).
+
+INFO: [HLS 200-1947] Using 'stable' for argument 'scales_1.val2' of dataflow function '(anonymous namespace)::compute_tile' (src/w4a8_mlp.cpp:115:1).
+
+INFO: [HLS 200-1947] Using 'stable' for argument 'scales_2.val3' of dataflow function '(anonymous namespace)::compute_tile' (src/w4a8_mlp.cpp:115:1).
+
+INFO: [HLS 200-1947] Using 'stable' for argument 'scales_3.val4' of dataflow function '(anonymous namespace)::compute_tile' (src/w4a8_mlp.cpp:115:1).
+
+INFO: [HLS 200-1947] Using 'stable' for argument 'scales_4.val5' of dataflow function '(anonymous namespace)::compute_tile' (src/w4a8_mlp.cpp:115:1).
+
+INFO: [HLS 200-1947] Using 'stable' for argument 'scales_5.val6' of dataflow function '(anonymous namespace)::compute_tile' (src/w4a8_mlp.cpp:115:1).
+
+INFO: [HLS 200-1947] Using 'stable' for argument 'scales_6.val7' of dataflow function '(anonymous namespace)::compute_tile' (src/w4a8_mlp.cpp:115:1).
+
+INFO: [HLS 200-1947] Using 'stable' for argument 'scales_7.val8' of dataflow function '(anonymous namespace)::compute_tile' (src/w4a8_mlp.cpp:115:1).
+
+INFO: [HLS 200-1947] Using 'stable' for argument 'group_base' of dataflow function '(anonymous namespace)::compute_tile' (src/w4a8_mlp.cpp:115:1).
+
+INFO: [HLS 200-1947] Using 'stable' for argument 'groups' of dataflow function '(anonymous namespace)::compute_tile' (src/w4a8_mlp.cpp:115:1).
+
+INFO: [HLS 200-1947] Using 'stable' for argument 'tokens' of dataflow function '(anonymous namespace)::compute_tile' (src/w4a8_mlp.cpp:115:1).
+
+INFO: [XFORM 203-712] Applying dataflow to function '(anonymous namespace)::compute_tile' (src/w4a8_mlp.cpp:115:1), detected/extracted 2 process function(s): 
+
+	 '(anonymous namespace)::load_groups'
+
+	 '(anonymous namespace)::consume_groups'.
+
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (src/w4a8_mlp.cpp:178:23) to (src/w4a8_mlp.cpp:181:9) in function 'w4a8_mlp'... converting 10 basic blocks.
+
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (src/mlp_postprocess.cpp:17:1) to (src/mlp_postprocess.cpp:16:5) in function 'w4a8_mlp'... converting 4 basic blocks.
+
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (src/mlp_postprocess.cpp:61:11) to (src/w4a8_mlp.cpp:230:13) in function 'w4a8_mlp'... converting 10 basic blocks.
+
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (src/w4a8_mlp.cpp:77:1) to (src/w4a8_mlp.cpp:76:9) in function '(anonymous namespace)::consume_groups'... converting 17 basic blocks.
+
+INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 1.634 seconds; current allocated memory: 469.652 MB.
+
+WARNING: [HLS 200-1449] Process (anonymous namespace)consume_groups has both a predecessor and reads an input from its caller (see the GUI dataflow viewer). This may lead to lower throughput. Consider copying this input via a predecessor process.
+
+INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.846 seconds; current allocated memory: 595.230 MB.
+
+INFO: [HLS 200-2255] Checking Wire Delay Status: Wire Delay Mode is ON
+
+INFO: [HLS 200-10] Starting hardware synthesis ...
+
+INFO: [HLS 200-10] Synthesizing 'w4a8_mlp' ...
+
+WARNING: [SYN 201-103] Legalizing function name '(anonymous namespace)load_groups_Pipeline_load_weights' to 'p_anonymous_namespace_load_groups_Pipeline_load_weights'.
+
+WARNING: [SYN 201-103] Legalizing function name '(anonymous namespace)load_groups_Pipeline_load_scales' to 'p_anonymous_namespace_load_groups_Pipeline_load_scales'.
+
+WARNING: [SYN 201-103] Legalizing function name '(anonymous namespace)load_groups' to 'p_anonymous_namespace_load_groups'.
+
+WARNING: [SYN 201-103] Legalizing function name '(anonymous namespace)consume_groups_Pipeline_init_totals' to 'p_anonymous_namespace_consume_groups_Pipeline_init_totals'.
+
+WARNING: [SYN 201-103] Legalizing function name '(anonymous namespace)consume_groups_Pipeline_sum_positions' to 'p_anonymous_namespace_consume_groups_Pipeline_sum_positions'.
+
+WARNING: [SYN 201-103] Legalizing function name '(anonymous namespace)consume_groups_Pipeline_restore' to 'p_anonymous_namespace_consume_groups_Pipeline_restore'.
+
+WARNING: [SYN 201-103] Legalizing function name '(anonymous namespace)consume_groups' to 'p_anonymous_namespace_consume_groups'.
+
+WARNING: [SYN 201-103] Legalizing function name '(anonymous namespace)compute_tile' to 'p_anonymous_namespace_compute_tile'.
+
+INFO: [HLS 200-10] ----------------------------------------------------------------
+
+INFO: [HLS 200-42] -- Implementing module 'w4a8_mlp_Pipeline_load_input' 
+
+INFO: [HLS 200-10] ----------------------------------------------------------------
+
+INFO: [SCHED 204-11] Starting scheduling ...
+
+INFO: [SCHED 204-61] Pipelining loop 'load_input'.
+
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 3, loop 'load_input'
+
+INFO: [SCHED 204-11] Finished scheduling.
+
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 1.778 seconds; current allocated memory: 601.293 MB.
+
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.064 seconds; current allocated memory: 602.602 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'p_anonymous_namespace_load_groups_Pipeline_load_weights' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'load_weights'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 3, loop 'load_weights'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.06 seconds; current allocated memory: 603.008 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.043 seconds; current allocated memory: 603.008 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'p_anonymous_namespace_load_groups_Pipeline_load_scales' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'load_scales'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 3, loop 'load_scales'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.058 seconds; current allocated memory: 603.102 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.043 seconds; current allocated memory: 603.105 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'p_anonymous_namespace_load_groups' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.071 seconds; current allocated memory: 603.496 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.082 seconds; current allocated memory: 603.902 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'p_anonymous_namespace_consume_groups_Pipeline_init_totals' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'init_totals'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 1, loop 'init_totals'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.083 seconds; current allocated memory: 604.168 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.048 seconds; current allocated memory: 604.219 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'p_anonymous_namespace_consume_groups_Pipeline_sum_positions' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [HLS 200-486] Changing DSP latency (root=sums_255) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_254) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_253) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_252) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_251) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_250) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_249) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_248) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_247) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_246) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_245) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_244) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_243) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_242) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_241) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_240) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_239) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_238) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_237) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_236) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_235) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_234) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_233) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_232) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_231) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_230) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_229) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_228) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_227) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_226) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_225) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_224) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_223) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_222) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_221) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_220) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_219) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_218) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_217) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_216) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_215) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_214) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_213) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_212) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_211) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_210) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_209) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_208) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_207) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_206) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_205) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_204) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_203) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_202) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_201) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_200) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_199) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_198) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_197) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_196) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_195) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_194) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_193) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_192) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_191) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_190) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_189) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_188) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_187) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_186) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_185) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_184) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_183) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_182) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_181) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_180) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_179) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_178) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_177) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_176) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_175) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_174) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_173) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_172) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_171) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_170) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_169) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_168) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_167) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_166) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_165) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_164) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_163) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_162) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_161) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_160) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_159) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_158) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_157) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_156) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_155) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_154) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_153) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_152) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_151) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_150) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_149) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_148) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_147) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_146) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_145) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_144) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_143) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_142) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_141) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_140) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_139) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_138) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_137) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_136) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_135) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_134) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_133) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_132) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_131) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_130) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_129) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_128) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_127) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_126) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_125) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_124) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_123) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_122) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_121) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_120) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_119) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_118) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_117) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_116) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_115) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_114) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_113) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_112) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_111) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_110) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_109) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_108) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_107) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_106) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_105) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_104) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_103) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_102) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_101) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_100) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_99) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_98) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_97) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_96) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_95) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_94) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_93) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_92) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_91) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_90) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_89) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_88) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_87) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_86) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_85) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_84) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_83) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_82) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_81) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_80) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_79) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_78) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_77) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_76) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_75) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_74) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_73) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_72) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_71) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_70) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_69) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_68) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_67) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_66) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_65) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_64) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_63) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_62) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_61) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_60) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_59) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_58) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_57) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_56) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_55) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_54) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_53) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_52) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_51) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_50) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_49) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_48) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_47) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_46) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_45) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_44) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_43) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_42) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_41) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_40) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_39) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_38) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_37) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_36) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_35) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_34) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_33) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_32) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_31) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_30) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_29) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_28) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_27) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_26) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_25) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_24) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_23) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_22) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_21) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_20) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_19) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_18) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_17) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_16) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_15) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_14) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_13) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_12) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_11) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_10) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_9) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_8) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_7) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_6) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_5) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_4) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_3) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_2) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums_1) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sums) to 3 in order to utilize available DSP registers.
+INFO: [SCHED 204-61] Pipelining loop 'sum_positions'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 5, loop 'sum_positions'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 1 seconds. Elapsed time: 12.884 seconds; current allocated memory: 624.742 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 1.959 seconds; current allocated memory: 624.754 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'p_anonymous_namespace_consume_groups_Pipeline_restore' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'restore'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 21, loop 'restore'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.957 seconds; current allocated memory: 626.121 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.123 seconds; current allocated memory: 626.684 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'p_anonymous_namespace_consume_groups' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.376 seconds; current allocated memory: 630.074 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.137 seconds; current allocated memory: 630.645 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'p_anonymous_namespace_compute_tile' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.191 seconds; current allocated memory: 630.969 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.054 seconds; current allocated memory: 631.363 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'w4a8_mlp_Pipeline_swiglu_elements' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+WARNING: [HLS 200-2042] Usage of URAM can potentially cause worse II as Vitis HLS does not exploit read-first mode for URAMs. Consider using BRAMs instead.
+INFO: [SCHED 204-61] Pipelining loop 'swiglu_elements'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 35, loop 'swiglu_elements'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.132 seconds; current allocated memory: 632.102 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.061 seconds; current allocated memory: 632.324 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'w4a8_mlp_Pipeline_save_gate' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'save_gate'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'save_gate'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.082 seconds; current allocated memory: 632.660 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.054 seconds; current allocated memory: 632.785 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'w4a8_mlp_Pipeline_write_down' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'write_down'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 3, loop 'write_down'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 1 seconds. Elapsed time: 0.074 seconds; current allocated memory: 633.039 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.045 seconds; current allocated memory: 633.039 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'w4a8_mlp_Pipeline_quantize_elements' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'quantize_elements'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 33, loop 'quantize_elements'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.088 seconds; current allocated memory: 634.434 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.066 seconds; current allocated memory: 634.691 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'w4a8_mlp' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.236 seconds; current allocated memory: 639.656 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.271 seconds; current allocated memory: 641.844 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'w4a8_mlp_Pipeline_load_input' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'w4a8_mlp_Pipeline_load_input' pipeline 'load_input' pipeline type 'loop pipeline'
+WARNING: [RTGEN 206-101] Setting dangling out port 'w4a8_mlp_Pipeline_load_input/m_axi_gmem_x_0_ARVALID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'w4a8_mlp_Pipeline_load_input/m_axi_gmem_x_0_ARADDR' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'w4a8_mlp_Pipeline_load_input/m_axi_gmem_x_0_ARID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'w4a8_mlp_Pipeline_load_input/m_axi_gmem_x_0_ARLEN' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'w4a8_mlp_Pipeline_load_input/m_axi_gmem_x_0_ARSIZE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'w4a8_mlp_Pipeline_load_input/m_axi_gmem_x_0_ARBURST' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'w4a8_mlp_Pipeline_load_input/m_axi_gmem_x_0_ARLOCK' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'w4a8_mlp_Pipeline_load_input/m_axi_gmem_x_0_ARCACHE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'w4a8_mlp_Pipeline_load_input/m_axi_gmem_x_0_ARPROT' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'w4a8_mlp_Pipeline_load_input/m_axi_gmem_x_0_ARQOS' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'w4a8_mlp_Pipeline_load_input/m_axi_gmem_x_0_ARREGION' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'w4a8_mlp_Pipeline_load_input/m_axi_gmem_x_0_ARUSER' to 0.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'w4a8_mlp_Pipeline_load_input'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 1.217 seconds; current allocated memory: 644.117 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'p_anonymous_namespace_load_groups_Pipeline_load_weights' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'p_anonymous_namespace_load_groups_Pipeline_load_weights' pipeline 'load_weights' pipeline type 'loop pipeline'
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_load_groups_Pipeline_load_weights/m_axi_gmem_w_0_ARVALID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_load_groups_Pipeline_load_weights/m_axi_gmem_w_0_ARADDR' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_load_groups_Pipeline_load_weights/m_axi_gmem_w_0_ARID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_load_groups_Pipeline_load_weights/m_axi_gmem_w_0_ARLEN' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_load_groups_Pipeline_load_weights/m_axi_gmem_w_0_ARSIZE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_load_groups_Pipeline_load_weights/m_axi_gmem_w_0_ARBURST' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_load_groups_Pipeline_load_weights/m_axi_gmem_w_0_ARLOCK' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_load_groups_Pipeline_load_weights/m_axi_gmem_w_0_ARCACHE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_load_groups_Pipeline_load_weights/m_axi_gmem_w_0_ARPROT' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_load_groups_Pipeline_load_weights/m_axi_gmem_w_0_ARQOS' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_load_groups_Pipeline_load_weights/m_axi_gmem_w_0_ARREGION' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_load_groups_Pipeline_load_weights/m_axi_gmem_w_0_ARUSER' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_load_groups_Pipeline_load_weights/queue_write' to 0.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'p_anonymous_namespace_load_groups_Pipeline_load_weights'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.516 seconds; current allocated memory: 646.438 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'p_anonymous_namespace_load_groups_Pipeline_load_scales' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'p_anonymous_namespace_load_groups_Pipeline_load_scales' pipeline 'load_scales' pipeline type 'loop pipeline'
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_load_groups_Pipeline_load_scales/m_axi_gmem_sw_0_ARVALID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_load_groups_Pipeline_load_scales/m_axi_gmem_sw_0_ARADDR' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_load_groups_Pipeline_load_scales/m_axi_gmem_sw_0_ARID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_load_groups_Pipeline_load_scales/m_axi_gmem_sw_0_ARLEN' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_load_groups_Pipeline_load_scales/m_axi_gmem_sw_0_ARSIZE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_load_groups_Pipeline_load_scales/m_axi_gmem_sw_0_ARBURST' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_load_groups_Pipeline_load_scales/m_axi_gmem_sw_0_ARLOCK' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_load_groups_Pipeline_load_scales/m_axi_gmem_sw_0_ARCACHE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_load_groups_Pipeline_load_scales/m_axi_gmem_sw_0_ARPROT' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_load_groups_Pipeline_load_scales/m_axi_gmem_sw_0_ARQOS' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_load_groups_Pipeline_load_scales/m_axi_gmem_sw_0_ARREGION' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_load_groups_Pipeline_load_scales/m_axi_gmem_sw_0_ARUSER' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_load_groups_Pipeline_load_scales/queue_write' to 0.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'p_anonymous_namespace_load_groups_Pipeline_load_scales'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 1 seconds. Elapsed time: 1.493 seconds; current allocated memory: 646.789 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'p_anonymous_namespace_load_groups' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'p_anonymous_namespace_load_groups'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.326 seconds; current allocated memory: 649.258 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'p_anonymous_namespace_consume_groups_Pipeline_init_totals' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'p_anonymous_namespace_consume_groups_Pipeline_init_totals'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.411 seconds; current allocated memory: 650.926 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'p_anonymous_namespace_consume_groups_Pipeline_sum_positions' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'p_anonymous_namespace_consume_groups_Pipeline_sum_positions' pipeline 'sum_positions' pipeline type 'loop pipeline'
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_consume_groups_Pipeline_sum_positions/queue_read' to 0.
+INFO: [RTGEN 206-104] Estimated max fanout for 'p_anonymous_namespace_consume_groups_Pipeline_sum_positions' is 8192, found 4 HDL expressions with this fanout: ((1'b0 == ap_block_pp0_stage0) & (ap_enable_reg_pp0_iter4 == 1'b1)), ((1'b0 == ap_block_pp0_stage0_11001) & (ap_enable_reg_pp0_iter4 == 1'b1)), ((1'b0 == ap_block_pp0_stage0) & (ap_enable_reg_pp0_iter3 == 1'b1)), ((1'b0 == ap_block_pp0_stage0_01001) & (ap_loop_exit_ready_pp0_iter3_reg == 1'b1) & (icmp_ln76_reg_12966_pp0_iter2_reg == 1'd1))
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8s_4s_32s_32_4_1': 256 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'p_anonymous_namespace_consume_groups_Pipeline_sum_positions'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.925 seconds; current allocated memory: 671.031 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'p_anonymous_namespace_consume_groups_Pipeline_restore' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'p_anonymous_namespace_consume_groups_Pipeline_restore' pipeline 'restore' pipeline type 'loop pipeline'
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_consume_groups_Pipeline_restore/queue_read' to 0.
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_6_full_dsp_1': 8 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_4_max_dsp_1': 16 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'sitofp_32ns_32_5_no_dsp_1': 8 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_65_5_32_1_1': 8 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'p_anonymous_namespace_consume_groups_Pipeline_restore'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 10 seconds. Elapsed time: 12.834 seconds; current allocated memory: 718.594 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'p_anonymous_namespace_consume_groups' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'p_anonymous_namespace_consume_groups'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 3 seconds. Elapsed time: 2.909 seconds; current allocated memory: 724.566 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'p_anonymous_namespace_compute_tile' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_compute_tile/m_axi_gmem_w_0_AWVALID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_compute_tile/m_axi_gmem_w_0_AWADDR' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_compute_tile/m_axi_gmem_w_0_AWID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_compute_tile/m_axi_gmem_w_0_AWLEN' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_compute_tile/m_axi_gmem_w_0_AWSIZE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_compute_tile/m_axi_gmem_w_0_AWBURST' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_compute_tile/m_axi_gmem_w_0_AWLOCK' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_compute_tile/m_axi_gmem_w_0_AWCACHE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_compute_tile/m_axi_gmem_w_0_AWPROT' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_compute_tile/m_axi_gmem_w_0_AWQOS' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_compute_tile/m_axi_gmem_w_0_AWREGION' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_compute_tile/m_axi_gmem_w_0_AWUSER' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_compute_tile/m_axi_gmem_w_0_WVALID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_compute_tile/m_axi_gmem_w_0_WDATA' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_compute_tile/m_axi_gmem_w_0_WSTRB' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_compute_tile/m_axi_gmem_w_0_WLAST' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_compute_tile/m_axi_gmem_w_0_WID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_compute_tile/m_axi_gmem_w_0_WUSER' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_compute_tile/m_axi_gmem_w_0_BREADY' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_compute_tile/m_axi_gmem_sw_0_AWVALID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_compute_tile/m_axi_gmem_sw_0_AWADDR' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_compute_tile/m_axi_gmem_sw_0_AWID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_compute_tile/m_axi_gmem_sw_0_AWLEN' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_compute_tile/m_axi_gmem_sw_0_AWSIZE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_compute_tile/m_axi_gmem_sw_0_AWBURST' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_compute_tile/m_axi_gmem_sw_0_AWLOCK' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_compute_tile/m_axi_gmem_sw_0_AWCACHE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_compute_tile/m_axi_gmem_sw_0_AWPROT' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_compute_tile/m_axi_gmem_sw_0_AWQOS' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_compute_tile/m_axi_gmem_sw_0_AWREGION' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_compute_tile/m_axi_gmem_sw_0_AWUSER' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_compute_tile/m_axi_gmem_sw_0_WVALID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_compute_tile/m_axi_gmem_sw_0_WDATA' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_compute_tile/m_axi_gmem_sw_0_WSTRB' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_compute_tile/m_axi_gmem_sw_0_WLAST' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_compute_tile/m_axi_gmem_sw_0_WID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_compute_tile/m_axi_gmem_sw_0_WUSER' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'p_anonymous_namespace_compute_tile/m_axi_gmem_sw_0_BREADY' to 0.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'p_anonymous_namespace_compute_tile'.
+INFO: [HLS 200-741] Implementing PIPO w4a8_mlp_p_anonymous_namespace_compute_tile_queue_RAM_AUTO_1R1W using a single memory for all blocks
+INFO: [RTMG 210-278] Implementing memory 'w4a8_mlp_p_anonymous_namespace_compute_tile_queue_RAM_AUTO_1R1W_memcore' using auto RAMs.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.74 seconds; current allocated memory: 737.578 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'w4a8_mlp_Pipeline_swiglu_elements' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'w4a8_mlp_Pipeline_swiglu_elements' pipeline 'swiglu_elements' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'faddfsub_32ns_32ns_32_6_full_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fcmp_32ns_32ns_1_2_no_dsp_1': 6 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fdiv_32ns_32ns_32_12_no_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fexp_32ns_32ns_32_9_full_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_4_max_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_17_3_32_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'w4a8_mlp_Pipeline_swiglu_elements'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.499 seconds; current allocated memory: 740.199 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'w4a8_mlp_Pipeline_save_gate' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'w4a8_mlp_Pipeline_save_gate' pipeline 'save_gate' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_17_3_32_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'w4a8_mlp_Pipeline_save_gate'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 1 seconds. Elapsed time: 0.77 seconds; current allocated memory: 744.051 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'w4a8_mlp_Pipeline_write_down' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'w4a8_mlp_Pipeline_write_down' pipeline 'write_down' pipeline type 'loop pipeline'
+WARNING: [RTGEN 206-101] Setting dangling out port 'w4a8_mlp_Pipeline_write_down/m_axi_gmem_y_0_AWVALID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'w4a8_mlp_Pipeline_write_down/m_axi_gmem_y_0_AWADDR' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'w4a8_mlp_Pipeline_write_down/m_axi_gmem_y_0_AWID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'w4a8_mlp_Pipeline_write_down/m_axi_gmem_y_0_AWLEN' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'w4a8_mlp_Pipeline_write_down/m_axi_gmem_y_0_AWSIZE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'w4a8_mlp_Pipeline_write_down/m_axi_gmem_y_0_AWBURST' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'w4a8_mlp_Pipeline_write_down/m_axi_gmem_y_0_AWLOCK' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'w4a8_mlp_Pipeline_write_down/m_axi_gmem_y_0_AWCACHE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'w4a8_mlp_Pipeline_write_down/m_axi_gmem_y_0_AWPROT' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'w4a8_mlp_Pipeline_write_down/m_axi_gmem_y_0_AWQOS' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'w4a8_mlp_Pipeline_write_down/m_axi_gmem_y_0_AWREGION' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'w4a8_mlp_Pipeline_write_down/m_axi_gmem_y_0_AWUSER' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'w4a8_mlp_Pipeline_write_down/m_axi_gmem_y_0_BREADY' to 0.
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_17_3_32_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'w4a8_mlp_Pipeline_write_down'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.693 seconds; current allocated memory: 745.613 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'w4a8_mlp_Pipeline_quantize_elements' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'w4a8_mlp_Pipeline_quantize_elements' pipeline 'quantize_elements' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'faddfsub_32ns_32ns_32_6_full_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fcmp_32ns_32ns_1_2_no_dsp_1': 6 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fdiv_32ns_32ns_32_12_no_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'sitofp_32ns_32_5_no_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'w4a8_mlp_Pipeline_quantize_elements'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.542 seconds; current allocated memory: 747.426 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'w4a8_mlp' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+WARNING: [RTGEN 206-101] Design contains AXI ports. Reset is fixed to synchronous and active low.
+INFO: [RTGEN 206-500] Setting interface mode on port 'w4a8_mlp/gmem_w' to 'm_axi'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'w4a8_mlp/gmem_sw' to 'm_axi'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'w4a8_mlp/gmem_x' to 'm_axi'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'w4a8_mlp/gmem_y' to 'm_axi'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'w4a8_mlp/weights' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'w4a8_mlp/weight_scales' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'w4a8_mlp/input_r' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'w4a8_mlp/input_scales' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'w4a8_mlp/token_count' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'w4a8_mlp/output_r' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'w4a8_mlp/status' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on function 'w4a8_mlp' to 's_axilite & ap_ctrl_hs'.
+INFO: [RTGEN 206-100] Bundling port 'weights', 'weight_scales', 'input_r', 'input_scales', 'token_count', 'output_r', 'status' and 'return' to AXI-Lite port control.
+INFO: [RTGEN 206-100] Generating core module 'faddfsub_32ns_32ns_32_6_full_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fcmp_32ns_32ns_1_2_no_dsp_1': 6 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fdiv_32ns_32ns_32_12_no_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'w4a8_mlp'.
+INFO: [RTMG 210-278] Implementing memory 'w4a8_mlp_absmax_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'w4a8_mlp_activations_RAM_1P_BRAM_1R1W' using block RAMs.
+INFO: [RTMG 210-278] Implementing memory 'w4a8_mlp_gate_product_RAM_T2P_URAM_1R1W' using ultra RAMs.
+INFO: [RTMG 210-278] Implementing memory 'w4a8_mlp_totals_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 1 seconds. Elapsed time: 1.967 seconds; current allocated memory: 757.594 MB.
+INFO: [HLS 200-111] Finished Generating all RTL models: CPU user time: 1 seconds. CPU system time: 4 seconds. Elapsed time: 5.335 seconds; current allocated memory: 774.383 MB.
+INFO: [HLS 200-1603] Design has inferred MAXI bursts and missed bursts, see Vitis HLS GUI synthesis summary report for detailed information.
+INFO: [HLS 200-2225] Wrote inferred directives to file C:/Windows/Temp/k17b1213/v4/hls_build/hls/syn/inferred_directives.ini
+INFO: [HLS 200-111] Finished Updating report files: CPU user time: 2 seconds. CPU system time: 3 seconds. Elapsed time: 6.51 seconds; current allocated memory: 803.730 MB.
+INFO: [VHDL 208-304] Generating VHDL RTL for w4a8_mlp.
+INFO: [VLOG 209-307] Generating Verilog RTL for w4a8_mlp.
+INFO: [HLS 200-790] **** Loop Constraint Status: All loop constraints were satisfied.
+INFO: [HLS 200-789] **** Estimated Fmax: 163.83 MHz
+INFO: [HLS 200-2161] Finished Command csynth_design Elapsed time: 00:01:29; Allocated memory: 382.645 MB.
+INFO: [HLS 200-1510] Running: export_design -format xo -output C:/Windows/Temp/k17b1213/v4/w4a8_mlp.xo 
+INFO: [IMPL 213-8] Exporting RTL as a Vivado IP.
+INFO: [Common 17-3922] A valid Vivado Design Suite ENTERPRISE license has been detected. Your current license is active and will expire on 18-sep-2026.
+
+
+
+****** Vivado v2026.1 (64-bit)
+
+  **** SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+
+  **** Start of session at: Sun Dec 13 17:10:21 2026
+
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+
+
+INFO: [Common 17-1239] XILINX_LOCAL_USER_DATA is set to 'C:/Windows/Temp/k17b1213/v3/synth-xilinx-user'.
+
+source run_ippack.tcl -notrace
+
+INFO: calling package_hls_ip ip_types=vitis sysgen json_file=C:/Windows/Temp/k17b1213/v4/hls_build/hls/hls_data.json outdir=C:/Windows/Temp/k17b1213/v4/hls_build/hls/impl/ip srcdir=C:/Windows/Temp/k17b1213/v4/hls_build/hls ippack_options_dict= ippack_options_dict=
+
+INFO: Copied 1 ipmisc file(s) to C:/Windows/Temp/k17b1213/v4/hls_build/hls/impl/ip/misc
+
+INFO: Copied 39 verilog file(s) to C:/Windows/Temp/k17b1213/v4/hls_build/hls/impl/ip/hdl/verilog
+
+INFO: Copied 36 vhdl file(s) to C:/Windows/Temp/k17b1213/v4/hls_build/hls/impl/ip/hdl/vhdl
+
+INFO: Copied 10 swdriver file(s) to C:/Windows/Temp/k17b1213/v4/hls_build/hls/impl/ip/drivers
+
+Generating 7 subcores in C:/Windows/Temp/k17b1213/v4/hls_build/hls/impl/ip/subcore_prj:
+
+impl/misc/w4a8_mlp_fadd_32ns_32ns_32_6_full_dsp_1_ip.tcl
+
+impl/misc/w4a8_mlp_faddfsub_32ns_32ns_32_6_full_dsp_1_ip.tcl
+
+impl/misc/w4a8_mlp_fcmp_32ns_32ns_1_2_no_dsp_1_ip.tcl
+
+impl/misc/w4a8_mlp_fdiv_32ns_32ns_32_12_no_dsp_1_ip.tcl
+
+impl/misc/w4a8_mlp_fexp_32ns_32ns_32_9_full_dsp_1_ip.tcl
+
+impl/misc/w4a8_mlp_fmul_32ns_32ns_32_4_max_dsp_1_ip.tcl
+
+impl/misc/w4a8_mlp_sitofp_32ns_32_5_no_dsp_1_ip.tcl
+
+WARNING: [Common 17-1496] Vivado tclapp support version doesn't have install/uninstall hooks. Please update support using ::tclapp::update_support command.
+
+WARNING: [Common 17-1496] Vivado tclapp support version doesn't have install/uninstall hooks. Please update support using ::tclapp::update_support command.
+
+WARNING: [Common 17-1496] Vivado tclapp support version doesn't have install/uninstall hooks. Please update support using ::tclapp::update_support command.
+
+WARNING: [Common 17-1496] Vivado tclapp support version doesn't have install/uninstall hooks. Please update support using ::tclapp::update_support command.
+
+WARNING: [Common 17-1496] Vivado tclapp support version doesn't have install/uninstall hooks. Please update support using ::tclapp::update_support command.
+
+create_project: Time (s): cpu = 00:00:09 ; elapsed = 00:00:21 . Memory (MB): peak = 705.367 ; gain = 272.863
+
+INFO: Using COE_DIR=C:/Windows/Temp/k17b1213/v4/hls_build/hls/impl/ip/hdl/verilog
+
+INFO: Generating w4a8_mlp_fadd_32ns_32ns_32_6_full_dsp_1_ip via file impl/misc/w4a8_mlp_fadd_32ns_32ns_32_6_full_dsp_1_ip.tcl
+
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'D:/2026.1/2026.1/Vivado/data/ip'.
+
+WARNING: [IP_Flow 19-4832] The IP name 'w4a8_mlp_fadd_32ns_32ns_32_6_full_dsp_1_ip' you have specified is long. The Windows operating system has path length limitations. It is recommended you use shorter names to reduce the likelihood of issues.
+
+create_ip: Time (s): cpu = 00:00:01 ; elapsed = 00:00:05 . Memory (MB): peak = 755.449 ; gain = 50.082
+
+INFO: [IP_Flow 19-1686] Generating 'Synthesis' target for IP 'w4a8_mlp_fadd_32ns_32ns_32_6_full_dsp_1_ip'...
+
+INFO: [IP_Flow 19-1686] Generating 'Simulation' target for IP 'w4a8_mlp_fadd_32ns_32ns_32_6_full_dsp_1_ip'...
+
+INFO: Done generating w4a8_mlp_fadd_32ns_32ns_32_6_full_dsp_1_ip via file impl/misc/w4a8_mlp_fadd_32ns_32ns_32_6_full_dsp_1_ip.tcl
+
+INFO: Generating w4a8_mlp_faddfsub_32ns_32ns_32_6_full_dsp_1_ip via file impl/misc/w4a8_mlp_faddfsub_32ns_32ns_32_6_full_dsp_1_ip.tcl
+
+WARNING: [IP_Flow 19-4832] The IP name 'w4a8_mlp_faddfsub_32ns_32ns_32_6_full_dsp_1_ip' you have specified is long. The Windows operating system has path length limitations. It is recommended you use shorter names to reduce the likelihood of issues.
+
+INFO: [IP_Flow 19-1686] Generating 'Synthesis' target for IP 'w4a8_mlp_faddfsub_32ns_32ns_32_6_full_dsp_1_ip'...
+
+INFO: [IP_Flow 19-1686] Generating 'Simulation' target for IP 'w4a8_mlp_faddfsub_32ns_32ns_32_6_full_dsp_1_ip'...
+
+INFO: Done generating w4a8_mlp_faddfsub_32ns_32ns_32_6_full_dsp_1_ip via file impl/misc/w4a8_mlp_faddfsub_32ns_32ns_32_6_full_dsp_1_ip.tcl
+
+INFO: Generating w4a8_mlp_fcmp_32ns_32ns_1_2_no_dsp_1_ip via file impl/misc/w4a8_mlp_fcmp_32ns_32ns_1_2_no_dsp_1_ip.tcl
+
+WARNING: [IP_Flow 19-4832] The IP name 'w4a8_mlp_fcmp_32ns_32ns_1_2_no_dsp_1_ip' you have specified is long. The Windows operating system has path length limitations. It is recommended you use shorter names to reduce the likelihood of issues.
+
+INFO: [IP_Flow 19-1686] Generating 'Synthesis' target for IP 'w4a8_mlp_fcmp_32ns_32ns_1_2_no_dsp_1_ip'...
+
+INFO: [IP_Flow 19-1686] Generating 'Simulation' target for IP 'w4a8_mlp_fcmp_32ns_32ns_1_2_no_dsp_1_ip'...
+
+INFO: Done generating w4a8_mlp_fcmp_32ns_32ns_1_2_no_dsp_1_ip via file impl/misc/w4a8_mlp_fcmp_32ns_32ns_1_2_no_dsp_1_ip.tcl
+
+INFO: Generating w4a8_mlp_fdiv_32ns_32ns_32_12_no_dsp_1_ip via file impl/misc/w4a8_mlp_fdiv_32ns_32ns_32_12_no_dsp_1_ip.tcl
+
+WARNING: [IP_Flow 19-4832] The IP name 'w4a8_mlp_fdiv_32ns_32ns_32_12_no_dsp_1_ip' you have specified is long. The Windows operating system has path length limitations. It is recommended you use shorter names to reduce the likelihood of issues.
+
+INFO: [IP_Flow 19-1686] Generating 'Synthesis' target for IP 'w4a8_mlp_fdiv_32ns_32ns_32_12_no_dsp_1_ip'...
+
+INFO: [IP_Flow 19-1686] Generating 'Simulation' target for IP 'w4a8_mlp_fdiv_32ns_32ns_32_12_no_dsp_1_ip'...
+
+INFO: Done generating w4a8_mlp_fdiv_32ns_32ns_32_12_no_dsp_1_ip via file impl/misc/w4a8_mlp_fdiv_32ns_32ns_32_12_no_dsp_1_ip.tcl
+
+INFO: Generating w4a8_mlp_fexp_32ns_32ns_32_9_full_dsp_1_ip via file impl/misc/w4a8_mlp_fexp_32ns_32ns_32_9_full_dsp_1_ip.tcl
+
+WARNING: [IP_Flow 19-4832] The IP name 'w4a8_mlp_fexp_32ns_32ns_32_9_full_dsp_1_ip' you have specified is long. The Windows operating system has path length limitations. It is recommended you use shorter names to reduce the likelihood of issues.
+
+INFO: [IP_Flow 19-1686] Generating 'Synthesis' target for IP 'w4a8_mlp_fexp_32ns_32ns_32_9_full_dsp_1_ip'...
+
+INFO: [IP_Flow 19-1686] Generating 'Simulation' target for IP 'w4a8_mlp_fexp_32ns_32ns_32_9_full_dsp_1_ip'...
+
+INFO: Done generating w4a8_mlp_fexp_32ns_32ns_32_9_full_dsp_1_ip via file impl/misc/w4a8_mlp_fexp_32ns_32ns_32_9_full_dsp_1_ip.tcl
+
+INFO: Generating w4a8_mlp_fmul_32ns_32ns_32_4_max_dsp_1_ip via file impl/misc/w4a8_mlp_fmul_32ns_32ns_32_4_max_dsp_1_ip.tcl
+
+WARNING: [IP_Flow 19-4832] The IP name 'w4a8_mlp_fmul_32ns_32ns_32_4_max_dsp_1_ip' you have specified is long. The Windows operating system has path length limitations. It is recommended you use shorter names to reduce the likelihood of issues.
+
+INFO: [IP_Flow 19-1686] Generating 'Synthesis' target for IP 'w4a8_mlp_fmul_32ns_32ns_32_4_max_dsp_1_ip'...
+
+INFO: [IP_Flow 19-1686] Generating 'Simulation' target for IP 'w4a8_mlp_fmul_32ns_32ns_32_4_max_dsp_1_ip'...
+
+INFO: Done generating w4a8_mlp_fmul_32ns_32ns_32_4_max_dsp_1_ip via file impl/misc/w4a8_mlp_fmul_32ns_32ns_32_4_max_dsp_1_ip.tcl
+
+INFO: Generating w4a8_mlp_sitofp_32ns_32_5_no_dsp_1_ip via file impl/misc/w4a8_mlp_sitofp_32ns_32_5_no_dsp_1_ip.tcl
+
+WARNING: [IP_Flow 19-4832] The IP name 'w4a8_mlp_sitofp_32ns_32_5_no_dsp_1_ip' you have specified is long. The Windows operating system has path length limitations. It is recommended you use shorter names to reduce the likelihood of issues.
+
+INFO: [IP_Flow 19-1686] Generating 'Synthesis' target for IP 'w4a8_mlp_sitofp_32ns_32_5_no_dsp_1_ip'...
+
+INFO: [IP_Flow 19-1686] Generating 'Simulation' target for IP 'w4a8_mlp_sitofp_32ns_32_5_no_dsp_1_ip'...
+
+INFO: Done generating w4a8_mlp_sitofp_32ns_32_5_no_dsp_1_ip via file impl/misc/w4a8_mlp_sitofp_32ns_32_5_no_dsp_1_ip.tcl
+
+INFO: Found 1 unique subcore IP: xilinx.com:ip:floating_point:7.1
+
+INFO: Copied 7 subcore files: C:/Windows/Temp/k17b1213/v4/hls_build/hls/impl/ip/hdl/ip/w4a8_mlp_faddfsub_32ns_32ns_32_6_full_dsp_1_ip/w4a8_mlp_faddfsub_32ns_32ns_32_6_full_dsp_1_ip.xci C:/Windows/Temp/k17b1213/v4/hls_build/hls/impl/ip/hdl/ip/w4a8_mlp_fadd_32ns_32ns_32_6_full_dsp_1_ip/w4a8_mlp_fadd_32ns_32ns_32_6_full_dsp_1_ip.xci C:/Windows/Temp/k17b1213/v4/hls_build/hls/impl/ip/hdl/ip/w4a8_mlp_fcmp_32ns_32ns_1_2_no_dsp_1_ip/w4a8_mlp_fcmp_32ns_32ns_1_2_no_dsp_1_ip.xci C:/Windows/Temp/k17b1213/v4/hls_build/hls/impl/ip/hdl/ip/w4a8_mlp_fdiv_32ns_32ns_32_12_no_dsp_1_ip/w4a8_mlp_fdiv_32ns_32ns_32_12_no_dsp_1_ip.xci C:/Windows/Temp/k17b1213/v4/hls_build/hls/impl/ip/hdl/ip/w4a8_mlp_fexp_32ns_32ns_32_9_full_dsp_1_ip/w4a8_mlp_fexp_32ns_32ns_32_9_full_dsp_1_ip.xci C:/Windows/Temp/k17b1213/v4/hls_build/hls/impl/ip/hdl/ip/w4a8_mlp_fmul_32ns_32ns_32_4_max_dsp_1_ip/w4a8_mlp_fmul_32ns_32ns_32_4_max_dsp_1_ip.xci C:/Windows/Temp/k17b1213/v4/hls_build/hls/impl/ip/hdl/ip/w4a8_mlp_sitofp_32ns_32_5_no_dsp_1_ip/w4a8_mlp_sitofp_32ns_32_5_no_dsp_1_ip.xci
+
+INFO: Import ports from HDL: C:/Windows/Temp/k17b1213/v4/hls_build/hls/impl/ip/hdl/vhdl/w4a8_mlp.vhd (w4a8_mlp)
+
+INFO: Add axi4lite interface s_axi_control
+
+INFO: Add clock interface ap_clk
+
+INFO: Add reset interface ap_rst_n
+
+INFO: Add interrupt interface interrupt
+
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'D:/2026.1/2026.1/Vivado/data/ip'.
+
+INFO: Add axi4full interface m_axi_gmem_w
+
+INFO: Add axi4full interface m_axi_gmem_sw
+
+INFO: Add axi4full interface m_axi_gmem_x
+
+INFO: Add axi4full interface m_axi_gmem_y
+
+INFO: Calling post_process_vitis to specialize IP
+
+INFO: Calling post_process_sysgen to specialize IP
+
+Generating sysgen info xml from json file
+
+INFO: Created IP C:/Windows/Temp/k17b1213/v4/hls_build/hls/impl/ip/component.xml
+
+Generating XO file: w4a8_mlp.xo in directory C:/Windows/Temp/k17b1213/v4/hls_build/hls/../..
+
+Running: package_xo -xo_path C:/Windows/Temp/k17b1213/v4/hls_build/hls/../../w4a8_mlp.xo -kernel_xml C:/Windows/Temp/k17b1213/v4/hls_build/hls/../kernel.xml -kernel_name w4a8_mlp -ip_directory C:/Windows/Temp/k17b1213/v4/hls_build/hls/impl/ip -kernel_files {C:/Windows/Temp/k17b1213/v4/hls_build/hls/../../src/w4a8_mlp.cpp C:/Windows/Temp/k17b1213/v4/hls_build/hls/../../src/mlp_postprocess.cpp} -hls_directory C:/Windows/Temp/k17b1213/v4/hls_build/hls/impl/misc/hls_files -kernel_json C:/Windows/Temp/k17b1213/v4/hls_build/hls/hls_data.json
+
+package_xo: Time (s): cpu = 00:00:02 ; elapsed = 00:00:05 . Memory (MB): peak = 762.043 ; gain = 0.000
+
+INFO: Created IP archive C:/Windows/Temp/k17b1213/v4/hls_build/hls/impl/ip/xilinx_com_hls_w4a8_mlp_1_0.zip
+
+Abnormal program termination (UNKNOWN)
+
+Please check 'C:/Windows/Temp/k17b1213/v4/hls_build/hls/impl/ip/hs_err_pid33420.log' for details
+
+ERROR: [IMPL 213-28] Failed to generate IP.
+INFO: [HLS 200-2161] Finished Command export_design Elapsed time: 00:01:16; Allocated memory: 6.367 MB.
+command 'ap_source' returned error code
+    while executing
+"source C:/Windows/Temp/k17b1213/v4/build.tcl"
+    ("uplevel" body line 1)
+    invoked from within
+"uplevel \#0 [list source $tclfile] "
+
+INFO: [HLS 200-112] Total CPU user time: 20 seconds. Total CPU system time: 39 seconds. Total elapsed time: 180.559 seconds; peak allocated memory: 810.141 MB.
+INFO: [vitis-run 60-1662] Stopping dispatch session having empty uuid.

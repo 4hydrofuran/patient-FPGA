@@ -1,0 +1,144 @@
+{
+  "schema": "qwen3_1p7b_layer0_golden_v1",
+  "contract": "SP_W4A8_128x32_V1",
+  "layer": 0,
+  "layer0_fused_w_sha256": "f3f895d18c451b54e28c2c7a07d87a15137c4338d6f61b00fc3d5489a8df6407",
+  "layer0_fused_sw_sha256": "71f60505f6750e141f843038b65a173157ab877df426924b2e67e60e79226f6d",
+  "tolerance_note": "Host/board fp32 output should match expected_output bit-for-bit (or <=1e-5 if host/kernel FP ordering differs).",
+  "cases": {
+    "t1": {
+      "token_count": 1,
+      "layer": 0,
+      "zero_row_included": false,
+      "expected_status": 0,
+      "files": {
+        "input": {
+          "file": "layer00_t1_input.bin",
+          "dtype": "int8",
+          "shape": [
+            1,
+            2048
+          ],
+          "bytes": 2048,
+          "sha256": "275a1fc58fef4f6fe69d8c658478c55b3ac9d5715006574f02b55a8a14b1c90b"
+        },
+        "input_scales": {
+          "file": "layer00_t1_input_scales.bin",
+          "dtype": "float32_le",
+          "shape": [
+            1
+          ],
+          "bytes": 4,
+          "sha256": "4efb856a85ce3cd60020d80d64475630ab731c6b6a31198ed4417c6dfd1829c2"
+        },
+        "expected_output": {
+          "file": "layer00_t1_expected_output.bin",
+          "dtype": "float32_le",
+          "shape": [
+            1,
+            2048
+          ],
+          "bytes": 8192,
+          "sha256": "7ee879428490a7a04e0e29d169369c55574ff3e3d37b425a0027401d7c843507"
+        },
+        "mid_q_a8": {
+          "file": "layer00_t1_mid_q_a8.bin",
+          "dtype": "int8",
+          "shape": [
+            1,
+            6144
+          ],
+          "bytes": 6144,
+          "sha256": "30584cb2efffeafcf400ab680470dd5f05ce034dfbe4fb23c4c6ae7bae5d9a40"
+        },
+        "mid_scales": {
+          "file": "layer00_t1_mid_scales.bin",
+          "dtype": "float32_le",
+          "shape": [
+            1
+          ],
+          "bytes": 4,
+          "sha256": "8bbfe5fb2121c6bc6795f5d79fe4fd2118d69ae820066ef750c8165439332778"
+        }
+      },
+      "output_absmax": 9.073847770690918,
+      "output_first8_row0": [
+        -3.721278,
+        1.361996,
+        -0.169877,
+        5.34769,
+        0.989511,
+        -0.878202,
+        4.507596,
+        5.157983
+      ]
+    },
+    "t8": {
+      "token_count": 8,
+      "layer": 0,
+      "zero_row_included": true,
+      "expected_status": 0,
+      "files": {
+        "input": {
+          "file": "layer00_t8_input.bin",
+          "dtype": "int8",
+          "shape": [
+            8,
+            2048
+          ],
+          "bytes": 16384,
+          "sha256": "3c4ea71ff1a7a70ddca73d2e09e8e102e0bcdd1021ddb5bc87fda183fab9351b"
+        },
+        "input_scales": {
+          "file": "layer00_t8_input_scales.bin",
+          "dtype": "float32_le",
+          "shape": [
+            8
+          ],
+          "bytes": 32,
+          "sha256": "9889721f7e7b87f1e913f9a02ec29105345791507b1ac1000d80f982dcb7f810"
+        },
+        "expected_output": {
+          "file": "layer00_t8_expected_output.bin",
+          "dtype": "float32_le",
+          "shape": [
+            8,
+            2048
+          ],
+          "bytes": 65536,
+          "sha256": "85fbf863ee01cf2d3efd147225b8900ecd94680a5b0b1fb1305a1dd67b33883a"
+        },
+        "mid_q_a8": {
+          "file": "layer00_t8_mid_q_a8.bin",
+          "dtype": "int8",
+          "shape": [
+            8,
+            6144
+          ],
+          "bytes": 49152,
+          "sha256": "92861eb5360a83846e441f25a3efb0ab67bc485cec51c47bf2d3cbd8f78989c9"
+        },
+        "mid_scales": {
+          "file": "layer00_t8_mid_scales.bin",
+          "dtype": "float32_le",
+          "shape": [
+            8
+          ],
+          "bytes": 32,
+          "sha256": "d335758ce4244877f5280295844df7adbe8b307dfca5292979240d734734a3c1"
+        }
+      },
+      "output_absmax": 68.4375228881836,
+      "output_first8_row0": [
+        -3.721278,
+        1.361996,
+        -0.169877,
+        5.34769,
+        0.989511,
+        -0.878202,
+        4.507596,
+        5.157983
+      ]
+    }
+  }
+}

@@ -1,0 +1,175 @@
+
+
+================================================================
+== Vitis HLS Report for 'w4a8_mlp_Pipeline_save_gate'
+================================================================
+* Date:           Sun Dec 13 17:09:59 2026
+
+* Version:        2026.1 (Build 6493734 on Jun 16 2026)
+* Project:        hls_build
+* Solution:       hls (Vitis Kernel Flow Target)
+* Product family: zynquplus
+* Target device:  xck26-sfvc784-2LV-c
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  6.67 ns|  3.195 ns|     1.80 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+-------------------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval |      Pipeline     |
+    |   min   |   max   |    min   |    max   | min | max |        Type       |
+    +---------+---------+----------+----------+-----+-----+-------------------+
+    |       34|       34|  0.227 us|  0.227 us|    0|    0|  loop pipeline stp|
+    +---------+---------+----------+----------+-----+-----+-------------------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +-------------+---------+---------+----------+-----------+-----------+------+----------+
+        |             |  Latency (cycles) | Iteration|  Initiation Interval  | Trip |          |
+        |  Loop Name  |   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        +-------------+---------+---------+----------+-----------+-----------+------+----------+
+        |- save_gate  |       32|       32|         2|          1|          1|    32|       yes|
+        +-------------+---------+---------+----------+-----------+-----------+------+----------+
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+------+--------+--------+-----+
+|       Name      | BRAM_18K|  DSP |   FF   |   LUT  | URAM|
++-----------------+---------+------+--------+--------+-----+
+|DSP              |        -|     -|       -|       -|    -|
+|Expression       |        -|     -|       0|      72|    -|
+|FIFO             |        -|     -|       -|       -|    -|
+|Instance         |        -|     -|       0|      43|    -|
+|Memory           |        -|     -|       -|       -|    -|
+|Multiplexer      |        -|     -|       0|      36|    -|
+|Register         |        -|     -|      15|       -|    -|
++-----------------+---------+------+--------+--------+-----+
+|Total            |        0|     0|      15|     151|    0|
++-----------------+---------+------+--------+--------+-----+
+|Available        |      288|  1248|  234240|  117120|   64|
++-----------------+---------+------+--------+--------+-----+
+|Utilization (%)  |        0|     0|      ~0|      ~0|    0|
++-----------------+---------+------+--------+--------+-----+
+
++ Detail: 
+    * Instance: 
+    +----------------------------+-----------------------+---------+----+---+----+-----+
+    |          Instance          |         Module        | BRAM_18K| DSP| FF| LUT| URAM|
+    +----------------------------+-----------------------+---------+----+---+----+-----+
+    |sparsemux_17_3_32_1_1_U968  |sparsemux_17_3_32_1_1  |        0|   0|  0|  43|    0|
+    +----------------------------+-----------------------+---------+----+---+----+-----+
+    |Total                       |                       |        0|   0|  0|  43|    0|
+    +----------------------------+-----------------------+---------+----+---+----+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +-----------------------+----------+----+---+----+------------+------------+
+    |     Variable Name     | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +-----------------------+----------+----+---+----+------------+------------+
+    |add_ln207_fu_239_p2    |         +|   0|  0|  13|           6|           1|
+    |add_ln209_1_fu_314_p2  |         +|   0|  0|  23|          16|          16|
+    |add_ln209_fu_305_p2    |         +|   0|  0|  20|          13|          13|
+    |icmp_ln207_fu_233_p2   |      icmp|   0|  0|  14|           6|           7|
+    |ap_enable_pp0          |       xor|   0|  0|   2|           1|           2|
+    +-----------------------+----------+----+---+----+------------+------------+
+    |Total                  |          |   0|  0|  72|          42|          39|
+    +-----------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +-------------------------+----+-----------+-----+-----------+
+    |           Name          | LUT| Input Size| Bits| Total Bits|
+    +-------------------------+----+-----------+-----+-----------+
+    |ap_done_int              |   9|          2|    1|          2|
+    |ap_enable_reg_pp0_iter1  |   9|          2|    1|          2|
+    |ap_sig_allocacmp_lane    |   9|          2|    6|         12|
+    |lane_1_fu_86             |   9|          2|    6|         12|
+    +-------------------------+----+-----------+-----+-----------+
+    |Total                    |  36|          8|   14|         28|
+    +-------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +-------------------------+---+----+-----+-----------+
+    |           Name          | FF| LUT| Bits| Const Bits|
+    +-------------------------+---+----+-----+-----------+
+    |ap_CS_fsm                |  1|   0|    1|          0|
+    |ap_done_reg              |  1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter1  |  1|   0|    1|          0|
+    |lane_1_fu_86             |  6|   0|    6|          0|
+    |lane_reg_346             |  6|   0|    6|          0|
+    +-------------------------+---+----+-----+-----------+
+    |Total                    | 15|   0|   15|          0|
+    +-------------------------+---+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++-----------------------+-----+-----+------------+-----------------------------+--------------+
+|       RTL Ports       | Dir | Bits|  Protocol  |        Source Object        |    C Type    |
++-----------------------+-----+-----+------------+-----------------------------+--------------+
+|ap_clk                 |   in|    1|  ap_ctrl_hs|  w4a8_mlp_Pipeline_save_gate|  return value|
+|ap_rst                 |   in|    1|  ap_ctrl_hs|  w4a8_mlp_Pipeline_save_gate|  return value|
+|ap_start               |   in|    1|  ap_ctrl_hs|  w4a8_mlp_Pipeline_save_gate|  return value|
+|ap_done                |  out|    1|  ap_ctrl_hs|  w4a8_mlp_Pipeline_save_gate|  return value|
+|ap_idle                |  out|    1|  ap_ctrl_hs|  w4a8_mlp_Pipeline_save_gate|  return value|
+|ap_ready               |  out|    1|  ap_ctrl_hs|  w4a8_mlp_Pipeline_save_gate|  return value|
+|totals_address0        |  out|    5|   ap_memory|                       totals|         array|
+|totals_ce0             |  out|    1|   ap_memory|                       totals|         array|
+|totals_q0              |   in|   32|   ap_memory|                       totals|         array|
+|totals_1_address0      |  out|    5|   ap_memory|                     totals_1|         array|
+|totals_1_ce0           |  out|    1|   ap_memory|                     totals_1|         array|
+|totals_1_q0            |   in|   32|   ap_memory|                     totals_1|         array|
+|totals_2_address0      |  out|    5|   ap_memory|                     totals_2|         array|
+|totals_2_ce0           |  out|    1|   ap_memory|                     totals_2|         array|
+|totals_2_q0            |   in|   32|   ap_memory|                     totals_2|         array|
+|totals_3_address0      |  out|    5|   ap_memory|                     totals_3|         array|
+|totals_3_ce0           |  out|    1|   ap_memory|                     totals_3|         array|
+|totals_3_q0            |   in|   32|   ap_memory|                     totals_3|         array|
+|totals_4_address0      |  out|    5|   ap_memory|                     totals_4|         array|
+|totals_4_ce0           |  out|    1|   ap_memory|                     totals_4|         array|
+|totals_4_q0            |   in|   32|   ap_memory|                     totals_4|         array|
+|totals_5_address0      |  out|    5|   ap_memory|                     totals_5|         array|
+|totals_5_ce0           |  out|    1|   ap_memory|                     totals_5|         array|
+|totals_5_q0            |   in|   32|   ap_memory|                     totals_5|         array|
+|totals_6_address0      |  out|    5|   ap_memory|                     totals_6|         array|
+|totals_6_ce0           |  out|    1|   ap_memory|                     totals_6|         array|
+|totals_6_q0            |   in|   32|   ap_memory|                     totals_6|         array|
+|totals_7_address0      |  out|    5|   ap_memory|                     totals_7|         array|
+|totals_7_ce0           |  out|    1|   ap_memory|                     totals_7|         array|
+|totals_7_q0            |   in|   32|   ap_memory|                     totals_7|         array|
+|empty                  |   in|    3|     ap_none|                        empty|        scalar|
+|shl_ln2                |   in|   13|     ap_none|                      shl_ln2|        scalar|
+|mul_ln209              |   in|   16|     ap_none|                    mul_ln209|        scalar|
+|gate_product_address0  |  out|   16|   ap_memory|                 gate_product|         array|
+|gate_product_ce0       |  out|    1|   ap_memory|                 gate_product|         array|
+|gate_product_we0       |  out|    1|   ap_memory|                 gate_product|         array|
+|gate_product_d0        |  out|   32|   ap_memory|                 gate_product|         array|
++-----------------------+-----+-----+------------+-----------------------------+--------------+
+
